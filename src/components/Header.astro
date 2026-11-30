@@ -1,0 +1,105 @@
+---
+import { nav, site } from '../data/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+const current = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="home" aria-label="Community Autopilot home"><Logo /></a>
+    <nav aria-label="Main" class="main-nav" id="main-nav">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+      <div class="nav-actions">
+        <a class="signin" href={`${site.appUrl}/login`}>Sign in</a>
+        <a class="button small" href="/contact/">Talk to us</a>
+      </div>
+    </nav>
+    <div class="tools">
+      <button type="button" class="icon-button theme-toggle" aria-label="Switch to dark theme" data-theme-toggle>
+        <span class="when-light"><Icon name="moon" size={20} /></span>
+        <span class="when-dark"><Icon name="sun" size={20} /></span>
+      </button>
+      <button type="button" class="icon-button menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu" data-menu-toggle>
+        <span class="open-icon"><Icon name="menu" size={22} /></span>
+        <span class="close-icon"><Icon name="close" size={22} /></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const label = () => toggle?.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  label();
+  toggle?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('cap:theme', next); } catch {}
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#131b18' : '#f2f4f3');
+    label();
+  });
+  const menu = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  menu?.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+      document.body.classList.remove('menu-open');
+      menu?.setAttribute('aria-expanded', 'false');
+      menu?.focus();
+    }
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--canvas) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 68px; }
+  .home { text-decoration: none; margin-right: auto; }
+  .main-nav { display: flex; align-items: center; gap: 1.5rem; }
+  .main-nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  .main-nav ul a, .signin {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.75rem; border-radius: var(--r-control);
+    color: var(--ink-2); text-decoration: none; font-weight: 550; font-size: 0.975rem;
+  }
+  .main-nav ul a:hover, .signin:hover { color: var(--ink); background: var(--surface-sunk); }
+  .main-nav ul a[aria-current='page'] { color: var(--accent-ink); }
+  .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+  .tools { display: flex; gap: 0.25rem; }
+  .icon-button {
+    display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--r-control);
+    border: 0; background: transparent; color: var(--ink-2); cursor: pointer;
+  }
+  .icon-button:hover { background: var(--surface-sunk); color: var(--ink); }
+  .when-dark, .close-icon { display: none; }
+  :global(:root[data-theme='dark']) .when-dark { display: contents; }
+  :global(:root[data-theme='dark']) .when-light { display: none; }
+  .menu-toggle { display: none; }
+
+  @media (max-width: 920px) {
+    .menu-toggle { display: grid; }
+    .bar { gap: 0.5rem; }
+    .main-nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 0.75rem;
+      background: var(--canvas); border-bottom: 1px solid var(--line); padding: 0.75rem var(--gutter) 1.25rem;
+      box-shadow: 0 16px 24px -16px rgb(0 0 0 / 0.25);
+    }
+    .main-nav ul { flex-direction: column; }
+    .main-nav ul a { min-height: 48px; font-size: 1.0625rem; width: 100%; }
+    .nav-actions { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+    :global(body.menu-open) .main-nav { display: flex; }
+    :global(body.menu-open) .open-icon { display: none; }
+    :global(body.menu-open) .close-icon { display: contents; }
+  }
+</style>

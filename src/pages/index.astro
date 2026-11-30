@@ -1,0 +1,246 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import Phone from '../components/Phone.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+import { features, groups, included, type GroupKey } from '../data/features';
+
+const sections: { key: GroupKey; shot: string; alt: string; title: string }[] = [
+  { key: 'money', shot: 'dues', alt: 'The Dues page: what’s owed, how late it is, and each property’s balance.', title: 'Dues collected, and the books kept.' },
+  { key: 'rules', shot: 'violations', alt: 'The Violations list: open violations by property, the latest letter, and where each stands.', title: 'Rules enforced fairly, with everything on the record.' },
+  { key: 'community', shot: 'voting-turnout', alt: 'A board election in progress, with running totals and turnout against quorum.', title: 'A community that votes, books and talks in one place.' },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">For homeowners associations</span>
+        <h1>Run the association. Let the busywork run itself.</h1>
+        <p class="lede">
+          Dues that post themselves. Violation letters that follow up on their own. Elections that count quorum for you.
+          And an app where every owner can pay, book, vote and ask, so the office isn’t the only way in.
+        </p>
+        <div class="actions">
+          <a class="button" href="/contact/">Talk to us</a>
+          <a class="button secondary" href="/features/">See every feature</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <Shot name="staff-home" eager alt="The staff home for Maple Grove HOA: members, properties, dues past due, and a list of what needs attention today." />
+        <Phone class="hero-phone" light="31-home-light" dark="31-home-dark" alt="The staff app’s home on a phone: unread messages, an overdue follow-up and shortcuts." eager />
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="grid three outcomes">
+        <div class="card">
+          <div class="icon-chip"><Icon name="bank" /></div>
+          <h2 class="h3">Money comes in on time</h2>
+          <p>Dues post on schedule, owners get a reminder first, autopay pays on the day, and late fees follow your rules. The treasurer sees it all in QuickBooks.</p>
+        </div>
+        <div class="card">
+          <div class="icon-chip"><Icon name="alert" /></div>
+          <h2 class="h3">Rules get followed up</h2>
+          <p>A violation gets its letter, then a reminder, then a final notice, without anyone remembering to send them. Owners answer from the notice itself.</p>
+        </div>
+        <div class="card">
+          <div class="icon-chip"><Icon name="home" /></div>
+          <h2 class="h3">Owners help themselves</h2>
+          <p>Balances, notices, documents, the clubhouse calendar and the ballot are all on the owner’s own page, on the web and in the app, any time of day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {sections.map((s, i) => (
+    <section class:list={['section', 'feature-row', i % 2 === 1 && 'flip']}>
+      <div class="wrap row">
+        <div class="row-copy">
+          <span class="eyebrow">{groups[s.key].name}</span>
+          <h2>{s.title}</h2>
+          <p class="lede">{groups[s.key].blurb}</p>
+          <ul class="feature-links">
+            {features.filter((f) => f.group === s.key).map((f) => (
+              <li>
+                <a href={`/features/${f.slug}/`}>
+                  <span class="icon-chip small"><Icon name={f.icon} size={18} /></span>
+                  <span><strong>{f.name}</strong><span class="muted">{f.summary}</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="row-art">
+          <Shot name={`${s.shot}-focus`} alt={s.alt} sizes="(min-width: 1160px) 640px, 100vw" />
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="band section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Your money stays yours</span>
+        <h2>Payments go straight to the association’s bank.</h2>
+        <p class="lede">
+          Each community connects its own Stripe account. Owners pay by card or bank account, and Stripe pays the association directly.
+          We never hold the association’s money, and we take no cut of what owners pay.
+        </p>
+      </div>
+      <div class="grid three">
+        <div class="card">
+          <div class="icon-chip"><Icon name="card" /></div>
+          <h3>Card or bank account</h3>
+          <p>Dues, assessments, fines, booking fees and deposits, paid on a secure Stripe page.</p>
+        </div>
+        <div class="card">
+          <div class="icon-chip"><Icon name="ledger" /></div>
+          <h3>Autopay that’s polite</h3>
+          <p>A reminder a few days before, payment on the due date, and a flag for staff if it fails.</p>
+        </div>
+        <div class="card">
+          <div class="icon-chip"><Icon name="sync" /></div>
+          <h3>QuickBooks, already done</h3>
+          <p>Charges, payments, refunds and payouts sent to the association’s QuickBooks Online company.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap row owners">
+      <div class="row-copy">
+        <span class="eyebrow">For owners</span>
+        <h2>Every owner gets a home page of their own.</h2>
+        <p class="lede">
+          What they owe and when it’s due. The notice about their trash cans, and a button to say it’s fixed.
+          Their reservations, the board, the latest minutes and the open vote. No calling the office to ask.
+        </p>
+        <ul class="checks">
+          <li>Sign in with email, Google, Apple or Facebook</li>
+          <li>Choose email, text or phone notifications for each kind of news</li>
+          <li>Owners of more than one home, or in two communities, see them all</li>
+        </ul>
+      </div>
+      <div class="row-art owners-art">
+        <Shot name="member-home-focus" alt="An owner’s home page: what’s due, a notice about her property, her reservations and the board." sizes="(min-width: 1160px) 640px, 100vw" />
+        <Phone class="owners-phone" light="member-payments" alt="The member app’s Payments screen: four charges due and a Pay button." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section apps-teaser">
+    <div class="wrap">
+      <div class="card apps-card">
+        <div class="apps-copy">
+          <span class="eyebrow">Mobile apps</span>
+          <h2>An app for owners, and one for the office.</h2>
+          <p class="lede">Native apps for iPhone and Android. Owners pay, book, vote and message the office. Staff log a call from the parking lot, open a violation with a photo, and answer messages anywhere.</p>
+          <a class="button secondary" href="/mobile/">About the apps <Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="apps-phones">
+          <Phone light="12-violation-light" dark="12-violation-dark" alt="The staff app showing a violation with its letters and photos." />
+          <Phone light="member-notice" alt="The member app showing a violation notice with buttons to answer it." />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">In every plan</span>
+        <h2>The basics, done properly.</h2>
+        <p class="lede">Whatever features a community turns on, everyone gets these.</p>
+      </div>
+      <div class="grid included">
+        {included.map((x) => (
+          <div class="inc">
+            <div class="icon-chip"><Icon name={x.icon} /></div>
+            <h3>{x.name}</h3>
+            <p class="muted">{x.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="card pricing-teaser">
+        <div>
+          <h2>Pay for what you use, by the home.</h2>
+          <p class="lede">Turn on the features your community needs, priced per lot or unit, or pick a package. Add the rest later; turning one off keeps its records.</p>
+        </div>
+        <a class="button" href="/pricing/">How pricing works</a>
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .hero { padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem); overflow: hidden; }
+  .hero-copy { max-width: 46rem; }
+  .hero-copy .lede { margin-bottom: 2rem; }
+  .hero-art { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); padding-right: clamp(0px, 9vw, 120px); }
+  .hero-art :global(.hero-phone) {
+    position: absolute; right: 0; bottom: -2.5rem; width: clamp(150px, 22vw, 260px);
+  }
+  @media (max-width: 640px) {
+    .hero-art { padding-right: 0; }
+    .hero-art :global(.shot) { display: none; }
+    .hero-art :global(.hero-phone) { position: static; width: min(78%, 280px); margin: 0 auto; }
+  }
+
+  .outcomes .card { height: 100%; }
+
+  .row { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .feature-row .row { align-items: start; }
+  .feature-row .row-art { position: sticky; top: 6.5rem; margin-top: 2.5rem; }
+  @media (max-width: 920px) { .feature-row .row-art { position: static; margin-top: 0; } }
+  .flip .row { grid-template-columns: 7fr 5fr; }
+  .flip .row-copy { order: 2; }
+  @media (max-width: 920px) {
+    .row, .flip .row { grid-template-columns: 1fr; }
+    .flip .row-copy { order: 0; }
+  }
+  .feature-row { padding: clamp(2.5rem, 5vw, 4rem) 0; }
+  .feature-links { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 0.25rem; }
+  .feature-links a {
+    display: flex; gap: 0.85rem; align-items: flex-start; padding: 0.7rem 0.75rem; margin: 0 -0.75rem;
+    border-radius: var(--r-panel); text-decoration: none; color: var(--ink);
+  }
+  .feature-links a:hover { background: var(--surface); }
+  .feature-links strong { display: block; font-weight: 650; }
+  .feature-links .muted { display: block; font-size: 0.9375rem; line-height: 1.45; }
+  .icon-chip.small { width: 34px; height: 34px; border-radius: 9px; margin: 0.1rem 0 0; }
+
+  .owners-art { position: relative; padding-bottom: 2rem; }
+  .owners-art :global(.owners-phone) { position: absolute; right: -0.5rem; bottom: -1rem; width: clamp(130px, 16vw, 200px); }
+  @media (max-width: 640px) { .owners-art :global(.owners-phone) { display: none; } }
+  .owners .checks { margin-top: 1.5rem; }
+
+  .apps-card { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding: clamp(1.5rem, 4vw, 3rem); overflow: hidden; }
+  .apps-copy .lede { margin-bottom: 1.5rem; }
+  .apps-phones { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .apps-phones :global(.phone) { width: 210px; }
+  .apps-phones :global(.phone:nth-child(2)) { margin-top: 3rem; }
+  @media (max-width: 920px) {
+    .apps-card { grid-template-columns: 1fr; }
+    .apps-phones :global(.phone) { width: min(46%, 210px); }
+  }
+
+  .included { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 2rem 1.75rem; }
+  .inc h3 { font-size: 1.0625rem; margin-bottom: 0.3rem; }
+  .inc p { font-size: 0.975rem; margin: 0; }
+
+  .pricing-teaser { display: flex; gap: 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: clamp(1.5rem, 4vw, 2.75rem); }
+  .pricing-teaser h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .pricing-teaser .lede { margin: 0; }
+</style>

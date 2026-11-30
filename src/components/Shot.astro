@@ -1,0 +1,26 @@
+---
+/**
+ * A screenshot of the app in a quiet frame, in light and dark. The dark one is
+ * shown when the site is dark, so the picture matches what's around it.
+ * `name` is a pair in src/assets/app: <name>-light.webp and <name>-dark.webp.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { name: string; alt: string; caption?: string; sizes?: string; eager?: boolean; class?: string }
+const { name, alt, caption, sizes = '(min-width: 1160px) 1100px, 100vw', eager = false, class: className } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/app/*.webp');
+const load = async (theme: string) => {
+  const key = `../assets/app/${name}-${theme}.webp`;
+  if (!all[key]) throw new Error(`No screenshot ${key}`);
+  return (await all[key]()).default;
+};
+const light = await load('light');
+const dark = await load('dark');
+const widths = [640, 960, 1440, 2160];
+---
+<figure class:list={['shot has-dark', className]}>
+  <Image class="theme-light" src={light} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} quality={78} />
+  <Image class="theme-dark" src={dark} alt={alt} widths={widths} sizes={sizes} loading="lazy" quality={78} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

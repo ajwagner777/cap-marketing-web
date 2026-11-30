@@ -1,93 +1,73 @@
-# Community Auto Pilot Marketing Web
+# Community Autopilot marketing site
 
+The public website for Community Autopilot: home, features (one page per feature), pricing, mobile apps, about and contact. A static [Astro](https://astro.build) site with no CMS, hosted on Vercel. The app itself lives in the `hoa-autopilot` repo.
 
+## Run it
 
-## Getting started
+Requires Node 22+.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/ceruleanspheres/cap-marketing-web.git
-git branch -M main
-git push -uf origin main
+```sh
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # static site in dist/
+npm run preview    # serve dist/
 ```
 
-## Integrate with your tools
+## Where things are
 
-* [Set up project integrations](https://gitlab.com/ceruleanspheres/cap-marketing-web/-/settings/integrations)
+| What | Where |
+| --- | --- |
+| Pages | `src/pages/` (`features/[slug].astro` makes one page per feature) |
+| Feature copy, groups and "included in every plan" | `src/data/features.ts` |
+| Domain, app URL, contact email, form key | `src/data/site.ts` (each can be set by an environment variable) |
+| Colors, type, dark mode | `src/styles/global.css`, matching the app's `apps/web/src/ui/tokens.css` |
+| App screenshots | `src/assets/app/<name>-light.webp` and `-dark.webp`, plus `-focus-` crops without the sidebar |
+| Phone screenshots | `src/assets/phone/` |
+| Social preview image | `public/og.png` (1200×630) |
 
-## Collaborate with your team
+Images are resized and served as WebP at build time. Each screenshot has a light and a dark version, and the page shows the one that matches the site's theme. The theme follows the visitor's system setting until they pick one with the moon/sun button.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Screenshots
 
-## Test and Deploy
+The app screenshots come from the app's demo community (`npm run seed -w @hoa/api` in `hoa-autopilot`), taken at 1440×900 at 2x, signed in as the demo users, once in each theme. To retake them, run the app with the demo seed and take the same pages again; keep the file names so the pages pick them up. Demo-only notices (the QuickBooks stand-in banner, localhost links) were removed before capture.
 
-Use the built-in continuous integration in GitLab.
+## Environment variables
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+All optional. Set them in Vercel under Settings → Environment Variables.
 
-***
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `SITE_URL` | `https://communityautopilot.com` | Canonical URLs, Open Graph URLs, the sitemap and robots.txt |
+| `PUBLIC_APP_URL` | `https://app.communityautopilot.com` | Where "Sign in" goes, and the API the contact form posts to |
+| `PUBLIC_CONTACT_EMAIL` | `hello@communityautopilot.com` | Shown on the site, and the contact form's fallback |
+| `PUBLIC_CONTACT_FORM_KEY` | none | The public key of a Website form in the app (see below) |
 
-# Editing this README
+## The contact form
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+The form on `/contact/` posts to the app's own website-form endpoint (`/features/contact_form/public/<key>/…`), the same one communities use on their sites. Messages then land in a Website form inbox in the app, with spam filtering and rate limits.
 
-## Suggestions for a good README
+To turn it on, once the app is in production:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+1. Create a community for Community Autopilot itself in the app, and turn on **Website contact form** for it.
+2. Under **Website form → Setup**, add the site's origins under **Where it can appear** (for example `https://communityautopilot.com` and `https://www.communityautopilot.com`). Add topics if you like, such as "A demo", "Pricing", "Moving from another system" and "Something else"; the form shows whatever topics are set there.
+3. Copy the **Public key** (`cap_pk_…`) into `PUBLIC_CONTACT_FORM_KEY` in Vercel, and redeploy.
 
-## Name
-Choose a self-explaining name for your project.
+Until a key is set, or if the endpoint can't be reached or the origin isn't listed, the form opens the visitor's email app with the message filled in, addressed to `PUBLIC_CONTACT_EMAIL`. Vercel preview URLs aren't on the allowed list, so previews use the email fallback.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## Deploying on Vercel
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+1. In Vercel, **Add New → Project** and import this GitLab repository (`ceruleanspheres/cap-marketing-web`). Vercel needs its GitLab integration connected to see it.
+2. Framework preset: **Astro** (detected). Root directory: the repository root. Build command `npm run build`, output directory `dist`, install command `npm install`. These are also set in `vercel.json`.
+3. Node.js version 22 or later (Settings → General).
+4. Add the environment variables above, at least `SITE_URL` once the domain is settled.
+5. Under **Domains**, add the marketing domain (for example `communityautopilot.com` and `www.`) and follow Vercel's DNS instructions. The app stays on its own host (`app.` on DigitalOcean).
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Every push to `main` deploys to production; other branches get preview deployments. `vercel.json` adds long-lived caching for hashed assets and fonts, and basic security headers.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## Still to do outside this repo
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- Settle the domain, and set `SITE_URL` and `PUBLIC_APP_URL` to match.
+- Set up the inbox for the contact email address.
+- Privacy policy and terms pages (the app's production checklist needs them too), then link them in the footer.
+- Store links on `/mobile/` once the apps are published (it says "Coming to the App Store and Google Play" until then).
+- Real prices: the pricing page explains the model without numbers, since prices are entered in the app per deployment.

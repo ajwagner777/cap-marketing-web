@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Shot from '../../components/Shot.astro';
+import Cta from '../../components/Cta.astro';
+import { features, featureBySlug, groups, type Feature } from '../../data/features';
+
+export function getStaticPaths() {
+  return features.map((f) => ({ params: { slug: f.slug }, props: { feature: f } }));
+}
+const { feature: f } = Astro.props as { feature: Feature };
+const related = f.related.map(featureBySlug);
+---
+<Base title={f.name} description={`${f.name} in Community Autopilot. ${f.summary}`}>
+  <section class="section head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/features/">Features</a> <span aria-hidden="true">/</span> <a href={`/features/#${f.group}`}>{groups[f.group].name}</a></nav>
+      <div class="title">
+        <div class="icon-chip big"><Icon name={f.icon} size={26} /></div>
+        <span class="eyebrow">{f.name}</span>
+      </div>
+      <h1>{f.headline}</h1>
+      <p class="lede">{f.intro}</p>
+      <div class="actions"><a class="button" href="/contact/">Talk to us</a><a class="button secondary" href="/pricing/">Pricing</a></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <Shot name={f.shot} alt={f.shotAlt} eager />
+  </section>
+
+  <section class="section">
+    <div class="wrap lists">
+      <div>
+        <h2>For the office</h2>
+        <ul class="checks">{f.staff.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      {f.members.length > 0 ? (
+        <div>
+          <h2>For owners</h2>
+          <ul class="checks">{f.members.map((s) => <li>{s}</li>)}</ul>
+          <p class="fineprint">On the web, and in the member app for iPhone and Android.</p>
+        </div>
+      ) : (
+        <div>
+          <h2>Behind the scenes</h2>
+          <p class="muted">This one is for staff and the board. Owners see the results, not the setup.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {f.shot2 && (
+    <section class="wrap second">
+      <Shot name={`${f.shot2}-focus`} alt={f.shot2Alt!} sizes="(min-width: 1160px) 1100px, 100vw" />
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="related-title">Works well with</h2>
+      <div class="grid three">
+        {related.map((r) => (
+          <a class="card rel" href={`/features/${r.slug}/`}>
+            <div class="icon-chip"><Icon name={r.icon} /></div>
+            <h3>{r.name}</h3>
+            <p class="muted">{r.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
+<style>
+  .head { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .head h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); max-width: 22ch; }
+  .head .lede { margin-bottom: 1.75rem; }
+  .crumbs { font-size: 0.9375rem; color: var(--muted); margin-bottom: 1.75rem; }
+  .crumbs a { color: var(--muted); }
+  .title { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.5rem; }
+  .title .eyebrow { margin: 0; }
+  .icon-chip.big { width: 48px; height: 48px; margin: 0; border-radius: 12px; }
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
+  .lists h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
+  .lists .fineprint { margin-top: 1.25rem; }
+  @media (max-width: 760px) { .lists { grid-template-columns: 1fr; } }
+  .second { margin-bottom: 1rem; }
+  .related-title { font-size: 1.5rem; }
+  .rel { text-decoration: none; color: var(--ink); }
+  .rel:hover { border-color: var(--accent); color: var(--ink); }
+  .rel p { margin: 0; }
+</style>

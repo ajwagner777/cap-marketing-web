@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+const beliefs = [
+  { icon: 'bank', title: 'The association’s money is the association’s', text: 'Owners pay into the community’s own Stripe account and it reaches the community’s own bank. We don’t sit in the middle, and we don’t take a cut.' },
+  { icon: 'people', title: 'Boards are volunteers', text: 'Most boards are neighbors with day jobs. Every screen says what needs doing and offers the button that does it, and help is one click away on every page.' },
+  { icon: 'home', title: 'Owners are people, not account numbers', text: 'Owners see what the office sees about their home, can answer a notice in their own words, and choose how they hear from the community.' },
+  { icon: 'shield', title: 'Records are kept, and kept honestly', text: 'Every change is recorded with who made it and when. Owners who sell keep a read-only view of their time, and turning a feature off never deletes anything.' },
+  { icon: 'chat', title: 'Plain words', text: 'Letters, notices and screens say what happened and what to do next, in sentences people actually say.' },
+  { icon: 'switch', title: 'Pay for what you use', text: 'A small townhome community and a large master-planned one shouldn’t pay the same. Pricing follows the homes and the features.' },
+];
+---
+<Base title="About" description="Why Community Autopilot exists, and what it believes about running a homeowners association.">
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">About</span>
+      <h1>Built for the people who keep communities running.</h1>
+      <p class="lede">Running a homeowners association means collecting dues, enforcing rules fairly, holding elections, answering the same questions every week, and keeping records that hold up years later. Too often it happens in spreadsheets, inboxes and a binder in someone’s garage.</p>
+      <p class="lede">Community Autopilot puts all of it in one place for the board, the manager and every owner, and lets the routine parts run themselves: dues post on schedule, letters follow up on their own, and owners find answers without calling the office.</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap">
+      <h2>What we believe</h2>
+      <div class="grid three beliefs">
+        {beliefs.map((b) => (
+          <div class="card">
+            <div class="icon-chip"><Icon name={b.icon} /></div>
+            <h3>{b.title}</h3>
+            <p class="muted">{b.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta title="Questions? We’d like to hear them." text="Tell us about your community, or what’s not working today." />
+</Base>
+<style>
+  .narrow .lede + .lede { margin-top: 1.25rem; }
+  h2 { margin-bottom: 1.5rem; }
+  .beliefs p { margin: 0; }
+</style>

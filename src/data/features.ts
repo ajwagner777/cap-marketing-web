@@ -1,0 +1,389 @@
+/**
+ * Every feature a community can turn on, as the app's own catalog describes it
+ * (packages/shared/src/features.ts in hoa-autopilot), written for people deciding.
+ * `shot` names a pair of screenshots in src/assets/app (<shot>-light.webp and <shot>-dark.webp)
+ * taken from the app's demo community.
+ */
+export type GroupKey = 'money' | 'rules' | 'community';
+
+export interface Feature {
+  slug: string;
+  name: string;
+  icon: string;
+  group: GroupKey;
+  /** One line, under the name on cards. */
+  summary: string;
+  /** The page's headline. */
+  headline: string;
+  /** A short paragraph under the headline. */
+  intro: string;
+  /** What staff can do. */
+  staff: string[];
+  /** What members (owners) see and do. Empty when it's a staff tool. */
+  members: string[];
+  shot: string;
+  shotAlt: string;
+  /** A second screenshot, usually the member's side. */
+  shot2?: string;
+  shot2Alt?: string;
+  related: string[];
+}
+
+export const groups: Record<GroupKey, { name: string; blurb: string }> = {
+  money: {
+    name: 'Money',
+    blurb: 'Dues, assessments and payments that land in the association’s own bank account, kept in step with QuickBooks.',
+  },
+  rules: {
+    name: 'Homes and rules',
+    blurb: 'Every lot and unit, who owns it, what was said to them, and the letters sent when a rule is broken.',
+  },
+  community: {
+    name: 'Community',
+    blurb: 'How the office and owners talk, vote, book the clubhouse, and find the documents they need.',
+  },
+};
+
+export const features: Feature[] = [
+  {
+    slug: 'dues',
+    name: 'Dues & assessments',
+    icon: 'ledger',
+    group: 'money',
+    summary: 'Regular dues, special assessments and late fees, with a ledger and balance for every property.',
+    headline: 'Dues that post themselves, and a ledger you can trust.',
+    intro:
+      'Set the dues once, by unit and lot type. Each due date the charges post to every property’s ledger, reminders go out, and late fees follow your rules. Special assessments split by voting share and run in installments.',
+    staff: [
+      'Monthly, quarterly or yearly dues, with different amounts for units and lots',
+      'Special assessments split by share and paid in installments',
+      'Late fees after a grace period, waived with a note when it’s fair',
+      'Enter a stack of checks quickly, each applied to the right property',
+      'Void a bounced check and add the returned check fee in one step',
+      'See who owes what, how late it is, and who’s in credit',
+    ],
+    members: [
+      'What they owe for their home, what’s coming due, and the full history',
+      'Reminders before each due date, by email or text, as they choose',
+      'Pay online, or set up autopay and stop thinking about it',
+    ],
+    shot: 'dues',
+    shotAlt: 'The Dues page: totals owed and past due, how late balances are, and each property’s balance.',
+    related: ['payments', 'quickbooks', 'properties'],
+  },
+  {
+    slug: 'payments',
+    name: 'Member payments',
+    icon: 'card',
+    group: 'money',
+    summary: 'Owners pay dues, fees, deposits and fines online by card or bank, straight to the association.',
+    headline: 'Online payments that go straight to the association’s bank.',
+    intro:
+      'Each community connects its own Stripe account. Owners pay by card or bank account on a secure Stripe page, and the money is paid out to the association, never through us. We take no cut of member payments.',
+    staff: [
+      'Connect the association’s own Stripe account in a few minutes',
+      'Charge a member for anything: a key, a repair, a copy fee',
+      'Record checks and cash next to online payments',
+      'Refund in full or in part, and see when it reaches the owner',
+      'Autopay for dues by card or bank, with failed payments flagged on the home',
+      'Every payment and refund in one ledger, ready for the bank deposit',
+    ],
+    members: [
+      'Pay everything due at once, or pick what to pay',
+      'Autopay on the due date, with a reminder a few days before',
+      'Receipts and a full payment history',
+    ],
+    shot: 'payments-member',
+    shotAlt: 'A member’s Payments page: four charges due, a Pay button, and autopay turned on.',
+    shot2: 'payments-staff',
+    shot2Alt: 'The staff view of every charge to members, with filters for due, paid and refunded.',
+    related: ['dues', 'reservations', 'quickbooks'],
+  },
+  {
+    slug: 'quickbooks',
+    name: 'QuickBooks Online',
+    icon: 'sync',
+    group: 'money',
+    summary: 'Dues, charges and payments sent to the association’s own QuickBooks Online company.',
+    headline: 'Your treasurer’s books, kept current without re-typing.',
+    intro:
+      'Connect the association’s QuickBooks Online company and every charge and payment is sent across as it happens: dues, assessments, late fees, booking fees, fines and refunds. Stripe payouts arrive as transfers, with the fees as one expense.',
+    staff: [
+      'Each owner is a customer, with each property as a sub-customer under them',
+      'Existing customers matched by email or name, and you choose when it’s unclear',
+      'Pick the QuickBooks items and accounts each kind of charge is counted in',
+      'Checks grouped into bank deposits, online payments through a clearing account',
+      'Anything QuickBooks refuses is listed with what to do about it',
+    ],
+    members: [],
+    shot: 'quickbooks',
+    shotAlt: 'The QuickBooks page: connected, 62 records sent, and which items each charge is invoiced as.',
+    related: ['dues', 'payments'],
+  },
+  {
+    slug: 'closing-documents',
+    name: 'Closing documents',
+    icon: 'folder-key',
+    group: 'money',
+    summary: 'Title companies request resale certificates and balance statements on a public page.',
+    headline: 'Resale requests from title companies, handled in a queue.',
+    intro:
+      'When a home sells, the title company asks on your public closing page after confirming their email. Each request lands in a queue with its due date. Balance statements and resale certificates are generated from what’s on file, and the rest come from the document library.',
+    staff: [
+      'A public page for title companies, no account needed',
+      'Requests assigned to the treasurer or staff, with due dates, flagged when the closing comes first',
+      'Balance statements and resale certificates generated from the ledger',
+      'Lender questionnaires uploaded by the title company and filled in by you',
+      'Your fees listed on the statement and collected at closing',
+      'Every request logged for the owner in Encounters',
+    ],
+    members: [],
+    shot: 'closing',
+    shotAlt: 'Closing documents: open requests from title companies, their due dates and who has each one.',
+    related: ['documents', 'properties', 'dues'],
+  },
+  {
+    slug: 'violations',
+    name: 'Violation letters',
+    icon: 'alert',
+    group: 'rules',
+    summary: 'Letters by email, text or post, automatic follow-ups, hearings and fines.',
+    headline: 'Violation letters that follow up on their own.',
+    intro:
+      'Open a violation with photos and the rule it breaks, and the first notice goes out by email, text or post. If the fix-by date passes, reminders and final notices follow automatically. Owners answer from the notice itself, and every step is on the record.',
+    staff: [
+      'Your rules and your own letter wording, with a template for each notice',
+      'Letters by email, text, or mailed for you, with Certified Mail and tracking',
+      'Automatic reminders and final notices when the fix-by date passes',
+      'Owners say it’s fixed, with photos, or ask for more time or an exception',
+      'Hearings scheduled, decisions recorded, fines charged or waived',
+      'Copies to authorized tenants and managers',
+    ],
+    members: [
+      'Every notice about their home, what it means and what to do',
+      'Reply from the notice: it’s fixed, more time, an exception, or a question',
+      'Pay a fine online if a hearing ends in one',
+    ],
+    shot: 'violations',
+    shotAlt: 'The Violations list: open violations by property, the latest letter, and where each stands.',
+    shot2: 'violation-notice',
+    shot2Alt: 'An owner’s view of a notice, with buttons to say it’s fixed or ask for more time.',
+    related: ['properties', 'encounters', 'messages'],
+  },
+  {
+    slug: 'properties',
+    name: 'Properties',
+    icon: 'building',
+    group: 'rules',
+    summary: 'Every lot and unit, who owns it now, and who owned it before.',
+    headline: 'Every home, every owner, and the whole history.',
+    intro:
+      'Bring the community in from a spreadsheet, checked before anything changes. Each property keeps its owners over time, their mailing addresses, photos, shared documents and voting share. Record a sale and the new owners take over while the old ones keep read-only access to their time.',
+    staff: [
+      'Import lots, units and owners from Excel or CSV, with problems flagged first',
+      'Record a sale in one step; past owners keep a read-only view of their years',
+      'Mailing addresses for owners who live elsewhere, set by the owner themselves',
+      'Photos of each property, with owners’ photos waiting for your approval',
+      'Floor plans, agreements and letters shared with whoever owns the home',
+      'An owner directory, and a nudge for owners who haven’t joined yet',
+    ],
+    members: [
+      'Their home’s details, photos and the documents shared with them',
+      'Change their own mailing address, and letters follow it',
+      'Send a photo of their home for the office to approve',
+    ],
+    shot: 'property',
+    shotAlt: 'A property page: its photo gallery, owners, and history.',
+    related: ['violations', 'dues', 'encounters'],
+  },
+  {
+    slug: 'encounters',
+    name: 'Encounters',
+    icon: 'clipboard',
+    group: 'rules',
+    summary: 'Calls, emails and visits with owners and the people who act for them, with follow-ups.',
+    headline: 'Remember every call, and what you promised.',
+    intro:
+      'Log the calls, emails and visits with owners, tenants, relatives and realtors, and assign the follow-ups. Messages, website form messages, violation letters and closing requests are logged here too, so an owner’s whole history is on one page.',
+    staff: [
+      'A log of every contact, searchable by person, property or subject',
+      'Follow-ups assigned to staff, with due dates and an overdue list',
+      'Delegates: tenants, relatives and managers authorized to speak for an owner',
+      'Send the person a note about what was decided, by email or text',
+      'Staff-only notes kept apart from what the owner can see',
+    ],
+    members: ['Their own contact history with the office, and what’s still to do'],
+    shot: 'encounters',
+    shotAlt: 'The Encounters log: recent calls, messages and letters, with open follow-ups.',
+    related: ['messages', 'violations', 'website-form'],
+  },
+  {
+    slug: 'documents',
+    name: 'Document library',
+    icon: 'file',
+    group: 'rules',
+    summary: 'Governing documents, minutes, financials and forms, searchable and versioned.',
+    headline: 'The CC&Rs, found in seconds.',
+    intro:
+      'Keep the governing documents, minutes, financials and forms in folders members can browse. Search reads the text inside PDFs, so “satellite dish” finds the right section of the CC&Rs. Uploading a new version keeps the old ones, and board files stay staff-only.',
+    staff: [
+      'Folders, with staff-only folders and documents for board records',
+      'Every version kept when you upload a new one',
+      'New and Updated labels so members notice what changed',
+      'Previews for PDFs, images and spreadsheets',
+    ],
+    members: ['Search inside every document, preview it in the page, and download it'],
+    shot: 'documents',
+    shotAlt: 'The document library: folders on the left, documents with their versions and dates.',
+    related: ['closing-documents', 'announcements', 'voting'],
+  },
+  {
+    slug: 'messages',
+    name: 'Messages',
+    icon: 'chat',
+    group: 'community',
+    summary: 'Owners and the office chat in real time, with email or text for whoever is away.',
+    headline: 'One inbox for the office, and answers owners can find again.',
+    intro:
+      'Owners write to the office from the app instead of a personal inbox. Conversations arrive live, can be assigned and closed, and whoever is away gets an email or a text, as they prefer. Each conversation is logged in Encounters.',
+    staff: [
+      'A shared inbox with unread, mine and unassigned views',
+      'Assign a conversation to whoever should answer it',
+      'Start a conversation with any member',
+      'Photos from owners, like a fixed violation, right in the thread',
+    ],
+    members: ['Message the office from the web or the app, and see every answer in one place'],
+    shot: 'messages',
+    shotAlt: 'The office’s Messages inbox with a conversation open.',
+    related: ['encounters', 'announcements', 'email'],
+  },
+  {
+    slug: 'announcements',
+    name: 'Announcements',
+    icon: 'megaphone',
+    group: 'community',
+    summary: 'News for everyone in the community, with what matters pinned to the top.',
+    headline: 'News everyone sees when they open the app.',
+    intro:
+      'Post a notice and it’s on every member’s home, with the important ones pinned to the top. Pair it with Community email when it also needs to land in inboxes.',
+    staff: ['Post, edit and pin notices', 'Show the newest on every member’s home'],
+    members: ['The community’s news, on the web and in the app'],
+    shot: 'announcements',
+    shotAlt: 'Announcements: a pinned notice about the pool opening, with older news below.',
+    related: ['email', 'messages'],
+  },
+  {
+    slug: 'email',
+    name: 'Community email',
+    icon: 'mail',
+    group: 'community',
+    summary: 'Newsletters and official notices by email and text, with delivery for each one.',
+    headline: 'Newsletters and official notices, delivered and on record.',
+    intro:
+      'Write the newsletter or the official notice once and send it to everyone, to owners only, or to staff. Members choose which kinds of news they get and how, and you see who each one reached.',
+    staff: [
+      'News and official notices, sent by email and text',
+      'Choose who gets it: every member, owners, or staff',
+      'See delivery for every message, and why any weren’t sent',
+    ],
+    members: ['Choose which news they get, by email, text or phone notification'],
+    shot: 'email',
+    shotAlt: 'Community email: past emails, who they went to, and how many were delivered.',
+    related: ['announcements', 'voting'],
+  },
+  {
+    slug: 'voting',
+    name: 'Voting',
+    icon: 'ballot',
+    group: 'community',
+    summary: 'Board elections, resolutions and polls, with secret ballots, quorum and proxies.',
+    headline: 'Elections and resolutions, with quorum counted for you.',
+    intro:
+      'Run the board election, adopt the budget, or ask a quick question. Votes can be secret, weighted by voting share or one per property, with a quorum and the share needed to pass. Paper ballots and proxies count alongside online ones, and results are certified and published when you’re ready.',
+    staff: [
+      'Elections, resolutions and questions, opened and closed on a schedule',
+      'Secret ballots, quorum, two-thirds majorities and weighted votes',
+      'Proxies, paper ballots entered by staff, and write-in candidates',
+      'See turnout as it happens, and remind those who haven’t voted',
+      'Certify the result and publish it to the community',
+    ],
+    members: [
+      'Vote online, change their vote until it closes, or give a proxy',
+      'See results once the vote closes',
+    ],
+    shot: 'voting-turnout',
+    shotAlt: 'A board election in progress: running totals, turnout against quorum, and who has voted.',
+    shot2: 'voting-ballot',
+    shot2Alt: 'An owner’s ballot for adopting the 2027 budget.',
+    related: ['board', 'email', 'documents'],
+  },
+  {
+    slug: 'reservations',
+    name: 'Amenity reservations',
+    icon: 'calendar',
+    group: 'community',
+    summary: 'The clubhouse, courts and guest suite booked online, and parking assigned.',
+    headline: 'The clubhouse calendar, without the clipboard.',
+    intro:
+      'Members book the clubhouse, courts and guest suite by the hour or the night, with your rules on length, notice and approval. Fees and deposits are paid online. Parking spaces, mailboxes and storage are assigned for the long term, with a waitlist.',
+    staff: [
+      'Rules per amenity: hours, booking length, how far ahead, and who approves',
+      'Fees and deposits charged with the booking, and deposits returned or kept',
+      'Closures for maintenance and repeating bookings like a weekly class',
+      'Parking, mailboxes and storage assigned, with a waitlist',
+    ],
+    members: ['Book a time, pay online, and see their bookings and assigned spaces'],
+    shot: 'reservations',
+    shotAlt: 'Booking the clubhouse: a day’s open times, the rules, fees and deposit.',
+    related: ['payments', 'announcements'],
+  },
+  {
+    slug: 'board',
+    name: 'Board & committees',
+    icon: 'people',
+    group: 'community',
+    summary: 'Who holds each board seat and committee role, now and before.',
+    headline: 'Who’s on the board, and who was.',
+    intro:
+      'List the board’s positions and who holds each one, with terms and history, and the committees and their members. Vacant seats show up on the staff home, and an election can seat the winner.',
+    staff: ['Positions, terms and vacancies', 'Committees, chairs and members', 'Past terms kept as history'],
+    members: ['The current board and committees, and who to talk to'],
+    shot: 'board',
+    shotAlt: 'The board page: positions, who holds each one, and vacant seats.',
+    related: ['voting', 'documents'],
+  },
+  {
+    slug: 'website-form',
+    name: 'Website contact form',
+    icon: 'globe',
+    group: 'community',
+    summary: 'A contact form for the association’s own website, with an inbox for staff.',
+    headline: 'A contact form for your website that knows your owners.',
+    intro:
+      'Paste a snippet into any website, or install the WordPress plugin. Messages arrive in an inbox for staff, owners who pick their home are matched and logged in Encounters, and spam is filtered out.',
+    staff: [
+      'Works on any website, or with the WordPress plugin',
+      'Your wording, topics, fields and accent color',
+      'Owners matched to their property and history',
+      'Spam filtered, and only your own websites can show the form',
+    ],
+    members: [],
+    shot: 'website-form',
+    shotAlt: 'The website form inbox: messages from the association’s website, matched to homes.',
+    related: ['encounters', 'messages'],
+  },
+];
+
+export const featureBySlug = (slug: string) => features.find((f) => f.slug === slug)!;
+
+/** What every community gets, whatever it turns on. */
+export const included = [
+  { icon: 'people', name: 'Members and roles', text: 'Invite owners and staff, and choose what each person can see and do.' },
+  { icon: 'key', name: 'Easy sign-in', text: 'Email and password, or Google, Apple or Facebook. Sign out other devices at once.' },
+  { icon: 'phone', name: 'Native apps', text: 'iPhone and Android apps for members and for staff, with push notifications.' },
+  { icon: 'moon', name: 'Light and dark', text: 'Every screen works in both, on every device.' },
+  { icon: 'help', name: 'Help on every page', text: 'A question mark on each screen opens the answer, with pictures.' },
+  { icon: 'shield', name: 'Audit trail', text: 'Every change, sign-in and denied attempt is recorded, with who and when.' },
+  { icon: 'switch', name: 'Several communities', text: 'Managers switch between communities; owners in two see both.' },
+  { icon: 'bell', name: 'Their choice of channel', text: 'Members choose email, text or phone notification for each kind of news.' },
+];

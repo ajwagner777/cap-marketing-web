@@ -1,0 +1,53 @@
+---
+import { features } from '../data/features';
+import { site } from '../data/site';
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+const cols = [
+  { title: 'Money', items: features.filter((f) => f.group === 'money') },
+  { title: 'Homes and rules', items: features.filter((f) => f.group === 'rules') },
+  { title: 'Community', items: features.filter((f) => f.group === 'community') },
+];
+---
+<footer class="site-footer">
+  <div class="wrap grid-f">
+    <div class="brand">
+      <a href="/" aria-label="Community Autopilot home" class="home"><Logo /></a>
+      <p>Software for homeowners associations and the people who run them.</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    {cols.map((c) => (
+      <nav aria-label={c.title}>
+        <h2>{c.title}</h2>
+        <ul>{c.items.map((f) => <li><a href={`/features/${f.slug}/`}>{f.name}</a></li>)}</ul>
+      </nav>
+    ))}
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/mobile/">Mobile apps</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href={`${site.appUrl}/login`}>Sign in</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <p>© {year} Community Autopilot</p>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--line); padding: 3.5rem 0 2rem; font-size: 0.9375rem; background: var(--surface-sunk); }
+  .grid-f { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 2rem; }
+  .brand p { color: var(--muted); margin: 1rem 0 0; max-width: 22rem; }
+  .home { text-decoration: none; }
+  h2 { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 650; margin: 0.4rem 0 0.9rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.15rem; }
+  ul a { color: var(--ink-2); text-decoration: none; display: inline-block; padding: 0.2rem 0; }
+  ul a:hover { color: var(--accent-ink); text-decoration: underline; }
+  .legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); }
+  .legal p { margin: 0; }
+  @media (max-width: 960px) { .grid-f { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 420px) { .grid-f { grid-template-columns: 1fr; } ul a { padding: 0.45rem 0; } }
+</style>

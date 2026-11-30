@@ -1,0 +1,29 @@
+/**
+ * Site-wide settings. Everything that depends on the production domain or on
+ * accounts outside this repo reads from here, so changing them is one edit
+ * (or one Vercel environment variable).
+ */
+const env = import.meta.env;
+
+export const site = {
+  name: 'Community Autopilot',
+  description:
+    'Software for homeowners associations and the people who run them: dues and payments, violation letters, voting, reservations, documents, messages and native apps, in one place.',
+  /** The web app members and staff sign in to. */
+  appUrl: (env.PUBLIC_APP_URL || 'https://app.communityautopilot.com').replace(/\/$/, ''),
+  /** Where the contact form falls back to (and where people can always write). */
+  email: env.PUBLIC_CONTACT_EMAIL || 'hello@communityautopilot.com',
+  /**
+   * Public key of the website form on Community Autopilot's own community in the app.
+   * With it, the contact page posts to the app's website-form endpoint; without it,
+   * the form opens the visitor's email app instead.
+   */
+  contactFormKey: env.PUBLIC_CONTACT_FORM_KEY || '',
+};
+
+export const nav = [
+  { href: '/features/', label: 'Features' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/mobile/', label: 'Mobile apps' },
+  { href: '/about/', label: 'About' },
+];

@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Shot from '../components/Shot.astro';
+import Cta from '../components/Cta.astro';
+import { features } from '../data/features';
+
+const faqs = [
+  {
+    q: 'Do you take a cut of what owners pay?',
+    a: 'No. Owners pay the association through its own Stripe account, and Stripe pays the association directly. We never hold the money and add no fee. Stripe charges its usual card and bank processing fees to the association’s Stripe account.',
+  },
+  {
+    q: 'What counts as a lot or unit?',
+    a: 'Every property in the community’s Properties list. Adding homes there bills from the next billing period.',
+  },
+  {
+    q: 'What happens if we change features mid-year?',
+    a: 'Change the plan whenever you like. The difference for the rest of the billing period is invoiced right away. Turning a feature off hides its pages but keeps its records, so nothing is lost if you turn it back on.',
+  },
+  {
+    q: 'Which emails and texts are charged?',
+    a: 'Emails, texts and mailed letters the community sends, such as newsletters, reminders and violation letters. Sign-in emails and our own invoices aren’t counted. Usage is billed on its own invoice after each month ends.',
+  },
+  {
+    q: 'Can a management company get its own terms?',
+    a: 'Yes. A contract can set its own price for a community, flat or per home, and how it’s billed: monthly or yearly, by invoice or automatic payment, and when it’s due.',
+  },
+  {
+    q: 'Is there a charge per person?',
+    a: 'No. Pricing is by the home, not by the person. Every owner, board member and staff member can use the web app and the mobile apps.',
+  },
+];
+---
+<Base title="Pricing" description="Community Autopilot is priced per lot or unit for the features a community turns on, or as a package. Member payments go straight to the association with no fee from us.">
+  <section class="section head">
+    <div class="wrap">
+      <span class="eyebrow">Pricing</span>
+      <h1>Priced per home, for the features you use.</h1>
+      <p class="lede">You pay for each feature your community turns on, by the number of lots and units, or for a package that bundles them. Tell us about your community and we’ll send you a price.</p>
+      <div class="actions"><a class="button" href="/contact/?topic=Pricing">Ask for a price</a></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="grid steps">
+        <div class="card">
+          <div class="num">1</div>
+          <h2 class="h3">Choose features or a package</h2>
+          <p class="muted">Pick each feature on its own, or a package that bundles several for one price. You can add any other feature to a package.</p>
+        </div>
+        <div class="card">
+          <div class="num">2</div>
+          <h2 class="h3">Priced by the home</h2>
+          <p class="muted">Each feature is priced per lot or unit, counted from your Properties list. Larger or managed communities can agree a contract price instead.</p>
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <h2 class="h3">Billed your way</h2>
+          <p class="muted">Monthly or yearly, by emailed invoice or automatic payment. The treasurer or a billing admin can see every invoice.</p>
+        </div>
+        <div class="card">
+          <div class="num">4</div>
+          <h2 class="h3">Messages by use</h2>
+          <p class="muted">Emails, texts and letters mailed for you are charged per message, on a separate invoice after each month. Sign-in emails are free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>See the total before you change it.</h2>
+        <p class="lede">The Plan page in the app shows what each feature costs for your community and the new total as you choose, before anything changes.</p>
+        <ul class="checks">
+          <li>Change the plan any time; the difference is invoiced for the rest of the period</li>
+          <li>Turn a feature off and its records stay, ready for when it’s back on</li>
+          <li>This month’s usage so far is on the Billing page</li>
+        </ul>
+      </div>
+      <Shot name="plan-focus" alt="The Plan page: the current package, add-ons, the price per lot or unit, and the total per month." sizes="(min-width: 1160px) 640px, 100vw" />
+    </div>
+  </section>
+
+  <section class="band section">
+    <div class="wrap two-col">
+      <div>
+        <span class="eyebrow">Not on the bill</span>
+        <h2>No fee on what owners pay.</h2>
+        <p class="lede">Dues and charges are paid to the association’s own Stripe account. We don’t add a fee and never hold the association’s money.</p>
+      </div>
+      <div class="card">
+        <h3>Features you can choose</h3>
+        <ul class="feature-list">
+          {features.map((f) => <li><Icon name={f.icon} size={18} /> <a href={`/features/${f.slug}/`}>{f.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Questions about pricing</h2>
+      <div class="faqs">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta title="Get a price for your community." text="Tell us how many lots and units you have and which features you’re thinking about. We’ll come back with a price and show you around." />
+</Base>
+<style>
+  .head .lede { margin-bottom: 1.75rem; }
+  .steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .steps p { margin: 0; }
+  .num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 0.9375rem; margin-bottom: 1rem; }
+  .two-col { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .two-col .checks { margin-top: 1.5rem; }
+  @media (max-width: 920px) { .two-col { grid-template-columns: 1fr; } }
+  .feature-list { list-style: none; padding: 0; margin: 0.75rem 0 0; columns: 2; column-gap: 1.5rem; }
+  .feature-list li { display: flex; gap: 0.5rem; align-items: center; padding: 0.3rem 0; break-inside: avoid; color: #9fd8ce; font-size: 0.975rem; }
+  .feature-list a { color: var(--band-ink) !important; text-decoration: none; }
+  .feature-list a:hover { text-decoration: underline; }
+  @media (max-width: 480px) { .feature-list { columns: 1; } }
+  .faqs { margin-top: 1.5rem; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 1.1rem 2rem 1.1rem 0; font-weight: 650; font-size: 1.0625rem; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 0.25rem; top: 0.9rem; font-size: 1.4rem; font-weight: 400; color: var(--muted); }
+  details[open] summary::after { content: '−'; }
+  details p { color: var(--ink-2); margin: 0 0 1.25rem; }
+</style>

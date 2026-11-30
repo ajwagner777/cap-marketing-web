@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import { features, groups, included, type GroupKey } from '../../data/features';
+const order: GroupKey[] = ['money', 'rules', 'community'];
+---
+<Base title="Features" description="Every feature in Community Autopilot: dues and payments, QuickBooks, violation letters, properties, encounters, documents, messages, voting, reservations and more. Turn on what your community needs.">
+  <section class="section page-head">
+    <div class="wrap">
+      <span class="eyebrow">Features</span>
+      <h1>Turn on what your community needs.</h1>
+      <p class="lede">Each feature adds its pages to everyone’s menu when it’s on, for staff and for owners. Start with a few and add the rest when you’re ready. Turning one off hides it and keeps its records.</p>
+    </div>
+  </section>
+
+  {order.map((g) => (
+    <section class="section group" id={g}>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{groups[g].name}</h2>
+          <p class="lede">{groups[g].blurb}</p>
+        </div>
+        <div class="grid three">
+          {features.filter((f) => f.group === g).map((f) => (
+            <a class="card feature-card" href={`/features/${f.slug}/`}>
+              <div class="icon-chip"><Icon name={f.icon} /></div>
+              <h3>{f.name}</h3>
+              <p class="muted">{f.summary}</p>
+              <span class="more">Learn more <Icon name="arrow" size={16} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Included in every plan</h2>
+        <p class="lede">Whatever features a community turns on.</p>
+      </div>
+      <div class="grid three">
+        {included.map((x) => (
+          <div class="card inc">
+            <div class="icon-chip"><Icon name={x.icon} /></div>
+            <h3>{x.name}</h3>
+            <p class="muted">{x.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
+<style>
+  .page-head { padding-bottom: 1rem; }
+  .group { padding: clamp(2rem, 4vw, 3rem) 0; }
+  .group .section-head { margin-bottom: 1.5rem; }
+  .feature-card { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; transition: border-color 150ms var(--ease), transform 150ms var(--ease); }
+  .feature-card:hover { border-color: var(--accent); color: var(--ink); }
+  .feature-card p { flex: 1; }
+  .more { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent-ink); font-weight: 600; font-size: 0.9375rem; margin-top: 0.75rem; }
+  .inc p { margin: 0; }
+</style>
