@@ -16,7 +16,7 @@ export const legal = {
   /** Its entity type and where it is organized, e.g. "a Colorado limited liability company". */
   entity: 'Arizona limited liability Company',
   /** Postal address for notices and privacy requests. */
-  address: '[MAILING ADDRESS]',
+  address: '',
   /** Where privacy and legal questions go. */
   email: 'hello@ceruleanspheres.com',
   /** The date each page takes effect, e.g. "January 1, 2027". */
