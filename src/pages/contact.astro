@@ -59,6 +59,7 @@ const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something el
           <p class="error" role="alert" hidden></p>
           <button type="submit" class="button">Send message</button>
           <p class="fineprint how" data-how>This opens your email app with the message ready to send.</p>
+          <p class="fineprint privacy">We use what you send only to reply. See our <a href="/privacy/">privacy policy</a>.</p>
         </form>
         <div class="sent" hidden tabindex="-1">
           <div class="icon-chip"><Icon name="check" /></div>
@@ -195,6 +196,7 @@ const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something el
   .error { color: var(--danger); font-weight: 550; margin: 0 0 1rem; }
   .how { margin: 0.9rem 0 0; }
   .how[hidden] { display: none; }
+  .privacy { margin: 0.6rem 0 0; }
   button[type='submit'] { width: 100%; }
   .sent { text-align: center; padding: 2rem 0; }
   .sent .icon-chip { margin: 0 auto 1rem; width: 52px; height: 52px; }

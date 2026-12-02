@@ -1,0 +1,183 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Fill from '../components/Fill.astro';
+import { legal } from '../data/legal';
+
+const toc = [
+  { id: 'summary', title: 'The short version' },
+  { id: 'who', title: 'Who we are and what this covers' },
+  { id: 'roles', title: 'Your community and us' },
+  { id: 'collect', title: 'What we collect' },
+  { id: 'use', title: 'How we use it' },
+  { id: 'messages', title: 'Email, texts, letters and notifications' },
+  { id: 'payments', title: 'Payments' },
+  { id: 'sharing', title: 'Who sees your information' },
+  { id: 'providers', title: 'Service providers we use' },
+  { id: 'website', title: 'This website and cookies' },
+  { id: 'retention', title: 'How long we keep it' },
+  { id: 'security', title: 'Security' },
+  { id: 'choices', title: 'Your choices and rights' },
+  { id: 'children', title: 'Children' },
+  { id: 'location', title: 'Where data is stored' },
+  { id: 'changes', title: 'Changes to this policy' },
+  { id: 'contact', title: 'Contact us' },
+];
+
+const providers = [
+  { name: 'Stripe', what: 'Card and bank payments. Owners pay into their community’s own Stripe account; communities pay us for their subscription through Stripe too.', data: 'Name, email, billing address, payment details (entered directly with Stripe), amounts' },
+  { name: 'Postmark', what: 'Sending email: sign-in links, notices, receipts, announcements and community email.', data: 'Name, email address, message content' },
+  { name: 'Twilio', what: 'Sending text messages, for members who choose texts.', data: 'Mobile number, message content' },
+  { name: 'DocuPost', what: 'Printing and mailing letters, such as violation letters and dues notices.', data: 'Name, mailing address, letter content' },
+  { name: 'DigitalOcean', what: 'Hosting the app and its data, and storing uploaded files (photos and documents) in private storage.', data: 'Everything stored in the app' },
+  { name: 'Google Firebase', what: 'Delivering push notifications to the iPhone and Android apps (through Apple’s push service on iPhone).', data: 'Device notification token, notification text' },
+  { name: 'Apple, Google, Facebook', what: 'Signing in, only if you choose to sign in with one of them.', data: 'Your name, email and an account identifier from that service' },
+  { name: 'Intuit QuickBooks Online', what: 'Accounting sync, only if your community connects its QuickBooks company.', data: 'Owner names, property addresses, charges, payments and payouts' },
+  { name: 'Vercel', what: 'Hosting this marketing website.', data: 'Standard web request data, such as IP address' },
+];
+---
+<Legal
+  title="Privacy policy"
+  description="What Community Autopilot collects, why, who it shares it with, and the choices owners, residents and community staff have."
+  effective={legal.privacyEffective}
+  toc={toc}
+>
+  <h2 id="summary">The short version</h2>
+  <div class="summary">
+    <p>Community Autopilot is software that homeowners associations, condominium associations and their managers use to run their communities. The information about your home and your account belongs to your community, and we handle it on their behalf to run the service.</p>
+    <p>We don’t sell personal information, we don’t show ads, and we don’t use your information to advertise to you. Payments go straight to your community’s own Stripe account, and we never see your full card or bank number.</p>
+  </div>
+
+  <h2 id="who">Who we are and what this covers</h2>
+  <p>Community Autopilot is provided by <Fill v={legal.company} />, <Fill v={legal.entity} /> (“Community Autopilot”, “we”, “us”). This policy covers:</p>
+  <ul>
+    <li>this website;</li>
+    <li>the Community Autopilot web app;</li>
+    <li>the Community Autopilot member and staff apps for iPhone and Android;</li>
+    <li>emails, texts, letters and notifications sent through the service.</li>
+  </ul>
+  <p>It applies to everyone who uses them: owners, residents and tenants (“members”), board members, committee members, managers and office staff (“staff”), people who pay for a community’s subscription, and visitors to this website.</p>
+
+  <h2 id="roles">Your community and us</h2>
+  <p>Most of the information in Community Autopilot is put there by a community: an association, or the management company that runs it on the association’s behalf. That community decides what to record about its homes and members, who on its staff can see it, which features to turn on, and what to send. For that information, <strong>the community is in charge and we act on its instructions</strong>, as its service provider.</p>
+  <p>So if you have a question about a record about you, such as a balance, a violation, a vote or a note, or you want something corrected or removed, start with your community’s board or manager. They can see and change it, and we’ll help them respond.</p>
+  <p>For a smaller set of information we decide what to collect and why: the accounts of people who buy Community Autopilot for their community, our billing records, messages sent to us through this website, and the security and usage records we keep to run the service. For that information, this policy speaks for us directly.</p>
+
+  <h2 id="collect">What we collect</h2>
+  <h3>Account and profile</h3>
+  <ul>
+    <li>Your name, email address, phone number and profile photo.</li>
+    <li>Your password, which we store only in a scrambled (hashed) form we can’t read back. If you sign in with Apple, Google or Facebook, we receive your name, email address and an identifier for that account. We never receive your password for those services.</li>
+    <li>Your notification choices: which kinds of news you want, and whether by email, text or phone notification.</li>
+  </ul>
+  <h3>Your home and your community</h3>
+  <ul>
+    <li><strong>Properties and owners:</strong> property addresses, lot or unit numbers, owners and residents, mailing addresses, ownership dates and property photos. Photos owners add wait for staff approval before others see them.</li>
+    <li><strong>Dues and charges:</strong> assessments, fees, balances, invoices, payment history and autopay settings.</li>
+    <li><strong>Violations:</strong> the violation, photos, letters sent, fines, and what you write back, including photos you send to show something was fixed.</li>
+    <li><strong>Encounters and notes:</strong> records staff keep of conversations and visits about a property.</li>
+    <li><strong>Messages and announcements:</strong> conversations between members and staff, announcements and community email.</li>
+    <li><strong>Documents:</strong> governing documents, minutes, forms and closing documents a community stores or a buyer, seller or title company requests.</li>
+    <li><strong>Votes and elections:</strong> ballots, who has voted, and results. How visible a ballot is depends on how the community sets up the vote; we keep what’s needed to count, check and certify the result.</li>
+    <li><strong>Reservations:</strong> amenity bookings.</li>
+    <li><strong>Boards and committees:</strong> who serves on them and in what role.</li>
+    <li><strong>Website contact forms:</strong> when a community puts a Community Autopilot contact form on its own website, what visitors send through it goes to that community.</li>
+  </ul>
+  <h3>Payments</h3>
+  <p>When you pay, you enter card or bank details directly with Stripe. We receive the result: the amount, the date, the status, and limited details such as the card brand and last four digits. See <a href="#payments">Payments</a>.</p>
+  <h3>Devices, security and usage</h3>
+  <ul>
+    <li>The devices you’re signed in on, such as “Member app on iPhone” or a web browser, with IP address and sign-in times, so you can see them and sign them out.</li>
+    <li>Push notification tokens for the phone apps, if you allow notifications.</li>
+    <li>An audit trail: who changed what and when, sign-ins, and attempts to do something without permission.</li>
+    <li>Ordinary server logs, such as request times, errors and IP addresses, used to keep the service running and secure.</li>
+  </ul>
+  <p>We don’t use analytics or advertising trackers in the app or the phone apps.</p>
+
+  <h2 id="use">How we use it</h2>
+  <ul>
+    <li>To run the service your community uses: showing the right records to the right people, posting dues on schedule, following up on letters, counting votes and so on.</li>
+    <li>To send what your community sends, in the way you’ve chosen to hear it.</li>
+    <li>To take payments for your community, and to bill communities for their subscription.</li>
+    <li>To keep accounts secure: checking sign-ins, signing out other devices when asked, spotting abuse and keeping the audit trail.</li>
+    <li>To answer support questions, and to fix and improve the service.</li>
+    <li>To meet legal obligations and to enforce our <a href="/terms/">terms of service</a>.</li>
+  </ul>
+  <p>We don’t sell personal information or share it for advertising, and we don’t use what communities store in Community Autopilot to market anything to their members.</p>
+
+  <h2 id="messages">Email, texts, letters and notifications</h2>
+  <p>Communities send notices, reminders, announcements and letters through Community Autopilot. Members choose, for each kind of news, whether to hear by email, text or phone notification, and can change that at any time in their account.</p>
+  <ul>
+    <li><strong>Texts</strong> are sent only to members who choose them. Message and data rates may apply. Reply STOP to stop texts, or change your choice in your account.</li>
+    <li><strong>Letters</strong> are printed and mailed for communities that send notices by post. They go to the mailing address on file, which owners can update themselves.</li>
+    <li><strong>Some notices may still reach you</strong> by mail or email whatever your choices, where the community’s governing documents or the law require it, and account messages like sign-in links and receipts are always sent.</li>
+  </ul>
+
+  <h2 id="payments">Payments</h2>
+  <p>Each community connects <strong>its own Stripe account</strong>. When an owner pays dues or a fee, the money goes from the owner to the community through Stripe and on to the community’s bank. Community Autopilot doesn’t collect or hold that money and doesn’t take a cut of it.</p>
+  <p>Stripe handles card and bank details under its own <a href="https://stripe.com/privacy" rel="noopener">privacy policy</a>. We keep payment records (amounts, dates, status, card brand and last four digits) so owners and staff can see them, and so autopay can run when an owner has set it up.</p>
+  <p>Communities and management companies pay us for Community Autopilot through Stripe as well. We keep the billing contact, plan and invoices for those accounts.</p>
+
+  <h2 id="sharing">Who sees your information</h2>
+  <ul>
+    <li><strong>Your community’s staff</strong>, such as the board, committees, the manager and the office, according to the roles the community gives them.</li>
+    <li><strong>Other members</strong> see only what the community shares with them, such as announcements, documents, a message thread they’re part of, or vote results.</li>
+    <li><strong>Former owners</strong> keep read-only access to records from the time they owned their home, such as their own payments and letters. They don’t see what happens after they sell.</li>
+    <li><strong>Buyers, sellers and title companies</strong> receive closing documents a community provides for a sale.</li>
+    <li><strong>Our service providers</strong>, listed below, only to do their part of running the service.</li>
+    <li><strong>Our own team</strong>, only when needed to support a community, fix a problem or protect the service.</li>
+    <li><strong>Others when the law requires it</strong>, such as a valid subpoena or court order, or to protect someone’s safety or rights. Where we’re allowed to, we’ll tell the community first.</li>
+    <li><strong>A buyer of our business</strong>, if Community Autopilot is sold or merged, under this policy or one at least as protective.</li>
+  </ul>
+
+  <h2 id="providers">Service providers we use</h2>
+  <p>These companies do part of the work of running Community Autopilot. Each gets only what it needs for its part, and handles it under its own terms and privacy policy.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Provider</th><th scope="col">What it does for us</th><th scope="col">What it receives</th></tr></thead>
+      <tbody>
+        {providers.map((p) => <tr><td>{p.name}</td><td>{p.what}</td><td>{p.data}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="website">This website and cookies</h2>
+  <p>This marketing website has no analytics, advertising or tracking cookies. It remembers whether you picked the light or dark theme, in your own browser. If you write to us through the contact form, we receive what you fill in (your name, email address, and if you give them your phone number, community and number of homes) with your message, and we use it only to reply and to follow up on your question.</p>
+  <p>The Community Autopilot app uses cookies and similar browser storage only to keep you signed in and to remember your settings, such as light or dark.</p>
+
+  <h2 id="retention">How long we keep it</h2>
+  <ul>
+    <li><strong>While a community uses Community Autopilot</strong>, we keep its records for as long as it does. Associations often need records for years, so turning a feature off hides it but doesn’t delete what was recorded.</li>
+    <li><strong>When a community stops using Community Autopilot</strong>, it can export its records, and we delete them within <Fill v={legal.retentionAfterCancel} />. Copies in backups are deleted within a further <Fill v={legal.backupRetention} />.</li>
+    <li><strong>Billing and tax records</strong> are kept as long as the law requires.</li>
+    <li><strong>Security records</strong>, such as the audit trail and server logs, are kept as long as needed to protect the service and investigate problems.</li>
+  </ul>
+
+  <h2 id="security">Security</h2>
+  <p>We protect information with measures including encrypted connections (HTTPS) for the website, the app and the phone apps; hashed passwords; uploaded files kept in private storage that’s reached only through the app; access limited by role; the option to sign out other devices immediately; and an audit trail of changes and sign-ins.</p>
+  <p>No system is perfectly secure. If a breach affects your personal information, we’ll tell the affected community, and you where we’re responsible for doing so, as the law requires.</p>
+
+  <h2 id="choices">Your choices and rights</h2>
+  <ul>
+    <li><strong>In your account</strong>, you can update your name, phone, photo and mailing address, choose how you hear about each kind of news, see the devices you’re signed in on and sign them out.</li>
+    <li><strong>Records your community keeps</strong>, such as balances, violations, votes and notes, are your community’s. Ask your board or manager to see, correct or remove them.</li>
+    <li><strong>Information we decide about</strong>, such as a customer account or a message to us through this website, you can ask us to show, correct or delete by writing to <a href={`mailto:${legal.email}`}>{legal.email}</a>.</li>
+  </ul>
+  <p>Depending on where you live, you may have rights under the law to see, correct, delete or get a copy of your personal information, or to object to how it’s used. We’ll answer requests as the law where you live requires, and we won’t treat you differently for making one. We may need to confirm who you are first, and where a request is about a community’s records we’ll pass it to that community.</p>
+
+  <h2 id="children">Children</h2>
+  <p>Community Autopilot is for adults managing and living in their communities. You must be at least <Fill v={legal.minimumAge} /> to have an account, and we don’t knowingly collect personal information from children under that age. If you believe a child has given us personal information, write to us and we’ll delete it.</p>
+
+  <h2 id="location">Where data is stored</h2>
+  <p>Community Autopilot’s data is stored in <Fill v={legal.dataLocation} />. Some of our service providers may process information in other countries; when they do, it’s under their own safeguards.</p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>If we change this policy, we’ll post the new version here with a new effective date. If a change is significant, we’ll also tell communities and account holders by email or in the app before it takes effect.</p>
+
+  <h2 id="contact">Contact us</h2>
+  <p>Questions about this policy or about your information:</p>
+  <address>
+    <Fill v={legal.company} /><br />
+    <Fill v={legal.address} /><br />
+    <a href={`mailto:${legal.email}`}>{legal.email}</a>
+  </address>
+</Legal>

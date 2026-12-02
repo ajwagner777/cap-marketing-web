@@ -35,6 +35,10 @@ const cols = [
   </div>
   <div class="wrap legal">
     <p>© {year} Community Autopilot</p>
+    <ul class="legal-links">
+      <li><a href="/privacy/">Privacy policy</a></li>
+      <li><a href="/terms/">Terms of service</a></li>
+    </ul>
   </div>
 </footer>
 <style>
@@ -47,7 +51,10 @@ const cols = [
   ul a { color: var(--ink-2); text-decoration: none; display: inline-block; padding: 0.2rem 0; }
   ul a:hover { color: var(--accent-ink); text-decoration: underline; }
   .legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); }
+  .legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; justify-content: space-between; }
   .legal p { margin: 0; }
+  .legal-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .legal-links a { color: var(--muted); }
   @media (max-width: 960px) { .grid-f { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
   @media (max-width: 420px) { .grid-f { grid-template-columns: 1fr; } ul a { padding: 0.45rem 0; } }
 </style>

@@ -1,0 +1,7 @@
+---
+/** A fact from src/data/legal.ts. Highlighted while it is still a [PLACEHOLDER]. */
+import { isPlaceholder } from '../data/legal';
+interface Props { v: string }
+const { v } = Astro.props;
+---
+{isPlaceholder(v) ? <mark class="fill" title="Needs filling in: src/data/legal.ts">{v}</mark> : v}
