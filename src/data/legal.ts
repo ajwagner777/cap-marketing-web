@@ -10,31 +10,31 @@ import { site } from './site';
 
 export const legal = {
   /** Shows the "draft for legal review" notice at the top of both pages. */
-  draft: true,
+  draft: false,
   /** The company that provides Community Autopilot, e.g. "Example Software LLC". */
-  company: '[COMPANY LEGAL NAME]',
+  company: 'Cerulean Spheres LLC',
   /** Its entity type and where it is organized, e.g. "a Colorado limited liability company". */
-  entity: '[ENTITY TYPE AND STATE OF ORGANIZATION]',
+  entity: 'Arizona limited liability Company',
   /** Postal address for notices and privacy requests. */
   address: '[MAILING ADDRESS]',
   /** Where privacy and legal questions go. */
-  email: site.email,
+  email: 'hello@ceruleanspheres.com',
   /** The date each page takes effect, e.g. "January 1, 2027". */
-  privacyEffective: '[EFFECTIVE DATE]',
-  termsEffective: '[EFFECTIVE DATE]',
+  privacyEffective: 'Dec 1, 2026',
+  termsEffective: 'Dec 1, 2026',
   /** The state whose law governs the terms, e.g. "Colorado". */
-  governingLaw: '[STATE]',
+  governingLaw: 'Arizona',
   /** Where disputes are heard, e.g. "the state and federal courts in Denver County, Colorado". */
-  venue: '[COURTS AND COUNTY]',
+  venue: 'the state and federal courts in Pima County, Arizona',
   /** Where the service's data is stored, e.g. "the United States". */
-  dataLocation: '[COUNTRY OR REGION]',
+  dataLocation: 'the United States',
   /** How long a former customer's data is kept before deletion, and backups after that. */
-  retentionAfterCancel: '[NUMBER] days',
-  backupRetention: '[NUMBER] days',
+  retentionAfterCancel: '30 days',
+  backupRetention: '180 days',
   /** Minimum age to have an account. */
-  minimumAge: '[13 OR 16]',
+  minimumAge: '18',
   /** Notice before changes to prices or to these terms take effect. */
-  changeNotice: '[30] days',
+  changeNotice: '30 days',
 };
 
 /** True while a value still needs filling in. */
