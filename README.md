@@ -1,6 +1,6 @@
 # Community Autopilot marketing site
 
-The public website for Community Autopilot: home, features (one page per feature), pricing, mobile apps, about, contact, privacy policy and terms of service. A static [Astro](https://astro.build) site with no CMS, hosted on Vercel. The app itself lives in the `hoa-autopilot` repo.
+The public website for Community Autopilot: home, features (one page per feature), pricing, mobile apps, about, contact, privacy policy, terms of service and data deletion policy. A static [Astro](https://astro.build) site with no CMS, hosted on Vercel. The app itself lives in the `hoa-autopilot` repo.
 
 ## Run it
 
@@ -24,7 +24,7 @@ npm run preview    # serve dist/
 | App screenshots | `src/assets/app/<name>-light.webp` and `-dark.webp`, plus `-focus-` crops without the sidebar |
 | Phone screenshots | `src/assets/phone/` |
 | Social preview image | `public/og.png` (1200×630) |
-| Privacy policy and terms | `src/pages/privacy.astro`, `src/pages/terms.astro`; company name, address, dates and other facts in `src/data/legal.ts` |
+| Privacy policy, terms and data deletion | `src/pages/privacy.astro`, `src/pages/terms.astro`, `src/pages/data-deletion.astro`; company name, address, dates and other facts in `src/data/legal.ts` |
 
 Images are resized and served as WebP at build time. Each screenshot has a light and a dark version, and the page shows the one that matches the site's theme. The theme follows the visitor's system setting until they pick one with the moon/sun button.
 
@@ -32,9 +32,9 @@ Images are resized and served as WebP at build time. Each screenshot has a light
 
 The app screenshots come from the app's demo community (`npm run seed -w @hoa/api` in `hoa-autopilot`), taken at 1440×900 at 2x, signed in as the demo users, once in each theme. To retake them, run the app with the demo seed and take the same pages again; keep the file names so the pages pick them up. Demo-only notices (the QuickBooks stand-in banner, localhost links) were removed before capture.
 
-## Privacy policy and terms
+## Privacy policy, terms and data deletion
 
-`/privacy/` and `/terms/` are drafts written for this product and still need a lawyer's review. The facts they depend on (company legal name, entity, address, effective dates, governing law, retention periods, minimum age) live in `src/data/legal.ts`. Any value still in `[SQUARE BRACKETS]` shows highlighted on the page. Once they're reviewed and filled in, set `draft: false` there to remove the draft notice at the top of both pages.
+`/privacy/`, `/terms/` and `/data-deletion/` are drafts written for this product and still need a lawyer's review. The facts they depend on (company legal name, entity, address, effective dates, governing law, retention periods, minimum age) live in `src/data/legal.ts`. Any value still in `[SQUARE BRACKETS]` shows highlighted on the page. Once they're reviewed and filled in, set `draft: false` there to remove the draft notice at the top of all three pages.
 
 The privacy policy names the service providers the app uses (Stripe, Postmark, Twilio, DocuPost, DigitalOcean, Firebase, the sign-in providers, QuickBooks, Vercel). Update its table when one is added or replaced.
 
@@ -75,6 +75,5 @@ Every push to `main` deploys to production; other branches get preview deploymen
 
 - Settle the domain, and set `SITE_URL` and `PUBLIC_APP_URL` to match.
 - Set up the inbox for the contact email address.
-- Privacy policy and terms pages (the app's production checklist needs them too), then link them in the footer.
 - Store links on `/mobile/` once the apps are published (it says "Coming to the App Store and Google Play" until then).
 - Real prices: the pricing page explains the model without numbers, since prices are entered in the app per deployment.

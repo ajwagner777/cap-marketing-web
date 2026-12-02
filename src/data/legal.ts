@@ -1,15 +1,15 @@
 /**
- * The facts the privacy policy and terms depend on. Both pages read from here,
- * so filling these in is one edit.
+ * The facts the privacy policy, terms and data deletion policy depend on. All
+ * three pages read from here, so filling these in is one edit.
  *
  * Any value still in [SQUARE BRACKETS] shows on the page highlighted, so a
- * missing fact is obvious. When a lawyer has reviewed both pages and every
+ * missing fact is obvious. When a lawyer has reviewed the pages and every
  * value is filled in, set `draft` to false to remove the draft notice.
  */
 import { site } from './site';
 
 export const legal = {
-  /** Shows the "draft for legal review" notice at the top of both pages. */
+  /** Shows the "draft for legal review" notice at the top of every legal page. */
   draft: false,
   /** The company that provides Community Autopilot, e.g. "Example Software LLC". */
   company: 'Cerulean Spheres LLC',
@@ -22,6 +22,7 @@ export const legal = {
   /** The date each page takes effect, e.g. "January 1, 2027". */
   privacyEffective: 'Dec 1, 2026',
   termsEffective: 'Dec 1, 2026',
+  deletionEffective: 'Dec 2, 2026',
   /** The state whose law governs the terms, e.g. "Colorado". */
   governingLaw: 'Arizona',
   /** Where disputes are heard, e.g. "the state and federal courts in Denver County, Colorado". */

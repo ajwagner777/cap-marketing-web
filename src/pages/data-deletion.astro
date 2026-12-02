@@ -1,0 +1,109 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Fill from '../components/Fill.astro';
+import { legal } from '../data/legal';
+
+const toc = [
+  { id: 'summary', title: 'The short version' },
+  { id: 'account', title: 'Delete your own account' },
+  { id: 'what-account', title: 'What deleting your account removes' },
+  { id: 'community-records', title: 'Records your community keeps' },
+  { id: 'sign-in', title: 'Apple, Google and Facebook sign-in' },
+  { id: 'community', title: 'When a community leaves' },
+  { id: 'ask-us', title: 'Asking us to delete information' },
+  { id: 'kept', title: 'What we keep, and why' },
+  { id: 'backups', title: 'Backups' },
+  { id: 'changes', title: 'Changes to this policy' },
+  { id: 'contact', title: 'Contact us' },
+];
+---
+<Legal
+  title="Data deletion policy"
+  description="How owners, residents, community staff and communities delete their Community Autopilot data, what is removed, what is kept and why, and how long it takes."
+  effective={legal.deletionEffective}
+  toc={toc}
+>
+  <h2 id="summary">The short version</h2>
+  <div class="summary">
+    <p>You can delete your Community Autopilot account yourself, at any time, from your account in the web app or the member app. It takes effect straight away.</p>
+    <p>Deleting your account removes you, not your home’s history. Records your community keeps about a property, such as balances, payments, violations and votes, belong to the community, and only the community can change or remove them. When a community stops using Community Autopilot, it can export its records, and then we delete them.</p>
+  </div>
+  <p>This page explains deletion in more detail. It’s part of, and follows, our <a href="/privacy/">privacy policy</a>; where the two differ, the privacy policy applies.</p>
+
+  <h2 id="account">Delete your own account</h2>
+  <p>Anyone with a Community Autopilot account (an owner, resident, board member, manager or office staff) can delete it without asking anyone:</p>
+  <ul>
+    <li><strong>On the web:</strong> sign in, open <strong>Account</strong>, and choose <strong>Delete my account</strong> at the bottom of the page.</li>
+    <li><strong>In the member app for iPhone or Android:</strong> open <strong>Account</strong> and choose <strong>Delete account</strong>.</li>
+  </ul>
+  <p>If your account has a password, we ask for it to confirm it’s you. Deletion can’t be undone. If you later want to use Community Autopilot again, your community can invite you and you’ll start a new account.</p>
+  <p><strong>If you’re the only owner of a community’s Community Autopilot account</strong>, make someone else an owner first. We won’t let a community be left with nobody who can manage it, and the app tells you this when you try.</p>
+  <p>If you can’t sign in, write to <a href={`mailto:${legal.email}`}>{legal.email}</a> from the email address on your account and we’ll help. We may need to confirm who you are first.</p>
+
+  <h2 id="what-account">What deleting your account removes</h2>
+  <ul>
+    <li>Your sign-in: your email address, name, phone number and password.</li>
+    <li>Your profile photo.</li>
+    <li>Your connections to Apple, Google or Facebook sign-in.</li>
+    <li>Your place in every community you belonged to, including any staff, board or committee role.</li>
+    <li>Your notification choices, and the phone app notification tokens for your devices.</li>
+    <li>Every device you were signed in on, which is signed out immediately.</li>
+    <li>Invitations sent to your email address that you hadn’t accepted yet.</li>
+  </ul>
+  <p>After that, you stop receiving email, texts and phone notifications from Community Autopilot as a member. A community may still need to send some notices by mail or email to a property’s owner where its governing documents or the law require it, as the privacy policy describes.</p>
+
+  <h2 id="community-records">Records your community keeps</h2>
+  <p>Most of what’s stored in Community Autopilot is put there by a community to run the association, and the community is in charge of it. Those records describe a home and its history, not your account, so they stay with the community when you delete your account. They include:</p>
+  <ul>
+    <li>property and owner records, such as the owner’s name and mailing address on file, and ownership dates;</li>
+    <li>dues, charges, invoices and payment history;</li>
+    <li>violations, the letters sent and the replies and photos sent in;</li>
+    <li>messages with staff, encounter notes and announcements;</li>
+    <li>votes, documents, reservations and board and committee records.</li>
+  </ul>
+  <p>Associations often have to keep these for years, for their accounts, audits, disputes and sales. If you want something in them corrected or removed, ask your community’s board or manager. They can see and change it, and we’ll help them respond. If you write to us about a community’s records, we’ll pass your request to that community.</p>
+
+  <h2 id="sign-in">Apple, Google and Facebook sign-in</h2>
+  <p>If you sign in with Apple, Google or Facebook, we keep your name, email address and an identifier for that account, as the privacy policy describes. To remove it:</p>
+  <ul>
+    <li><strong>To stop using that sign-in but keep your account</strong>, disconnect it under <strong>Account</strong>, in the list of sign-in methods. The connection is deleted.</li>
+    <li><strong>To delete everything</strong>, delete your account as described above. Every sign-in connection is deleted with it.</li>
+  </ul>
+  <p>You can also remove Community Autopilot from the apps connected to your Apple, Google or Facebook account in that service’s settings. That stops the service sharing your details with us at your next sign-in, but it doesn’t delete your Community Autopilot account; delete it here as well if that’s what you want.</p>
+
+  <h2 id="community">When a community leaves</h2>
+  <p>A community, or the management company that runs it, can stop using Community Autopilot by cancelling its subscription, as our <a href="/terms/">terms of service</a> describe. Then:</p>
+  <ul>
+    <li>Its staff can export its records while it subscribes and for <Fill v={legal.retentionAfterCancel} /> after the subscription ends.</li>
+    <li>After that, we delete the community’s records: its properties, owners, members, charges, payments, messages, documents, photos and everything else it stored.</li>
+    <li>Copies in backups are deleted within a further <Fill v={legal.backupRetention} />.</li>
+  </ul>
+  <p>A community that wants its records deleted sooner can ask by writing to <a href={`mailto:${legal.email}`}>{legal.email}</a> from an owner’s account email. We’ll confirm the request with the community before deleting anything, because it can’t be undone.</p>
+  <p>Payments made through a community’s own Stripe account also stay in that Stripe account, which the community controls, and an accounting sync to the community’s QuickBooks company stays in QuickBooks. We can’t delete those for the community.</p>
+
+  <h2 id="ask-us">Asking us to delete information</h2>
+  <p>For information we decide about ourselves, such as a customer’s account with us or a message sent to us through this website, you can ask us to delete it by writing to <a href={`mailto:${legal.email}`}>{legal.email}</a>. Tell us what you’d like deleted and the email address it’s under.</p>
+  <p>Depending on where you live, the law may give you a right to have your personal information deleted. We’ll answer requests as the law where you live requires, and we won’t treat you differently for making one. We may need to confirm who you are first, and where a request is about a community’s records we’ll pass it to that community.</p>
+
+  <h2 id="kept">What we keep, and why</h2>
+  <p>Even after deletion, a few records are kept, only for as long as needed:</p>
+  <ul>
+    <li><strong>Billing and tax records</strong> for a community’s subscription, as long as the law requires.</li>
+    <li><strong>Security records</strong>, such as the audit trail of who changed what and when, sign-ins and server logs, as long as needed to protect the service and investigate problems. The audit trail records that an account was deleted.</li>
+    <li><strong>Anything else the law requires us to keep</strong>, for as long as it requires.</li>
+  </ul>
+
+  <h2 id="backups">Backups</h2>
+  <p>We keep backups so that the service can be restored after a failure. Deleted information may remain in those backups until they expire, within <Fill v={legal.backupRetention} />.</p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>If we change this policy, we’ll post the new version here with a new effective date. If a change is significant, we’ll also tell communities and account holders by email or in the app before it takes effect.</p>
+
+  <h2 id="contact">Contact us</h2>
+  <p>Questions about deleting your information, or a deletion request:</p>
+  <address>
+    <Fill v={legal.company} /><br />
+    {legal.address && <><Fill v={legal.address} /><br /></>}
+    <a href={`mailto:${legal.email}`}>{legal.email}</a>
+  </address>
+</Legal>
