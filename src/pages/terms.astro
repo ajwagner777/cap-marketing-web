@@ -2,6 +2,7 @@
 import Legal from '../layouts/Legal.astro';
 import Fill from '../components/Fill.astro';
 import { legal } from '../data/legal';
+import Email from '../components/Email.astro';
 
 const toc = [
   { id: 'summary', title: 'The short version' },
@@ -110,7 +111,7 @@ const toc = [
     <li><strong>How often.</strong> Message frequency varies. Codes are sent only when you ask for one; community texts depend on what your community sends and which kinds you turn on.</li>
     <li><strong>Cost.</strong> Message and data rates may apply. Community Autopilot doesn’t charge you for texts.</li>
     <li><strong>To stop texts, reply STOP</strong> to any text from us. You’ll get one text confirming you’ve been unsubscribed, and then no more texts to that number, including sign-in codes, until you reply START. You can also turn off any kind of text, or remove your number, in your account at any time.</li>
-    <li><strong>For help, reply HELP</strong> to any text, or email <a href={`mailto:${legal.email}`}>{legal.email}</a>.</li>
+    <li><strong>For help, reply HELP</strong> to any text, or email <Email address={legal.email} />.</li>
     <li><strong>Carriers.</strong> Texts are supported on major US carriers, including AT&amp;T, T-Mobile and Verizon, and most smaller US carriers. Carriers are not liable for delayed or undelivered messages.</li>
     <li><strong>Privacy.</strong> We use your mobile number only to send the texts you’ve chosen and to keep your account secure. We don’t share mobile numbers or text consent with third parties or affiliates for their marketing. See our <a href="/privacy/">privacy policy</a>.</li>
   </ul>
@@ -175,6 +176,6 @@ const toc = [
   <address>
     <Fill v={legal.company} /><br />
     <Fill v={legal.address} /><br />
-    <a href={`mailto:${legal.email}`}>{legal.email}</a>
+    <Email address={legal.email} />
   </address>
 </Legal>

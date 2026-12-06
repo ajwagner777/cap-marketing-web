@@ -2,6 +2,7 @@
 import { features } from '../data/features';
 import { site } from '../data/site';
 import Logo from './Logo.astro';
+import Email from './Email.astro';
 const year = new Date().getFullYear();
 const cols = [
   { title: 'Money', items: features.filter((f) => f.group === 'money') },
@@ -14,7 +15,7 @@ const cols = [
     <div class="brand">
       <a href="/" aria-label="Community Autopilot home" class="home"><Logo /></a>
       <p>Software for homeowners associations and the people who run them.</p>
-      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p><Email address={site.email} /></p>
     </div>
     {cols.map((c) => (
       <nav aria-label={c.title}>

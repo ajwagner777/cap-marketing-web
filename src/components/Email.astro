@@ -1,0 +1,25 @@
+---
+/**
+ * An email address that isn't in the page's HTML. The page ships it encoded,
+ * and a small script turns it into an ordinary mailto link in the browser.
+ * With JavaScript off, readers see it spelled out ("hello at example dot com")
+ * so they can still write to it. Pass `class` to style the link.
+ */
+import { encodeEmail, spellEmail } from '../lib/email';
+interface Props { address: string; class?: string; [attr: string]: unknown }
+const { address, class: className, ...rest } = Astro.props;
+---
+<span class:list={['email-address', className]} data-email={encodeEmail(address)} {...rest}>{spellEmail(address)}</span>
+
+<script>
+  import { decodeEmail } from '../lib/email';
+  for (const el of document.querySelectorAll<HTMLElement>('span[data-email]')) {
+    const address = decodeEmail(el.dataset.email ?? '');
+    if (!address.includes('@')) continue;
+    const link = document.createElement('a');
+    for (const { name, value } of el.attributes) if (name !== 'data-email') link.setAttribute(name, value);
+    link.href = `mailto:${address}`;
+    link.textContent = address;
+    el.replaceWith(link);
+  }
+</script>

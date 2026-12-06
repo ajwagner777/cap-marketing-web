@@ -2,6 +2,7 @@
 import Legal from '../layouts/Legal.astro';
 import Fill from '../components/Fill.astro';
 import { legal } from '../data/legal';
+import Email from '../components/Email.astro';
 
 const toc = [
   { id: 'summary', title: 'The short version' },
@@ -160,7 +161,7 @@ const providers = [
   <ul>
     <li><strong>In your account</strong>, you can update your name, phone, photo and mailing address, choose how you hear about each kind of news, see the devices you’re signed in on and sign them out.</li>
     <li><strong>Records your community keeps</strong>, such as balances, violations, votes and notes, are your community’s. Ask your board or manager to see, correct or remove them.</li>
-    <li><strong>Information we decide about</strong>, such as a customer account or a message to us through this website, you can ask us to show, correct or delete by writing to <a href={`mailto:${legal.email}`}>{legal.email}</a>.</li>
+    <li><strong>Information we decide about</strong>, such as a customer account or a message to us through this website, you can ask us to show, correct or delete by writing to <Email address={legal.email} />.</li>
   </ul>
   <p>You can delete your account yourself at any time. Our <a href="/data-deletion/">data deletion policy</a> explains how, and what’s removed and kept.</p>
   <p>Depending on where you live, you may have rights under the law to see, correct, delete or get a copy of your personal information, or to object to how it’s used. We’ll answer requests as the law where you live requires, and we won’t treat you differently for making one. We may need to confirm who you are first, and where a request is about a community’s records we’ll pass it to that community.</p>
@@ -179,6 +180,6 @@ const providers = [
   <address>
     <Fill v={legal.company} /><br />
     <Fill v={legal.address} /><br />
-    <a href={`mailto:${legal.email}`}>{legal.email}</a>
+    <Email address={legal.email} />
   </address>
 </Legal>

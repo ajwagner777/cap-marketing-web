@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import Email from '../components/Email.astro';
+import { encodeEmail } from '../lib/email';
 const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something else'];
 ---
 <Base title="Contact" description="Talk to Community Autopilot about your homeowners association: a demo, pricing, or moving from another system.">
@@ -12,14 +14,14 @@ const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something el
         <h1>Tell us about your community.</h1>
         <p class="lede">Whether you’re a volunteer board, a self-managed association or a management company, we’ll show you around with your own questions in mind, and put together a price.</p>
         <ul class="facts">
-          <li><Icon name="mail" /> <span>Email us at <a href={`mailto:${site.email}`}>{site.email}</a></span></li>
+          <li><Icon name="mail" /> <span>Email us at <Email address={site.email} /></span></li>
           <li><Icon name="building" /> <span>It helps to know roughly how many lots and units you have, and what you use today.</span></li>
           <li><Icon name="key" /> <span>Already a member of a community? <a href={`${site.appUrl}/login`}>Sign in</a>, or message your office from the app.</span></li>
         </ul>
       </div>
 
       <div class="card form-card">
-        <form id="contact" novalidate data-key={site.contactFormKey} data-app={site.appUrl} data-email={site.email}>
+        <form id="contact" novalidate data-key={site.contactFormKey} data-app={site.appUrl} data-mail={encodeEmail(site.email)}>
           <div class="field">
             <label for="cf-name">Your name</label>
             <input id="cf-name" name="name" autocomplete="name" required maxlength="100" />
@@ -72,6 +74,7 @@ const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something el
 </Base>
 
 <script>
+  import { decodeEmail } from '../lib/email';
   /*
    * With a public key (PUBLIC_CONTACT_FORM_KEY), this posts to the website-form endpoint of
    * Community Autopilot's own community in the app, so messages land in its Website form inbox.
@@ -143,7 +146,7 @@ const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something el
     if (!live) {
       const subject = `${topic || 'Question'} from ${name}${data.community ? `, ${data.community.trim()}` : ''}`;
       const text = `${message}\n\n${name}\n${email}${data.phone ? `\n${data.phone}` : ''}`;
-      location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      location.href = `mailto:${decodeEmail(form.dataset.mail ?? '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
       return;
     }
 
@@ -163,7 +166,7 @@ const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something el
       sent.hidden = false;
       sent.focus();
     } catch {
-      fail(`We couldn’t send that. Email us at ${form.dataset.email} instead.`);
+      fail(`We couldn’t send that. Email us at ${decodeEmail(form.dataset.mail ?? '')} instead.`);
     } finally {
       button.disabled = false;
       button.textContent = 'Send message';

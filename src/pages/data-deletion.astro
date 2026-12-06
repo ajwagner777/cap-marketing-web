@@ -2,6 +2,7 @@
 import Legal from '../layouts/Legal.astro';
 import Fill from '../components/Fill.astro';
 import { legal } from '../data/legal';
+import Email from '../components/Email.astro';
 
 const toc = [
   { id: 'summary', title: 'The short version' },
@@ -38,7 +39,7 @@ const toc = [
   </ul>
   <p>If your account has a password, we ask for it to confirm it’s you. Deletion can’t be undone. If you later want to use Community Autopilot again, your community can invite you and you’ll start a new account.</p>
   <p><strong>If you’re the only owner of a community’s Community Autopilot account</strong>, make someone else an owner first. We won’t let a community be left with nobody who can manage it, and the app tells you this when you try.</p>
-  <p>If you can’t sign in, write to <a href={`mailto:${legal.email}`}>{legal.email}</a> from the email address on your account and we’ll help. We may need to confirm who you are first.</p>
+  <p>If you can’t sign in, write to <Email address={legal.email} /> from the email address on your account and we’ll help. We may need to confirm who you are first.</p>
 
   <h2 id="what-account">What deleting your account removes</h2>
   <ul>
@@ -78,11 +79,11 @@ const toc = [
     <li>After that, we delete the community’s records: its properties, owners, members, charges, payments, messages, documents, photos and everything else it stored.</li>
     <li>Copies in backups are deleted within a further <Fill v={legal.backupRetention} />.</li>
   </ul>
-  <p>A community that wants its records deleted sooner can ask by writing to <a href={`mailto:${legal.email}`}>{legal.email}</a> from an owner’s account email. We’ll confirm the request with the community before deleting anything, because it can’t be undone.</p>
+  <p>A community that wants its records deleted sooner can ask by writing to <Email address={legal.email} /> from an owner’s account email. We’ll confirm the request with the community before deleting anything, because it can’t be undone.</p>
   <p>Payments made through a community’s own Stripe account also stay in that Stripe account, which the community controls, and an accounting sync to the community’s QuickBooks company stays in QuickBooks. We can’t delete those for the community.</p>
 
   <h2 id="ask-us">Asking us to delete information</h2>
-  <p>For information we decide about ourselves, such as a customer’s account with us or a message sent to us through this website, you can ask us to delete it by writing to <a href={`mailto:${legal.email}`}>{legal.email}</a>. Tell us what you’d like deleted and the email address it’s under.</p>
+  <p>For information we decide about ourselves, such as a customer’s account with us or a message sent to us through this website, you can ask us to delete it by writing to <Email address={legal.email} />. Tell us what you’d like deleted and the email address it’s under.</p>
   <p>Depending on where you live, the law may give you a right to have your personal information deleted. We’ll answer requests as the law where you live requires, and we won’t treat you differently for making one. We may need to confirm who you are first, and where a request is about a community’s records we’ll pass it to that community.</p>
 
   <h2 id="kept">What we keep, and why</h2>
@@ -104,6 +105,6 @@ const toc = [
   <address>
     <Fill v={legal.company} /><br />
     {legal.address && <><Fill v={legal.address} /><br /></>}
-    <a href={`mailto:${legal.email}`}>{legal.email}</a>
+    <Email address={legal.email} />
   </address>
 </Legal>
