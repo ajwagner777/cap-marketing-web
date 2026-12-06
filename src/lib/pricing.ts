@@ -15,6 +15,37 @@ export interface PublicPricing {
   features: { key: string; name: string; description: string; dependsOn: string[]; monthly: number | null; yearly: number | null }[];
   /** Hundredths of a cent per message or letter. */
   usage: { meter: string; name: string; unit: string; rate: number | null }[];
+  /** The referral program's rewards while it runs, else null or absent (ADR-078). */
+  referral?: { referrerReward: Reward | null; refereeReward: Reward | null } | null;
+}
+
+export interface Reward {
+  kind: 'percent' | 'amount';
+  percentOff: number | null;
+  /** Cents off per month. */
+  amountOff: number | null;
+  /** Null: for as long as the community is billed. */
+  durationMonths: number | null;
+}
+
+/** "15% off for 6 months", "$25.00 off a month for 1 year". */
+export function rewardText(r: Reward) {
+  const what = r.kind === 'percent' ? `${r.percentOff}% off` : `${money(r.amountOff ?? 0)} off a month`;
+  const m = r.durationMonths;
+  const long = m == null ? 'for as long as you’re billed' : m % 12 === 0 ? `for ${m / 12} ${m === 12 ? 'year' : 'years'}` : `for ${m} ${m === 1 ? 'month' : 'months'}`;
+  return `${what} ${long}`;
+}
+
+/** The referral note, or '' when no program runs. */
+function referralNote(p: PublicPricing) {
+  const r = p.referral;
+  if (!r || (!r.referrerReward && !r.refereeReward)) return '';
+  const parts = [
+    r.refereeReward ? `they get ${esc(rewardText(r.refereeReward))} from their first invoice` : null,
+    r.referrerReward ? `once they pay their first invoice, you get ${esc(rewardText(r.referrerReward))}` : null,
+  ].filter(Boolean);
+  return `<h2 class="h3 sub">Refer a community</h2>
+<p>Every community gets its own referral link on its Plan page. When another community signs up with it, ${parts.join(', and ')}. Rewards for several referrals add up. Messages by use aren’t discounted.</p>`;
 }
 
 export type Interval = 'month' | 'year';
@@ -151,5 +182,6 @@ ${rows}
 <div class="table-wrap"><table class="prices"><tbody>
 ${usage}
 </tbody></table></div>
+${referralNote(p)}
 <p class="muted small asof">Prices in US dollars, current as of ${esc(dayText(p.asOf))}. A contract can set its own.</p>`;
 }
