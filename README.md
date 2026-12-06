@@ -45,7 +45,8 @@ All optional. Set them in Vercel under Settings → Environment Variables.
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `SITE_URL` | `https://communityautopilot.com` | Canonical URLs, Open Graph URLs, the sitemap and robots.txt |
-| `PUBLIC_APP_URL` | `https://app.communityautopilot.com` | Where "Sign in" goes, and the API the contact form posts to |
+| `PUBLIC_APP_URL` | `https://web.communityautopilot.app` | Where "Sign in" goes, and the API the contact form posts to |
+| `PUBLIC_API_URL` | `PUBLIC_APP_URL` | Where the pricing page reads live prices (`/public/pricing`) |
 | `PUBLIC_CONTACT_EMAIL` | `hello@communityautopilot.com` | Shown on the site, and the contact form's fallback |
 | `PUBLIC_CONTACT_FORM_KEY` | none | The public key of a Website form in the app (see below) |
 
@@ -60,6 +61,10 @@ To turn it on, once the app is in production:
 3. Copy the **Public key** (`cap_pk_…`) into `PUBLIC_CONTACT_FORM_KEY` in Vercel, and redeploy.
 
 Until a key is set, or if the endpoint can't be reached or the origin isn't listed, the form opens the visitor's email app with the message filled in, addressed to `PUBLIC_CONTACT_EMAIL`. Vercel preview URLs aren't on the allowed list, so previews use the email fallback.
+
+## Live prices on the pricing page
+
+`/pricing/` shows the app's current packages and feature prices, monthly and yearly, from the API's public price list (`GET {PUBLIC_API_URL}/public/pricing`; no key, any origin). The build reads it and writes the prices into the page, and the page reads it again in the browser, so a price changed in the app shows within a few minutes without a redeploy. If the list can't be reached at build time, or no prices are set yet, the page says "ask us for a price" and the browser fills prices in once it can reach them. Rendering is in `src/lib/pricing.ts`, shared by the build and the browser.
 
 ## Deploying on Vercel
 
@@ -76,4 +81,4 @@ Every push to `main` deploys to production; other branches get preview deploymen
 - Settle the domain, and set `SITE_URL` and `PUBLIC_APP_URL` to match.
 - Set up the inbox for the contact email address.
 - Store links on `/mobile/` once the apps are published (it says "Coming to the App Store and Google Play" until then).
-- Real prices: the pricing page explains the model without numbers, since prices are entered in the app per deployment.
+- Real prices: enter them in the app under Platform → Prices and packages (monthly and yearly). Until then the pricing page explains the model without numbers.

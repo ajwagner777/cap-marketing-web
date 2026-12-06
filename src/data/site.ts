@@ -10,7 +10,12 @@ export const site = {
   description:
     'Software for homeowners associations and the people who run them: dues and payments, violation letters, voting, reservations, documents, messages and native apps, in one place.',
   /** The web app members and staff sign in to. */
-  appUrl: (env.PUBLIC_APP_URL || 'https://app.communityautopilot.com').replace(/\/$/, ''),
+  appUrl: (env.PUBLIC_APP_URL || 'https://web.communityautopilot.app').replace(/\/$/, ''),
+  /**
+   * The API the pricing page reads live prices from (/public/pricing). The app
+   * serves its API on the same address, so this follows PUBLIC_APP_URL unless set.
+   */
+  apiUrl: (env.PUBLIC_API_URL || env.PUBLIC_APP_URL || 'https://web.communityautopilot.app').replace(/\/$/, ''),
   /** Where the contact form falls back to (and where people can always write). */
   email: env.PUBLIC_CONTACT_EMAIL || 'hello@communityautopilot.com',
   /**

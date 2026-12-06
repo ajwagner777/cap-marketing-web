@@ -4,11 +4,22 @@ import Icon from '../components/Icon.astro';
 import Shot from '../components/Shot.astro';
 import Cta from '../components/Cta.astro';
 import { features } from '../data/features';
+import { site } from '../data/site';
+import { bestSaving, EXAMPLE_HOMES, fetchPricing, hasPrices, renderPricing } from '../lib/pricing';
+
+// Read at build time; the browser reads it again so a later price change still shows (src/lib/pricing.ts).
+const pricing = await fetchPricing(site.apiUrl);
+const live = hasPrices(pricing);
+const saving = live ? bestSaving(pricing) : null;
 
 const faqs = [
   {
     q: 'Do you take a cut of what owners pay?',
     a: 'No. Owners pay the association through its own Stripe account, and Stripe pays the association directly. We never hold the money and add no fee. Stripe charges its usual card and bank processing fees to the association’s Stripe account.',
+  },
+  {
+    q: 'How does yearly billing work?',
+    a: 'Each feature and package has a monthly and a yearly price per home, and a year costs less than twelve months. A staff owner can switch between monthly and yearly on the Plan page at any time. The switch starts a new billing period that day, and the unused part of the old one is credited.',
   },
   {
     q: 'What counts as a lot or unit?',
@@ -32,13 +43,42 @@ const faqs = [
   },
 ];
 ---
-<Base title="Pricing" description="Community Autopilot is priced per lot or unit for the features a community turns on, or as a package. Member payments go straight to the association with no fee from us.">
+<Base title="Pricing" description="Community Autopilot is priced per lot or unit for the features a community turns on, or as a package, billed monthly or yearly. Member payments go straight to the association with no fee from us.">
   <section class="section head">
     <div class="wrap">
       <span class="eyebrow">Pricing</span>
       <h1>Priced per home, for the features you use.</h1>
-      <p class="lede">You pay for each feature your community turns on, by the number of lots and units, or for a package that bundles them. Tell us about your community and we’ll send you a price.</p>
-      <div class="actions"><a class="button" href="/contact/?topic=Pricing">Ask for a price</a></div>
+      <p class="lede">You pay for each feature your community turns on, by the number of lots and units, or for a package that bundles them. Pay monthly, or yearly for less.</p>
+      <div class="actions"><a class="button" href="#prices">See prices</a> <a class="button secondary" href="/contact/?topic=Pricing">Ask for a price</a></div>
+    </div>
+  </section>
+
+  <section class="section tight pricing" id="prices" data-api={site.apiUrl} data-live={live ? 'yes' : 'no'}>
+    <div class="wrap">
+      <div class="controls" hidden={!live}>
+        <fieldset class="interval">
+          <legend class="sr-only">Billing</legend>
+          <input type="radio" name="interval" id="iv-month" value="month" checked />
+          <label for="iv-month">Monthly</label>
+          <input type="radio" name="interval" id="iv-year" value="year" />
+          <label for="iv-year">Yearly <span class="save" data-best-saving>{saving ? `save up to ${saving}%` : ''}</span></label>
+        </fieldset>
+        <label class="homes" data-homes-box hidden>
+          <span>Homes in your community</span>
+          <input type="number" inputmode="numeric" min="1" max="100000" value={EXAMPLE_HOMES} />
+        </label>
+      </div>
+      <div id="price-list" aria-live="polite">
+        {live ? (
+          <Fragment set:html={renderPricing(pricing)} />
+        ) : (
+          <div class="card waiting">
+            <h2 class="h3">Prices for your community</h2>
+            <p class="muted">Tell us how many lots and units you have and which features you’re thinking about, and we’ll send you a price, monthly or yearly.</p>
+            <a class="button small" href="/contact/?topic=Pricing">Ask for a price</a>
+          </div>
+        )}
+      </div>
     </div>
   </section>
 
@@ -58,7 +98,7 @@ const faqs = [
         <div class="card">
           <div class="num">3</div>
           <h2 class="h3">Billed your way</h2>
-          <p class="muted">Monthly or yearly, by emailed invoice or automatic payment. The treasurer or a billing admin can see every invoice.</p>
+          <p class="muted">Monthly, or yearly for less, by emailed invoice or automatic payment. Switch any time. The treasurer or a billing admin can see every invoice.</p>
         </div>
         <div class="card">
           <div class="num">4</div>
@@ -76,6 +116,7 @@ const faqs = [
         <p class="lede">The Plan page in the app shows what each feature costs for your community and the new total as you choose, before anything changes.</p>
         <ul class="checks">
           <li>Change the plan any time; the difference is invoiced for the rest of the period</li>
+          <li>Switch between monthly and yearly billing yourself, with the saving shown first</li>
           <li>Turn a feature off and its records stay, ready for when it’s back on</li>
           <li>This month’s usage so far is on the Billing page</li>
         </ul>
@@ -115,8 +156,79 @@ const faqs = [
   </section>
   <Cta title="Get a price for your community." text="Tell us how many lots and units you have and which features you’re thinking about. We’ll come back with a price and show you around." />
 </Base>
+<script>
+  import { fetchPricing, hasPrices, money, renderPricing, bestSaving } from '../lib/pricing';
+
+  const section = document.querySelector<HTMLElement>('#prices')!;
+  const list = section.querySelector<HTMLElement>('#price-list')!;
+  const controls = section.querySelector<HTMLElement>('.controls')!;
+  const homesBox = section.querySelector<HTMLElement>('[data-homes-box]')!;
+  const homesInput = homesBox.querySelector<HTMLInputElement>('input')!;
+
+  /** Example totals follow the homes box. */
+  function applyHomes() {
+    const typed = Math.floor(Number(homesInput.value));
+    if (!(typed >= 1)) return;
+    const n = Math.min(100000, typed);
+    for (const el of list.querySelectorAll<HTMLElement>('.example')) {
+      const amount = Number(el.dataset.amount);
+      el.firstChild!.textContent = `${money(amount * n)} a ${el.dataset.interval} for `;
+      el.querySelector('[data-homes]')!.textContent = String(n);
+    }
+  }
+  homesBox.hidden = false;
+  homesInput.addEventListener('input', applyHomes);
+
+  // Prices may have changed since this page was built: show the current ones.
+  fetchPricing(section.dataset.api!).then((p) => {
+    if (!hasPrices(p)) return;
+    list.innerHTML = renderPricing(p);
+    controls.hidden = false;
+    const best = bestSaving(p);
+    section.querySelector<HTMLElement>('[data-best-saving]')!.textContent = best ? `save up to ${best}%` : '';
+    applyHomes();
+  });
+</script>
 <style>
   .head .lede { margin-bottom: 1.75rem; }
+  .head .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  /* Monthly or yearly: both are in the HTML, the switch shows one (works without JavaScript). */
+  .pricing :global(.y) { display: none; }
+  .pricing:has(#iv-year:checked) :global(.y) { display: inline; }
+  .pricing:has(#iv-year:checked) :global(.m) { display: none; }
+  .controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .controls[hidden] { display: none; }
+  .interval { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 4px; margin: 0; background: var(--surface); }
+  .interval input { position: absolute; opacity: 0; pointer-events: none; }
+  .interval label { padding: 0.5rem 1.1rem; border-radius: var(--r-pill); cursor: pointer; font-weight: 600; color: var(--ink-2); }
+  .interval input:checked + label { background: var(--accent); color: var(--on-accent); }
+  .interval input:focus-visible + label { box-shadow: var(--focus); }
+  .interval .save { font-weight: 500; font-size: 0.875rem; opacity: 0.85; }
+  .homes { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--ink-2); }
+  .homes[hidden] { display: none; }
+  .homes input { width: 7rem; min-height: 40px; padding: 0 0.75rem; border: 1px solid var(--control-border); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font: inherit; }
+  #price-list :global(.sub) { margin: 2.5rem 0 0.75rem; }
+  #price-list :global(.sub:first-child) { margin-top: 0; }
+  #price-list :global(.packages) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  #price-list :global(.package h3) { margin-bottom: 0.25rem; }
+  #price-list :global(.price) { font-size: 1.75rem; font-weight: 700; margin: 1rem 0 0.25rem; }
+  #price-list :global(.per) { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+  #price-list :global(.ask) { color: var(--muted); font-weight: 500; }
+  #price-list :global(.small) { font-size: 0.9375rem; }
+  #price-list :global(.package .checks) { margin: 1rem 0 0; }
+  #price-list :global(.example) { color: var(--ink-2); }
+  #price-list :global(.saving) { color: var(--success); }
+  #price-list :global(.table-wrap) { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+  #price-list :global(table.prices) { width: 100%; border-collapse: collapse; }
+  #price-list :global(.prices td), #price-list :global(.prices th) { padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  #price-list :global(.prices tr:last-child td) { border-bottom: 0; }
+  #price-list :global(.prices th) { font-size: 0.875rem; color: var(--muted); font-weight: 600; }
+  #price-list :global(.prices .num) { text-align: right; white-space: nowrap; }
+  #price-list :global(.asof) { margin-top: 1.25rem; }
+  @media (max-width: 560px) { #price-list :global(.prices .num) { white-space: normal; } #price-list :global(.prices .num .per) { display: block; white-space: nowrap; } }
+  .waiting { max-width: 40rem; }
+  .waiting .button { margin-top: 0.5rem; }
   .steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
   .steps p { margin: 0; }
   .num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 0.9375rem; margin-bottom: 1rem; }
