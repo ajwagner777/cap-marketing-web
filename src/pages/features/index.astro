@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Cta from '../../components/Cta.astro';
+import StartFree from '../../components/StartFree.astro';
 import { features, groups, included, type GroupKey } from '../../data/features';
 const order: GroupKey[] = ['money', 'rules', 'community'];
 ---
@@ -11,6 +12,7 @@ const order: GroupKey[] = ['money', 'rules', 'community'];
       <span class="eyebrow">Features</span>
       <h1>Turn on what your community needs.</h1>
       <p class="lede">Each feature adds its pages to everyone’s menu when it’s on, for staff and for owners. Start with a few and add the rest when you’re ready. Turning one off hides it and keeps its records.</p>
+      <div class="actions"><StartFree /><a class="button secondary" href="/pricing/">See pricing</a></div>
     </div>
   </section>
 
@@ -56,6 +58,7 @@ const order: GroupKey[] = ['money', 'rules', 'community'];
 </Base>
 <style>
   .page-head { padding-bottom: 1rem; }
+  .page-head .actions { margin-top: 1.75rem; }
   .group { padding: clamp(2rem, 4vw, 3rem) 0; }
   .group .section-head { margin-bottom: 1.5rem; }
   .feature-card { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; transition: border-color 150ms var(--ease), transform 150ms var(--ease); }

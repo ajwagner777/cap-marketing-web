@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Shot from '../components/Shot.astro';
 import Cta from '../components/Cta.astro';
+import StartFree from '../components/StartFree.astro';
+import { buildTrial, trialText } from '../lib/signup';
 import { features } from '../data/features';
 import { site } from '../data/site';
 import { bestSaving, EXAMPLE_HOMES, fetchPricing, hasPrices, renderPricing } from '../lib/pricing';
@@ -11,6 +13,8 @@ import { bestSaving, EXAMPLE_HOMES, fetchPricing, hasPrices, renderPricing } fro
 const pricing = await fetchPricing(site.apiUrl);
 const live = hasPrices(pricing);
 const saving = live ? bestSaving(pricing) : null;
+const to = { appUrl: site.appUrl, apiUrl: site.apiUrl };
+const offer = trialText(await buildTrial());
 
 const faqs = [
   {
@@ -49,11 +53,12 @@ const faqs = [
       <span class="eyebrow">Pricing</span>
       <h1>Priced per home, for the features you use.</h1>
       <p class="lede">You pay for each feature your community turns on, by the number of lots and units, or for a package that bundles them. Pay monthly, or yearly for less.</p>
-      <div class="actions"><a class="button" href="#prices">See prices</a> <a class="button secondary" href="/contact/?topic=Pricing">Ask for a price</a></div>
+      <div class="actions"><StartFree location="pricing_hero" /> <a class="button secondary" href="#prices">See prices</a></div>
+      <p class="muted small head-note">{offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. ` : ''}Need a price for a large or managed community? <a href="/contact/?topic=Pricing">Ask us</a>.</p>
     </div>
   </section>
 
-  <section class="section tight pricing" id="prices" data-api={site.apiUrl} data-live={live ? 'yes' : 'no'}>
+  <section class="section tight pricing" id="prices" data-api={site.apiUrl} data-app={site.appUrl} data-live={live ? 'yes' : 'no'}>
     <div class="wrap">
       <div class="controls" hidden={!live}>
         <fieldset class="interval">
@@ -70,12 +75,12 @@ const faqs = [
       </div>
       <div id="price-list" aria-live="polite">
         {live ? (
-          <Fragment set:html={renderPricing(pricing)} />
+          <Fragment set:html={renderPricing(pricing, to)} />
         ) : (
           <div class="card waiting">
             <h2 class="h3">Prices for your community</h2>
             <p class="muted">Tell us how many lots and units you have and which features you’re thinking about, and we’ll send you a price, monthly or yearly.</p>
-            <a class="button small" href="/contact/?topic=Pricing">Ask for a price</a>
+            <div class="waiting-actions"><StartFree class="button small" location="pricing_waiting" /> <a class="button secondary small" href="/contact/?topic=Pricing">Ask for a price</a></div>
           </div>
         )}
       </div>
@@ -120,6 +125,7 @@ const faqs = [
           <li>Turn a feature off and its records stay, ready for when it’s back on</li>
           <li>This month’s usage so far is on the Billing page</li>
         </ul>
+        <div class="row-actions"><StartFree location="pricing_plan" /></div>
       </div>
       <Shot name="plan-focus" alt="The Plan page: the current package, add-ons, the price per lot or unit, and the total per month." sizes="(min-width: 1160px) 640px, 100vw" />
     </div>
@@ -154,7 +160,7 @@ const faqs = [
       </div>
     </div>
   </section>
-  <Cta title="Get a price for your community." text="Tell us how many lots and units you have and which features you’re thinking about. We’ll come back with a price and show you around." />
+  <Cta title="Pick a package and get started." text={offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. A large or managed community? Talk to us about a contract price.` : 'Create your community and choose a package in a few minutes. A large or managed community? Talk to us about a contract price.'} />
 </Base>
 <script>
   import { fetchPricing, hasPrices, money, renderPricing, bestSaving } from '../lib/pricing';
@@ -182,7 +188,7 @@ const faqs = [
   // Prices may have changed since this page was built: show the current ones.
   fetchPricing(section.dataset.api!).then((p) => {
     if (!hasPrices(p)) return;
-    list.innerHTML = renderPricing(p);
+    list.innerHTML = renderPricing(p, { appUrl: section.dataset.app!, apiUrl: section.dataset.api! });
     controls.hidden = false;
     const best = bestSaving(p);
     section.querySelector<HTMLElement>('[data-best-saving]')!.textContent = best ? `save up to ${best}%` : '';
@@ -192,6 +198,19 @@ const faqs = [
 <style>
   .head .lede { margin-bottom: 1.75rem; }
   .head .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .head-note { margin: 1rem 0 0; }
+
+  /* Sign up on each package: one link per interval, the switch shows the matching one (ADR-088 in the app). */
+  #price-list :global(.package) { display: flex; flex-direction: column; }
+  #price-list :global(.package-cta) { margin-top: auto; padding-top: 1.25rem; }
+  #price-list :global(a.signup) { width: 100%; justify-content: center; }
+  #price-list :global(a.signup.y) { display: none; }
+  .pricing:has(#iv-year:checked) #price-list :global(a.signup.y) { display: inline-flex; }
+  .pricing:has(#iv-year:checked) #price-list :global(a.signup.m) { display: none; }
+  #price-list :global(.inline-cta) { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; justify-content: space-between; margin-top: 1rem; }
+  #price-list :global(.inline-cta p) { margin: 0; color: var(--ink-2); }
+  .waiting-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+  .row-actions { margin-top: 1.75rem; }
 
   /* Monthly or yearly: both are in the HTML, the switch shows one (works without JavaScript). */
   .pricing :global(.y) { display: none; }

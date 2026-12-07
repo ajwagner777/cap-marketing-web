@@ -5,8 +5,10 @@
  *
  * Events pushed to the data layer (set up the matching triggers in Tag Manager):
  *   sign_up  — a click on a "Start for Free" / sign-up link to the app.
- *              Parameters: method ("start_free"), cta_location, trial (true when
- *              the link carries the free-trial promo code), link_url.
+ *              Parameters: method ("start_free", or "package" for a package's
+ *              Sign up button on the pricing page), cta_location, trial (true
+ *              when the link carries the free-trial promo code), link_url, and
+ *              for a package: package (its key) and billing_interval (month/year).
  *
  * Tag Manager doesn't load at all when the browser sends Global Privacy Control,
  * as the privacy policy says.
@@ -42,13 +44,19 @@ const signupPrefix = `${site.appUrl}/signup`;
             : a.closest('.hero, .head, .page-head') ? 'hero'
             : a.closest('.cta-band, [data-cta]') ? 'cta_band'
             : 'page');
-        w.dataLayer.push({
+        var pkg = a.getAttribute('data-package');
+        var data = {
           event: 'sign_up',
-          method: 'start_free',
+          method: pkg ? 'package' : 'start_free',
           cta_location: where,
           trial: /[?&]promo=/.test(href),
           link_url: href.split('?')[0],
-        });
+        };
+        if (pkg) {
+          data.package = pkg;
+          data.billing_interval = a.getAttribute('data-interval') || undefined;
+        }
+        w.dataLayer.push(data);
       }, true);
     })(window, document);
   </script>

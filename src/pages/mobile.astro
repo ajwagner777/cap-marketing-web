@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Phone from '../components/Phone.astro';
 import Icon from '../components/Icon.astro';
 import Cta from '../components/Cta.astro';
+import StartFree from '../components/StartFree.astro';
 ---
 <Base title="Mobile apps" description="Native iPhone and Android apps for Community Autopilot: a member app for owners to pay, vote, book and message the office, and a staff app for managers on the move.">
   <section class="section head">
@@ -11,6 +12,7 @@ import Cta from '../components/Cta.astro';
       <h1>The association, in everyone’s pocket.</h1>
       <p class="lede">Two native apps for iPhone and Android, on the same account as the web. One for owners, one for the people who run the community. Both follow the phone’s light or dark setting.</p>
       <p class="soon"><span class="tag">Coming to the App Store and Google Play</span></p>
+      <div class="actions"><StartFree /><a class="button secondary" href="/pricing/">See pricing</a></div>
     </div>
   </section>
 
@@ -76,6 +78,7 @@ import Cta from '../components/Cta.astro';
 </Base>
 <style>
   .soon { margin-top: 1.5rem; }
+  .head .actions { margin-top: 1.5rem; }
   .soon .tag { font-size: 0.9375rem; padding: 0.3rem 0.8rem; }
   .app { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
   .flip { grid-template-columns: 7fr 5fr; }

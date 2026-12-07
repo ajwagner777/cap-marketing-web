@@ -32,8 +32,9 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
 </header>
 
 <script>
-  import { signupHref } from '../lib/signup';
-  // "Start for Free" links: pick up the free-trial code as it is now, not as it was at the last deploy.
+  import { linkPackage, signupHref } from '../lib/signup';
+  // "Start for Free" and package "Sign up" links: pick up the free-trial code as it is now, not as it was at the last deploy.
+  // A link's package (data-package, data-interval) stays on it.
   const starts = [...document.querySelectorAll<HTMLAnchorElement>('a[data-start-free]')];
   const first = starts[0];
   if (first?.dataset.api && first.dataset.app) {
@@ -41,7 +42,7 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
       .then((r) => (r.ok ? r.json() : null))
       .then((p) => {
         if (!p || !('trial' in p)) return;
-        for (const a of starts) a.href = signupHref(a.dataset.app!, p.trial);
+        for (const a of starts) a.href = signupHref(a.dataset.app!, p.trial, linkPackage(a));
       })
       .catch(() => {});
   }

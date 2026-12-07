@@ -1,3 +1,5 @@
+import { signupHref } from './signup';
+
 /**
  * Live prices from the app's public price list (GET /public/pricing on the API,
  * ADR-076 in hoa-autopilot). The pricing page renders them at build time, then
@@ -17,7 +19,12 @@ export interface PublicPricing {
   usage: { meter: string; name: string; unit: string; rate: number | null }[];
   /** The referral program's rewards while it runs, else null or absent (ADR-078). */
   referral?: { referrerReward: Reward | null; refereeReward: Reward | null } | null;
+  /** The free trial new communities get, else null or absent (ADR-086). */
+  trial?: { code: string } | null;
 }
+
+/** Where sign-up buttons point: the app (and the API, for refreshing the trial code; Header.astro). */
+export interface SignupTarget { appUrl: string; apiUrl: string }
 
 export interface Reward {
   kind: 'percent' | 'amount';
@@ -139,7 +146,23 @@ function example(amount: number | null, interval: Interval, homes: number) {
   return `<span class="example" data-amount="${amount}" data-interval="${interval}">${money(amount * homes)} a ${interval} for <span data-homes>${homes}</span> homes</span>`;
 }
 
-export function renderPricing(p: PublicPricing, homes = EXAMPLE_HOMES): string {
+/**
+ * "Sign up" for one package, billed monthly or yearly: a link into the app's
+ * sign-up wizard with that package already chosen (ADR-088 in hoa-autopilot).
+ * It's a Start for Free link too (data-start-free), so the trial code is kept
+ * current and the click is counted as a sign_up (Analytics.astro).
+ */
+function packageSignup(x: PublicPricing['packages'][number], interval: Interval, p: PublicPricing, to: SignupTarget) {
+  const href = signupHref(to.appUrl, p.trial, { key: x.key, interval });
+  return `<a class="button signup ${interval === 'year' ? 'y' : 'm'}" href="${esc(href)}" data-start-free data-app="${esc(to.appUrl)}" data-api="${esc(to.apiUrl)}" data-package="${esc(x.key)}" data-interval="${interval}" data-cta-location="pricing_package" aria-label="Sign up for ${esc(x.name)}, billed ${interval === 'year' ? 'yearly' : 'monthly'}">Sign up</a>`;
+}
+
+/** The plain sign-up link (no package), for the features table. */
+function plainSignup(p: PublicPricing, to: SignupTarget, label: string, cls: string, where: string) {
+  return `<a class="${cls}" href="${esc(signupHref(to.appUrl, p.trial))}" data-start-free data-app="${esc(to.appUrl)}" data-api="${esc(to.apiUrl)}" data-cta-location="${where}">${esc(label)}</a>`;
+}
+
+export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPLE_HOMES): string {
   const names = new Map(p.features.map((f) => [f.key, f.name]));
   const priced = p.packages.filter((x) => x.monthly != null || x.yearly != null);
 
@@ -152,6 +175,7 @@ export function renderPricing(p: PublicPricing, homes = EXAMPLE_HOMES): string {
   <p class="price">${both(perHome(x.monthly, 'month'), perHome(x.yearly, 'year'))}</p>
   <p class="small">${both(example(x.monthly, 'month', homes), `${example(x.yearly, 'year', homes)}${saving ? ` <span class="tag success">${saving}</span>` : ''}`)}</p>
   <ul class="checks small">${x.featureKeys.map((k) => `<li>${esc(names.get(k) ?? k)}</li>`).join('')}</ul>
+  <div class="package-cta">${packageSignup(x, 'month', p, to)}${packageSignup(x, 'year', p, to)}</div>
 </article>`;
     })
     .join('\n');
@@ -177,6 +201,7 @@ export function renderPricing(p: PublicPricing, homes = EXAMPLE_HOMES): string {
 <div class="table-wrap"><table class="prices"><thead><tr><th>Feature</th><th class="num">${both('Billed monthly', 'Billed yearly')}</th></tr></thead><tbody>
 ${rows}
 </tbody></table></div>
+<div class="inline-cta"><p>Rather pick features one by one? Sign up, then choose them on the Plan page.</p>${plainSignup(p, to, 'Start for Free', 'button secondary small', 'pricing_features')}</div>
 <h2 class="h3 sub">Messages by use</h2>
 <p class="muted">Billed after each month on its own invoice, monthly or yearly plan alike. Sign-in emails and our own invoices are free.</p>
 <div class="table-wrap"><table class="prices"><tbody>

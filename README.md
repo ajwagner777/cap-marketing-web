@@ -71,7 +71,7 @@ The site pushes one event to the data layer:
 
 | Event | When | Parameters |
 | --- | --- | --- |
-| `sign_up` | A click on any "Start for Free" link (`a[data-start-free]`) or any other link to the app's `/signup` | `method` (`start_free`), `cta_location` (`header`, `hero`, `cta_band`, `footer` or `page`; a link can set its own with `data-cta-location`), `trial` (true when the link carries the free-trial promo code), `link_url` (without the query string) |
+| `sign_up` | A click on any "Start for Free" link (`a[data-start-free]`) or any other link to the app's `/signup` | `method` (`start_free`, or `package` for a package's **Sign up** button on the pricing page), `cta_location` (`header`, `hero`, `cta_band`, `footer` or `page`; a link can set its own with `data-cta-location`, e.g. `pricing_package`, `pricing_hero`, `home_pricing`), `trial` (true when the link carries the free-trial promo code), `link_url` (without the query string), and for a package: `package` (its key) and `billing_interval` (`month` or `year`) |
 
 The event fires on the click, as the visitor leaves for the app; sign-ups completed in the app aren't seen here.
 
@@ -79,13 +79,15 @@ To set it up:
 
 1. In Google Analytics, create a GA4 property and a **Web** data stream for `https://www.communityautopilot.app`. Copy its Measurement ID (`G-…`). Under Admin → Data collection, leave Google signals off (the privacy policy says the site doesn't advertise).
 2. In Google Tag Manager, create a **Web** container. Add a **Google tag** with that Measurement ID, triggered on **Initialization – All Pages**.
-3. For the sign-up event: under Variables, add **Data Layer Variables** `cta_location`, `trial` and `link_url`. Add a **Custom Event** trigger with event name `sign_up`. Add a **Google Analytics: GA4 Event** tag, Measurement ID as above, event name `sign_up`, with event parameters `method` = `start_free`, `cta_location`, `trial` and `link_url` from those variables, fired by that trigger. Submit (publish) the container.
-4. In Google Analytics, under Admin → Events, mark `sign_up` as a key event once it has shown up, and under Custom definitions add `cta_location` and `trial` as event-scoped dimensions to report on them.
+3. For the sign-up event: under Variables, add **Data Layer Variables** `method`, `cta_location`, `trial`, `link_url`, `package` and `billing_interval`. Add a **Custom Event** trigger with event name `sign_up`. Add a **Google Analytics: GA4 Event** tag, Measurement ID as above, event name `sign_up`, with event parameters `method`, `cta_location`, `trial`, `link_url`, `package` and `billing_interval` from those variables, fired by that trigger. Submit (publish) the container.
+4. In Google Analytics, under Admin → Events, mark `sign_up` as a key event once it has shown up, and under Custom definitions add `cta_location`, `trial`, `package` and `billing_interval` as event-scoped dimensions to report on them.
 5. Copy the container ID (`GTM-…`) into `PUBLIC_GTM_ID` in Vercel (Production environment) and redeploy. Tag Manager's **Preview** mode against the live site shows the `sign_up` event when a "Start for Free" button is clicked.
 
 ## Live prices on the pricing page
 
 `/pricing/` shows the app's current packages and feature prices, monthly and yearly, from the API's public price list (`GET {PUBLIC_API_URL}/public/pricing`; no key, any origin). The build reads it and writes the prices into the page, and the page reads it again in the browser, so a price changed in the app shows within a few minutes without a redeploy. If the list can't be reached at build time, or no prices are set yet, the page says "ask us for a price" and the browser fills prices in once it can reach them. Rendering is in `src/lib/pricing.ts`, shared by the build and the browser.
+
+Each package has a **Sign up** button. It links to the app's sign-up page with the free-trial code and that package, billed the way the monthly/yearly switch shows (`/signup?promo=CODE&package=KEY&interval=year`), and the app's sign-up wizard opens its package step with it already picked (ADR-088 in hoa-autopilot). A package the app no longer offers is ignored there. The links are built by `signupHref` in `src/lib/signup.ts`, like every Start for Free link.
 
 ## Deploying on Vercel
 

@@ -19,8 +19,31 @@ export interface Trial {
   signupUrl: string;
 }
 
-export function signupHref(appUrl: string, trial: Pick<Trial, 'code'> | null | undefined) {
-  return trial?.code ? `${appUrl}/signup?promo=${encodeURIComponent(trial.code)}` : `${appUrl}/signup`;
+/** A package to have already chosen in the app's sign-up wizard (ADR-088 in hoa-autopilot). */
+export interface SignupPackage { key: string; interval?: 'month' | 'year' | null }
+
+/**
+ * APP_URL/signup, with the free-trial code when there is one and the package
+ * the visitor picked (`package=KEY&interval=month|year`). The app ignores a
+ * package it no longer offers and shows the usual choice instead.
+ */
+export function signupHref(appUrl: string, trial: Pick<Trial, 'code'> | null | undefined, pkg?: SignupPackage | null) {
+  const q = new URLSearchParams();
+  if (trial?.code) q.set('promo', trial.code);
+  if (pkg?.key) {
+    q.set('package', pkg.key);
+    if (pkg.interval) q.set('interval', pkg.interval);
+  }
+  const query = q.toString();
+  return query ? `${appUrl}/signup?${query}` : `${appUrl}/signup`;
+}
+
+/** The package on a sign-up link's data attributes (data-package, data-interval), if any. */
+export function linkPackage(a: HTMLElement): SignupPackage | null {
+  const key = a.dataset.package;
+  if (!key) return null;
+  const iv = a.dataset.interval;
+  return { key, interval: iv === 'year' || iv === 'month' ? iv : null };
 }
 
 /** "3 months free", "50% off for 3 months". Null without a trial. */
