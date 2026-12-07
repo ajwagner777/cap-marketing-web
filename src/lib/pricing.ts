@@ -70,6 +70,21 @@ const featureHref = (key: string) => {
   return SLUGS.has(slug) ? `/features/${slug}/` : null;
 };
 
+/** The app's feature key for one of this site's feature pages (dues → dues, messages → chat). */
+export function featureKeyForSlug(slug: string) {
+  return Object.entries(SLUG).find(([, s]) => s === slug)?.[0] ?? slug;
+}
+
+/**
+ * The plan pills on a feature's card (features page): one per priced package
+ * that includes it, cheapest first, or "Add-on" when no package does.
+ */
+export function planPills(p: PublicPricing, key: string): string {
+  const inPackages = sortPackages(p.packages).filter((x) => (x.monthly != null || x.yearly != null) && x.featureKeys.includes(key));
+  if (!inPackages.length) return `<span class="sr-only">Not in a package: </span><span class="tag plan addon">Add-on</span>`;
+  return `<span class="sr-only">Included in </span>${inPackages.map((x) => `<span class="tag plan">${esc(x.name)}</span>`).join('<span class="sr-only">, </span>')}`;
+}
+
 /** The homes an example total is worked out for, until the visitor moves the slider. */
 export const EXAMPLE_HOMES = 100;
 
