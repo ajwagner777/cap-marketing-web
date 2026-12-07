@@ -36,6 +36,10 @@
   --band-muted: #a9b5af;
   --band-line: #2f3b36;
   --shot-frame: #dfe6e2;
+  --hero: #dde6e2;        /* the opening section of every page */
+  --hero-line: #cbd6d1;
+  --hero-frame: #ccd8d3;  /* screenshot frames sitting on the hero */
+  --hero-muted: #535f5a;  /* --muted, kept at 4.5:1 on the hero */
   --shadow-shot: 0 1px 2px rgb(22 32 28 / 0.06), 0 24px 48px -20px rgb(22 32 28 / 0.28);
 
   --font: 'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -75,6 +79,10 @@
   --band-muted: #9ba7a1;
   --band-line: #26322d;
   --shot-frame: #222d29;
+  --hero: #1c2723;
+  --hero-line: #2c3934;
+  --hero-frame: #2a3632;
+  --hero-muted: #9ba7a1;
   --shadow-shot: 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 48px -20px rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }
@@ -106,6 +114,17 @@ ul { padding-left: 1.2em; }
 .narrow { max-width: 760px; }
 .section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .section.tight { padding-top: clamp(2rem, 4vw, 3rem); }
+
+/* Hero: the opening section of every page sits on its own shade, darker than
+   the canvas in light mode and a little lighter in dark mode. Applied here by
+   position so pages don't need a class; legal pages are one long document
+   and stay on the canvas. */
+main > section:first-child:not(.legal-page) {
+  --muted: var(--hero-muted);
+  background: var(--hero);
+  border-bottom: 1px solid var(--hero-line);
+}
+main > section:first-child:not(.legal-page) .shot { background: var(--hero-frame); }
 .eyebrow {
   display: inline-block; font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--accent-ink); margin-bottom: 0.9rem;
