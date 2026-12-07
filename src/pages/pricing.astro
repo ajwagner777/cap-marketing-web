@@ -53,7 +53,7 @@ const faqs = [
       <h1>Priced per home, for the features you use.</h1>
       <p class="lede">You pay for each feature your community turns on, by the number of lots and units, or for a package that bundles them. Pay monthly, or yearly for less.</p>
       <div class="actions"><StartFree location="pricing_hero" /> <a class="button secondary" href="#prices">See prices</a></div>
-      <p class="muted small head-note">{offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. ` : ''}Need a price for a large or managed community? <a href="/contact/?topic=Pricing">Ask us</a>.</p>
+      <p class="muted small head-note">{offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. ` : ''}More than {maxHomes.toLocaleString('en-US')} homes? <a href="/contact/?topic=Pricing">Talk to Sales</a>.</p>
     </div>
   </section>
 
@@ -78,7 +78,7 @@ const faqs = [
           <a class="button secondary talk" href="/contact/?topic=Pricing" data-talk-sales data-cta-location="pricing_talk_sales">Talk to Sales</a>
         </div>
       </div>
-      <p class="over-note" data-over-note hidden>More than <span data-max>{maxHomes.toLocaleString('en-US')}</span> homes, or a management company with several communities? <a href="/contact/?topic=Pricing" data-talk-sales>Talk to Sales</a> for a price made for you.</p>
+      <p class="over-note" data-over-note hidden>More than <span data-max>{maxHomes.toLocaleString('en-US')}</span> homes? <a href="/contact/?topic=Pricing" data-talk-sales>Talk to Sales</a> and we’ll help you get started.</p>
       <div id="price-list" aria-live="polite">
         {live ? (
           <Fragment set:html={renderPricing(pricing, to)} />
@@ -104,7 +104,7 @@ const faqs = [
         <div class="card">
           <div class="num">2</div>
           <h2 class="h3">Priced by the home</h2>
-          <p class="muted">Each feature is priced per lot or unit, counted from your Properties list. Larger or managed communities can agree a contract price instead.</p>
+          <p class="muted">Each feature is priced per lot or unit, counted from your Properties list.</p>
         </div>
         <div class="card">
           <div class="num">3</div>
@@ -166,7 +166,7 @@ const faqs = [
       </div>
     </div>
   </section>
-  <Cta title="Pick a package and get started." text={offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. A large or managed community? Talk to us about a contract price.` : 'Create your community and choose a package in a few minutes. A large or managed community? Talk to us about a contract price.'} />
+  <Cta title="Pick a package and get started." text={offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin.` : 'Create your community and choose a package in a few minutes.'} />
 </Base>
 <script>
   import { fetchPricing, hasPrices, maxHomesOf, money, renderPricing, bestSaving } from '../lib/pricing';
