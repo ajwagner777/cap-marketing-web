@@ -212,13 +212,15 @@ const nav = [
   .inc p { margin: 0; }
 
   /* Each box's own icon, blown up behind the text: 135% of the box's height,
-     anchored to the right edge and centred vertically, so the top and bottom
-     run off the box. Faint enough that the text stays readable in both modes.
+     anchored to the right edge, then turned 15° counter-clockwise and pushed
+     half its width off the right side and 15% of its height down, so it runs
+     off the box. Faint enough that the text stays readable in both modes.
      The icon is a child component, so these reach it with :global. */
   .feature-card, .inc { position: relative; overflow: hidden; isolation: isolate; }
   .card :global(.bg-icon) {
     position: absolute; z-index: -1; pointer-events: none;
     right: 0; top: -17.5%; height: 135%; width: auto; aspect-ratio: 1;
+    transform: translate(50%, 15%) rotate(-15deg);
     color: var(--accent); opacity: 0.08;
     transition: opacity 150ms var(--ease);
   }
