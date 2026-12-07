@@ -206,8 +206,15 @@ function plainSignup(p: PublicPricing, to: SignupTarget, label: string, cls: str
   return `<a class="${cls}" href="${esc(signupHref(to.appUrl, p.trial))}" data-start-free data-app="${esc(to.appUrl)}" data-api="${esc(to.apiUrl)}" data-cta-location="${where}">${esc(label)}</a>`;
 }
 
+/** "Contact form" from "contact_form": only if the price list ever leaves a name out, so visitors never see a key. */
+const readable = (key: string) => {
+  const s = key.replace(/^package:/, '').replace(/[_-]+/g, ' ').trim();
+  return s ? s[0]!.toUpperCase() + s.slice(1) : key;
+};
+
 export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPLE_HOMES): string {
-  const names = new Map(p.features.map((f) => [f.key, f.name]));
+  const names = new Map(p.features.map((f) => [f.key, f.name?.trim() || readable(f.key)]));
+  const label = (k: string) => names.get(k) ?? readable(k);
   const priced = sortPackages(p.packages.filter((x) => x.monthly != null || x.yearly != null));
 
   const packageCards = priced
@@ -218,7 +225,7 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
   ${x.description ? `<p class="muted">${esc(x.description)}</p>` : ''}
   <p class="price">${both(perHome(x.monthly, 'month'), perHome(x.yearly, 'year'))}</p>
   <p class="small">${both(example(x.monthly, 'month', homes), `${example(x.yearly, 'year', homes)}${saving ? ` <span class="tag success">${saving}</span>` : ''}`)}</p>
-  <ul class="checks small">${x.featureKeys.map((k) => `<li>${esc(names.get(k) ?? k)}</li>`).join('')}</ul>
+  <ul class="checks small">${x.featureKeys.map((k) => `<li>${esc(label(k))}</li>`).join('')}</ul>
   <div class="package-cta">${packageSignup(x, 'month', p, to)}${packageSignup(x, 'year', p, to)}</div>
 </article>`;
     })
@@ -235,8 +242,8 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
   const rows = features
     .map((f) => {
       const href = featureHref(f.key);
-      const name = href ? `<a href="${href}">${esc(f.name)}</a>` : esc(f.name);
-      const needs = f.dependsOn.length ? `<div class="muted small">Needs ${f.dependsOn.map((d) => esc(names.get(d) ?? d)).join(', ')}</div>` : '';
+      const name = href ? `<a href="${href}">${esc(label(f.key))}</a>` : esc(label(f.key));
+      const needs = f.dependsOn.length ? `<div class="muted small">Needs ${f.dependsOn.map((d) => esc(label(d))).join(', ')}</div>` : '';
       const saving = savingText(f.monthly, f.yearly);
       const cells = priced
         .map((x) => (x.featureKeys.includes(f.key)
