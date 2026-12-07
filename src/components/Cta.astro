@@ -1,10 +1,15 @@
 ---
 import { site } from '../data/site';
 import Email from './Email.astro';
+import StartFree from './StartFree.astro';
+import { buildTrial, trialText } from '../lib/signup';
 interface Props { title?: string; text?: string }
+const offer = trialText(await buildTrial());
 const {
-  title = 'See it with your own community’s numbers.',
-  text = 'Tell us how many homes you have and what you need. We’ll show you around and put together a price.',
+  title = 'Set up your community in a few minutes.',
+  text = offer
+    ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. Questions first? Talk to us and we’ll show you around.`
+    : 'Create your community, choose a package and invite your board. Questions first? Talk to us and we’ll show you around.',
 } = Astro.props;
 ---
 <section class="cta-band band">
@@ -14,7 +19,8 @@ const {
       <p class="lede">{text}</p>
     </div>
     <div class="actions">
-      <a class="button" href="/contact/">Talk to us</a>
+      <StartFree />
+      <a class="button ghost on-band" href="/contact/">Talk to us</a>
       <Email class="button ghost on-band" address={site.email} />
     </div>
   </div>
@@ -24,8 +30,8 @@ const {
   .cta { display: flex; gap: 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .cta h2 { max-width: 30rem; }
   .cta .lede { margin: 0; max-width: 34rem; }
-  .cta-band .button:not(.ghost) { background: #72c2b5; color: #0d201d; }
-  .cta-band .button:not(.ghost):hover { background: #93d3c8; }
+  .cta-band :global(.button:not(.ghost)) { background: #72c2b5; color: #0d201d; }
+  .cta-band :global(.button:not(.ghost):hover) { background: #93d3c8; }
   .on-band { color: #9fd8ce; }
   .on-band:hover { color: #c5ebe4; }
 </style>

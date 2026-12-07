@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Shot from '../../components/Shot.astro';
 import Cta from '../../components/Cta.astro';
+import StartFree from '../../components/StartFree.astro';
 import { features, featureBySlug, groups, type Feature } from '../../data/features';
 
 export function getStaticPaths() {
@@ -21,7 +22,7 @@ const related = f.related.map(featureBySlug);
       </div>
       <h1>{f.headline}</h1>
       <p class="lede">{f.intro}</p>
-      <div class="actions"><a class="button" href="/contact/">Talk to us</a><a class="button secondary" href="/pricing/">Pricing</a></div>
+      <div class="actions"><StartFree /><a class="button secondary" href="/pricing/">Pricing</a></div>
     </div>
   </section>
 

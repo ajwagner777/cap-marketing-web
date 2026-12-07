@@ -1,0 +1,9 @@
+---
+/** The main call to action: sign up with the free-trial code (src/lib/signup.ts). */
+import { site } from '../data/site';
+import { buildTrial, signupHref } from '../lib/signup';
+interface Props { class?: string; label?: string }
+const { class: className = 'button', label = 'Start for Free' } = Astro.props;
+const trial = await buildTrial();
+---
+<a class={className} href={signupHref(site.appUrl, trial)} data-start-free data-app={site.appUrl} data-api={site.apiUrl}>{label}</a>

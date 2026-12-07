@@ -4,6 +4,7 @@ import Shot from '../components/Shot.astro';
 import Phone from '../components/Phone.astro';
 import Icon from '../components/Icon.astro';
 import Cta from '../components/Cta.astro';
+import StartFree from '../components/StartFree.astro';
 import { features, groups, included, type GroupKey } from '../data/features';
 
 const sections: { key: GroupKey; shot: string; alt: string; title: string }[] = [
@@ -23,7 +24,7 @@ const sections: { key: GroupKey; shot: string; alt: string; title: string }[] = 
           And an app where every owner can pay, book, vote and ask, so the office isn’t the only way in.
         </p>
         <div class="actions">
-          <a class="button" href="/contact/">Talk to us</a>
+          <StartFree />
           <a class="button secondary" href="/features/">See every feature</a>
         </div>
       </div>
