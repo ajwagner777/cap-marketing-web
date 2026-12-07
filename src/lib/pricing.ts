@@ -173,9 +173,9 @@ function both(monthly: string, yearly: string) {
   return `<span class="m">${monthly}</span><span class="y">${yearly}</span>`;
 }
 
-/** Just the amount, for the comparison table whose heading says "per home / month". */
-function amountOnly(amount: number | null) {
-  return amount == null ? '<span class="ask">Ask us</span>' : money(amount);
+/** "$0.30 as an add-on", under a feature's name in the comparison table (its heading says per home / month). */
+function addon(amount: number | null) {
+  return amount == null ? '<span class="ask">Ask us for an add-on price</span>' : `${money(amount)} as an add-on`;
 }
 
 function perHome(amount: number | null, interval: Interval) {
@@ -243,19 +243,21 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
     .map((f) => {
       const href = featureHref(f.key);
       const name = href ? `<a href="${href}">${esc(label(f.key))}</a>` : esc(label(f.key));
-      const needs = f.dependsOn.length ? `<div class="muted small">Needs ${f.dependsOn.map((d) => esc(label(d))).join(', ')}</div>` : '';
+      const needsText = f.dependsOn.length ? `Needs ${f.dependsOn.map((d) => label(d)).join(', ')}` : '';
+      // An "i" with a tooltip: hover, keyboard focus or a tap shows it; screen readers get the label.
+      const needs = needsText ? ` <span class="info" tabindex="0" role="img" aria-label="${esc(needsText)}" data-tip="${esc(needsText)}">i</span>` : '';
       const saving = savingText(f.monthly, f.yearly);
       const cells = priced
         .map((x) => (x.featureKeys.includes(f.key)
           ? `<td class="inc yes">${CHECK}<span class="sr-only">Included in ${esc(x.name)}</span></td>`
           : `<td class="inc no"><span aria-hidden="true">–</span><span class="sr-only">Not in ${esc(x.name)}</span></td>`))
         .join('');
-      return `<tr><th scope="row">${name}${needs}</th><td class="num">${both(amountOnly(f.monthly), `${amountOnly(f.yearly)}${saving ? `<div class="saving small">${saving}</div>` : ''}`)}</td>${cells}</tr>`;
+      return `<tr><th scope="row">${name}${needs}<div class="addon small">${both(addon(f.monthly), `${addon(f.yearly)}${saving ? ` <span class="saving">${saving}</span>` : ''}`)}</div></th>${cells}</tr>`;
     })
     .join('\n');
 
   const signupRow = priced.length
-    ? `<tfoot><tr><th scope="row" class="muted small">Sign up</th><td></td>${priced.map((x) => `<td class="inc">${packageSignup(x, 'month', p, to, 'button small secondary', 'pricing_compare')}${packageSignup(x, 'year', p, to, 'button small secondary', 'pricing_compare')}</td>`).join('')}</tr></tfoot>`
+    ? `<tfoot><tr><th scope="row" class="muted small">Sign up</th>${priced.map((x) => `<td class="inc">${packageSignup(x, 'month', p, to, 'button small secondary', 'pricing_compare')}${packageSignup(x, 'year', p, to, 'button small secondary', 'pricing_compare')}</td>`).join('')}</tr></tfoot>`
     : '';
 
   const usage = p.usage
@@ -265,10 +267,10 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
   return `${priced.length ? `<h2 class="h3 sub">Packages</h2>
 <div class="grid packages">${packageCards}</div>` : ''}
 <h2 class="h3 sub">${priced.length ? 'Compare packages' : 'Features on their own'}</h2>
-<p class="muted">${priced.length ? 'What each package includes, and what every feature costs on its own. Add any feature to a package, or choose features one by one without one.' : 'Choose features one by one. Each is priced per lot or unit.'}</p>
+<p class="muted">${priced.length ? 'What each package includes, and what each feature costs as an add-on. Add any feature to a package, or choose features one by one without one.' : 'Choose features one by one. Each is priced per lot or unit.'}</p>
 <div class="table-wrap compare-wrap"><table class="prices compare${priced.length ? '' : ' solo'}">
-<caption class="sr-only">${priced.length ? 'Packages compared, with each feature’s price on its own, per home' : 'Each feature’s price per home'}</caption>
-<thead><tr><th scope="col">Feature</th><th scope="col" class="num">On its own<span class="pkg-price">${both('per home / month', 'per home / year')}</span></th>${pkgHeads}</tr></thead>
+<caption class="sr-only">${priced.length ? 'Packages compared, with each feature’s add-on price per home' : 'Each feature’s add-on price per home'}</caption>
+<thead><tr><th scope="col">Feature<span class="pkg-price">${both('Add-on prices per home / month', 'Add-on prices per home / year')}</span></th>${pkgHeads}</tr></thead>
 <tbody>
 ${rows}
 </tbody>${signupRow}</table></div>

@@ -290,12 +290,22 @@ const faqs = [
   #price-list :global(.asof) { margin-top: 1.25rem; }
   /* Package comparison: features down the side, each one's own price, then a column per package. */
   #price-list :global(.compare-wrap) { position: relative; } /* keeps the sr-only labels inside the scroller */
-  #price-list :global(table.compare) { min-width: 36rem; }
+  #price-list :global(table.compare) { min-width: 30rem; }
   #price-list :global(table.compare.solo) { min-width: 0; }
   #price-list :global(.compare thead th) { vertical-align: bottom; color: var(--ink); font-size: 0.9375rem; }
   #price-list :global(.compare .pkg) { text-align: center; min-width: 8.5rem; }
   #price-list :global(.compare .pkg-price) { display: block; font-weight: 500; font-size: 0.8125rem; color: var(--muted); margin-top: 0.2rem; }
   #price-list :global(.compare tbody th) { font-weight: 600; color: var(--ink); font-size: 1rem; }
+  #price-list :global(.compare .addon) { font-weight: 500; color: var(--ink-2); margin-top: 0.15rem; }
+  #price-list :global(.compare .addon .saving) { font-weight: 600; }
+  /* "Needs …" as an i with a tooltip. Shown on hover and on focus (a tap focuses it, Safari included, thanks to tabindex). */
+  #price-list :global(.info) { position: relative; display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 0.3rem; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--muted); font: italic 600 11px/1 Georgia, serif; vertical-align: 2px; cursor: help; }
+  #price-list :global(.info:hover), #price-list :global(.info:focus-visible), #price-list :global(.info:focus) { color: var(--accent-ink); border-color: var(--accent); outline: none; }
+  #price-list :global(.info:focus-visible) { box-shadow: var(--focus); }
+  #price-list :global(.info::after) { content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-30%); z-index: 3; width: max-content; max-width: 14rem; padding: 0.45rem 0.65rem; border-radius: 8px; background: var(--ink); color: var(--canvas); font-family: var(--font); font-size: 0.8125rem; line-height: 1.35; font-weight: 500; font-style: normal; text-align: left; white-space: normal; box-shadow: 0 4px 14px rgb(0 0 0 / 0.18); opacity: 0; visibility: hidden; transition: opacity 0.12s; pointer-events: none; }
+  #price-list :global(.info:hover::after), #price-list :global(.info:focus::after) { opacity: 1; visibility: visible; }
+  /* The row with an open tooltip sits above the rows below it (each name cell is sticky, so each stacks on its own). */
+  #price-list :global(.compare th[scope=row]:hover), #price-list :global(.compare th[scope=row]:focus-within) { z-index: 4; }
   #price-list :global(.compare th[scope=row]) { position: sticky; left: 0; background: var(--surface); z-index: 1; }
   #price-list :global(.compare .inc) { text-align: center; vertical-align: middle; }
   #price-list :global(.compare .inc.yes) { color: var(--accent-ink); background: color-mix(in srgb, var(--accent-tint) 45%, transparent); }
