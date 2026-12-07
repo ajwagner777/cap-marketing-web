@@ -13,7 +13,8 @@ export interface PublicPricing {
   currency: string;
   basis: 'per_unit';
   asOf: string;
-  packages: { key: string; name: string; description: string; featureKeys: string[]; monthly: number | null; yearly: number | null }[];
+  /** `popular`: the one package marked "Most popular" under Platform → Prices (ADR-091 in the app). */
+  packages: { key: string; name: string; description: string; featureKeys: string[]; monthly: number | null; yearly: number | null; popular?: boolean }[];
   features: { key: string; name: string; description: string; dependsOn: string[]; monthly: number | null; yearly: number | null }[];
   /** Hundredths of a cent per message or letter. */
   usage: { meter: string; name: string; unit: string; rate: number | null }[];
@@ -217,16 +218,21 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
   const label = (k: string) => names.get(k) ?? readable(k);
   const priced = sortPackages(p.packages.filter((x) => x.monthly != null || x.yearly != null));
 
+  const anyPopular = priced.some((x) => x.popular);
   const packageCards = priced
     .map((x) => {
       const saving = savingText(x.monthly, x.yearly);
-      return `<article class="card package">
+      // The package marked "Most popular" in the app gets a bigger, highlighted card; the others' buttons step back.
+      const star = !!x.popular;
+      const btn = star || !anyPopular ? 'button' : 'button secondary';
+      return `<article class="card package${star ? ' popular' : ''}"${star ? ' aria-label="' + esc(x.name) + ', most popular"' : ''}>
+  ${star ? '<span class="badge">Most popular</span>' : ''}
   <h3>${esc(x.name)}</h3>
   ${x.description ? `<p class="muted">${esc(x.description)}</p>` : ''}
   <p class="price">${both(perHome(x.monthly, 'month'), perHome(x.yearly, 'year'))}</p>
   <p class="small">${both(example(x.monthly, 'month', homes), `${example(x.yearly, 'year', homes)}${saving ? ` <span class="tag success">${saving}</span>` : ''}`)}</p>
   <ul class="checks small">${x.featureKeys.map((k) => `<li>${esc(label(k))}</li>`).join('')}</ul>
-  <div class="package-cta">${packageSignup(x, 'month', p, to)}${packageSignup(x, 'year', p, to)}</div>
+  <div class="package-cta">${packageSignup(x, 'month', p, to, btn)}${packageSignup(x, 'year', p, to, btn)}</div>
 </article>`;
     })
     .join('\n');
@@ -236,7 +242,7 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
   const features = p.features.map((f, i) => ({ f, i, n: inCount(f.key) })).sort((a, b) => b.n - a.n || a.i - b.i).map((e) => e.f);
 
   const pkgHeads = priced
-    .map((x) => `<th scope="col" class="pkg">${esc(x.name)}<span class="pkg-price">${both(x.monthly == null ? 'Ask us' : `${money(x.monthly)} per home / month`, x.yearly == null ? 'Ask us' : `${money(x.yearly)} per home / year`)}</span></th>`)
+    .map((x) => `<th scope="col" class="pkg${x.popular ? ' popular' : ''}">${x.popular ? '<span class="pkg-badge">Most popular</span>' : ''}${esc(x.name)}<span class="pkg-price">${both(x.monthly == null ? 'Ask us' : `${money(x.monthly)} per home / month`, x.yearly == null ? 'Ask us' : `${money(x.yearly)} per home / year`)}</span></th>`)
     .join('');
 
   const rows = features
