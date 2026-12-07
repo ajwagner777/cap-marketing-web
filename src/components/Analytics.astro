@@ -1,0 +1,58 @@
+---
+/**
+ * Google Tag Manager, and through it Google Analytics. Renders nothing unless
+ * PUBLIC_GTM_ID is set (Vercel production), so local builds and previews stay clean.
+ *
+ * Events pushed to the data layer (set up the matching triggers in Tag Manager):
+ *   sign_up  — a click on a "Start for Free" / sign-up link to the app.
+ *              Parameters: method ("start_free"), cta_location, trial (true when
+ *              the link carries the free-trial promo code), link_url.
+ *
+ * Tag Manager doesn't load at all when the browser sends Global Privacy Control,
+ * as the privacy policy says.
+ */
+import { site } from '../data/site';
+
+interface Props { part: 'head' | 'body' }
+const { part } = Astro.props;
+const id = site.gtmId;
+const signupPrefix = `${site.appUrl}/signup`;
+---
+{id && part === 'head' && (
+  <script is:inline define:vars={{ id, signupPrefix }}>
+    (function (w, d) {
+      if (navigator.globalPrivacyControl) return;
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+      d.head.appendChild(s);
+
+      // Sign-up clicks. "Start for Free" links carry data-start-free; any other
+      // link into the app's sign-up page counts too.
+      d.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.href || '';
+        if (!a.hasAttribute('data-start-free') && href.indexOf(signupPrefix) !== 0) return;
+        var where = a.getAttribute('data-cta-location')
+          || (a.closest('header') ? 'header'
+            : a.closest('footer') ? 'footer'
+            : a.closest('.hero, .head, .page-head') ? 'hero'
+            : a.closest('.cta-band, [data-cta]') ? 'cta_band'
+            : 'page');
+        w.dataLayer.push({
+          event: 'sign_up',
+          method: 'start_free',
+          cta_location: where,
+          trial: /[?&]promo=/.test(href),
+          link_url: href.split('?')[0],
+        });
+      }, true);
+    })(window, document);
+  </script>
+)}
+{id && part === 'body' && (
+  <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(id)}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+)}

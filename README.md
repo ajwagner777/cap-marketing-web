@@ -36,7 +36,7 @@ The app screenshots come from the app's demo community (`npm run seed -w @hoa/ap
 
 `/privacy/`, `/terms/` and `/data-deletion/` are drafts written for this product and still need a lawyer's review. The facts they depend on (company legal name, entity, address, effective dates, governing law, retention periods, minimum age) live in `src/data/legal.ts`. Any value still in `[SQUARE BRACKETS]` shows highlighted on the page. Once they're reviewed and filled in, set `draft: false` there to remove the draft notice at the top of all three pages.
 
-The privacy policy names the service providers the app uses (Stripe, Postmark, Twilio, DocuPost, DigitalOcean, Firebase, the sign-in providers, QuickBooks, Vercel). Update its table when one is added or replaced.
+The privacy policy names the service providers the app uses (Stripe, Postmark, Twilio, DocuPost, DigitalOcean, Firebase, the sign-in providers, QuickBooks, Vercel, and Google Analytics/Tag Manager for this site). Update its table when one is added or replaced.
 
 ## Environment variables
 
@@ -49,6 +49,7 @@ All optional. Set them in Vercel under Settings → Environment Variables.
 | `PUBLIC_API_URL` | `PUBLIC_APP_URL` | Where the pricing page reads live prices (`/public/pricing`) |
 | `PUBLIC_CONTACT_EMAIL` | `hello@communityautopilot.com` | Shown on the site, and the contact form's fallback |
 | `PUBLIC_CONTACT_FORM_KEY` | none | The public key of a Website form in the app (see below) |
+| `PUBLIC_GTM_ID` | none | Google Tag Manager container ID (`GTM-XXXXXXX`), which runs Google Analytics (see below). Set it for Production only, so previews aren't counted |
 
 ## The contact form
 
@@ -61,6 +62,26 @@ To turn it on, once the app is in production:
 3. Copy the **Public key** (`cap_pk_…`) into `PUBLIC_CONTACT_FORM_KEY` in Vercel, and redeploy.
 
 Until a key is set, or if the endpoint can't be reached or the origin isn't listed, the form opens the visitor's email app with the message filled in, addressed to `PUBLIC_CONTACT_EMAIL`. Vercel preview URLs aren't on the allowed list, so previews use the email fallback.
+
+## Google Analytics (through Tag Manager)
+
+`src/components/Analytics.astro`, included on every page by `src/layouts/Base.astro`, adds the Google Tag Manager snippet when `PUBLIC_GTM_ID` is set at build time, and nothing at all when it isn't (local builds and preview deployments). It also skips loading Tag Manager for visitors whose browser sends Global Privacy Control, as the privacy policy says. Google Analytics itself is configured inside Tag Manager, not in this repo.
+
+The site pushes one event to the data layer:
+
+| Event | When | Parameters |
+| --- | --- | --- |
+| `sign_up` | A click on any "Start for Free" link (`a[data-start-free]`) or any other link to the app's `/signup` | `method` (`start_free`), `cta_location` (`header`, `hero`, `cta_band`, `footer` or `page`; a link can set its own with `data-cta-location`), `trial` (true when the link carries the free-trial promo code), `link_url` (without the query string) |
+
+The event fires on the click, as the visitor leaves for the app; sign-ups completed in the app aren't seen here.
+
+To set it up:
+
+1. In Google Analytics, create a GA4 property and a **Web** data stream for `https://www.communityautopilot.app`. Copy its Measurement ID (`G-…`). Under Admin → Data collection, leave Google signals off (the privacy policy says the site doesn't advertise).
+2. In Google Tag Manager, create a **Web** container. Add a **Google tag** with that Measurement ID, triggered on **Initialization – All Pages**.
+3. For the sign-up event: under Variables, add **Data Layer Variables** `cta_location`, `trial` and `link_url`. Add a **Custom Event** trigger with event name `sign_up`. Add a **Google Analytics: GA4 Event** tag, Measurement ID as above, event name `sign_up`, with event parameters `method` = `start_free`, `cta_location`, `trial` and `link_url` from those variables, fired by that trigger. Submit (publish) the container.
+4. In Google Analytics, under Admin → Events, mark `sign_up` as a key event once it has shown up, and under Custom definitions add `cta_location` and `trial` as event-scoped dimensions to report on them.
+5. Copy the container ID (`GTM-…`) into `PUBLIC_GTM_ID` in Vercel (Production environment) and redeploy. Tag Manager's **Preview** mode against the live site shows the `sign_up` event when a "Start for Free" button is clicked.
 
 ## Live prices on the pricing page
 

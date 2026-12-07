@@ -5,4 +5,5 @@ interface ImportMetaEnv {
   readonly PUBLIC_API_URL?: string;
   readonly PUBLIC_CONTACT_FORM_KEY?: string;
   readonly PUBLIC_CONTACT_EMAIL?: string;
+  readonly PUBLIC_GTM_ID?: string;
 }

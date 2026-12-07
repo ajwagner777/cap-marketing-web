@@ -5,6 +5,14 @@
  */
 const env = import.meta.env;
 
+function gtmId(value: string | undefined): string {
+  const id = (value || '').trim().toUpperCase();
+  if (!id) return '';
+  if (/^GTM-[A-Z0-9]+$/.test(id)) return id;
+  console.warn(`PUBLIC_GTM_ID "${value}" isn't a Tag Manager container ID (GTM-XXXXXXX); analytics is off.`);
+  return '';
+}
+
 export const site = {
   name: 'Community Autopilot',
   description:
@@ -24,6 +32,11 @@ export const site = {
    * the form opens the visitor's email app instead.
    */
   contactFormKey: env.PUBLIC_CONTACT_FORM_KEY || '',
+  /**
+   * Google Tag Manager container ID (GTM-XXXXXXX). Google Analytics runs through it.
+   * Unset (local builds, previews) means no tag and no tracking at all.
+   */
+  gtmId: gtmId(env.PUBLIC_GTM_ID),
 };
 
 export const nav = [
