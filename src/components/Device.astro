@@ -1,0 +1,27 @@
+---
+/**
+ * A screenshot from one of the apps inside its phone: an iPhone for the iOS
+ * capture, an Android phone for the Android one, on a transparent background.
+ * The pictures in src/assets/device are made by tool/device_frames.py from the
+ * raw store screenshots (icons/app-icons/<app>/screenshots/raw in hoa-autopilot).
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { name: string; alt: string; label?: string; class?: string; eager?: boolean }
+const { name, alt, label, class: className, eager = false } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/device/*.png');
+const key = `../assets/device/${name}.png`;
+if (!all[key]) throw new Error(`No device picture ${key}`);
+const src = (await all[key]()).default;
+---
+<figure class:list={['device', className]}>
+  <Image src={src} alt={alt} widths={[320, 640]} sizes="(max-width: 560px) 45vw, 320px" format="webp" quality={82} loading={eager ? 'eager' : 'lazy'} />
+  {label && <figcaption>{label}</figcaption>}
+</figure>
+<style>
+  .device { margin: 0; text-align: center; }
+  .device img { width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgb(15 30 25 / 0.22)); }
+  :global(:root[data-theme='dark']) .device img { filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.5)); }
+  figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 0.75rem; font-weight: 600; }
+</style>

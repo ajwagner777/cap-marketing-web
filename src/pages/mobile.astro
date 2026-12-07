@@ -1,6 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Phone from '../components/Phone.astro';
+import Device from '../components/Device.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import { site } from '../data/site';
+import { anyStore, buildApps } from '../lib/apps';
+
+const inStores = anyStore(await buildApps(site.apiUrl));
 import Icon from '../components/Icon.astro';
 import Cta from '../components/Cta.astro';
 import StartFree from '../components/StartFree.astro';
@@ -11,7 +16,7 @@ import StartFree from '../components/StartFree.astro';
       <span class="eyebrow">Mobile apps</span>
       <h1>The association, in everyone’s pocket.</h1>
       <p class="lede">Two native apps for iPhone and Android, on the same account as the web. One for owners, one for the people who run the community. Both follow the phone’s light or dark setting.</p>
-      <p class="soon"><span class="tag">Coming to the App Store and Google Play</span></p>
+      {!inStores && <p class="soon" data-stores-soon><span class="tag">Coming to the App Store and Google Play</span></p>}
       <div class="actions"><StartFree /><a class="button secondary" href="/pricing/">See pricing</a></div>
     </div>
   </section>
@@ -32,11 +37,11 @@ import StartFree from '../components/StartFree.astro';
           <li>Notifications on the phone for the news they choose</li>
           <li>Sign in with Apple, Google, Facebook or a password</li>
         </ul>
+        <StoreButtons app="member" />
       </div>
       <div class="phones">
-        <Phone light="member-payments" alt="Member app: Payments, with four charges due and a Pay button." />
-        <Phone light="member-notice" alt="Member app: a violation notice with buttons to say it’s fixed or ask for more time." />
-        <Phone class="third" light="member-documents" alt="Member app: searching the document library for insurance." />
+        <Device name="member-ios-01" label="iPhone" eager alt="Member app on an iPhone: the home screen with what's owed, a notice about the property and open votes." />
+        <Device name="member-android-02" label="Android" alt="Member app on an Android phone: Payments, with two charges due and a Pay button." />
       </div>
     </div>
   </section>
@@ -56,11 +61,11 @@ import StartFree from '../components/StartFree.astro';
           <li>Approve reservations and owners’ photos, and invite new members</li>
           <li>Post announcements, run votes and certify results</li>
         </ul>
+        <StoreButtons app="staff" />
       </div>
       <div class="phones">
-        <Phone light="12-violation-light" dark="12-violation-dark" alt="Staff app: a violation with its letters, photos and status." />
-        <Phone light="22-encounter-light" dark="22-encounter-dark" alt="Staff app: an encounter with its notes and follow-up." />
-        <Phone class="third" light="102-votes-light" dark="102-votes-dark" alt="Staff app: the list of votes with their turnout." />
+        <Device name="staff-ios-01" label="iPhone" alt="Staff app on an iPhone: the home screen listing what needs attention today." />
+        <Device name="staff-android-02" label="Android" alt="Staff app on an Android phone: the list of violations with their status." />
       </div>
     </div>
   </section>
@@ -84,13 +89,12 @@ import StartFree from '../components/StartFree.astro';
   .flip { grid-template-columns: 7fr 5fr; }
   .flip .app-copy { order: 2; }
   .app-copy .lede { margin-bottom: 1.5rem; }
-  .phones { display: flex; gap: clamp(0.75rem, 2vw, 1.25rem); justify-content: center; align-items: flex-start; }
-  .phones :global(.phone) { flex: 1; max-width: 230px; }
-  .phones :global(.phone:nth-child(2)) { margin-top: 2.5rem; }
+  .phones { display: flex; gap: clamp(1rem, 3vw, 2rem); justify-content: center; align-items: flex-start; }
+  .phones :global(.device) { flex: 1; max-width: 270px; }
+  .phones :global(.device:nth-child(2)) { margin-top: 3rem; }
   @media (max-width: 920px) {
     .app, .flip { grid-template-columns: 1fr; }
     .flip .app-copy { order: 0; }
   }
-  @media (max-width: 560px) { .phones :global(.third) { display: none; } }
   .card p { margin: 0; }
 </style>

@@ -1,0 +1,41 @@
+---
+/** App Store and Google Play buttons for one app, from Platform → Mobile apps in the app (src/lib/apps.ts). */
+import { site } from '../data/site';
+import { buildApps, renderStores, type MobileApp } from '../lib/apps';
+
+interface Props { app: MobileApp }
+const { app } = Astro.props;
+const html = renderStores(app, await buildApps(site.apiUrl));
+---
+<div class="stores" data-stores={app} data-api={site.apiUrl} set:html={html} />
+
+<script>
+  import { anyStore, fetchApps, renderStores, type MobileApp } from '../lib/apps';
+  // Pick up links added since the last deploy.
+  const boxes = [...document.querySelectorAll<HTMLElement>('[data-stores]')];
+  const api = boxes[0]?.dataset.api;
+  if (api) {
+    fetchApps(api).then((p) => {
+      if (!p) return;
+      for (const b of boxes) b.innerHTML = renderStores(b.dataset.stores as MobileApp, p);
+      if (anyStore(p)) document.querySelector('[data-stores-soon]')?.remove();
+    });
+  }
+</script>
+
+<style>
+  .stores { margin-top: 1.75rem; }
+  .stores :global(.store-row) { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .stores :global(.store) {
+    display: inline-flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0.45rem 1.1rem 0.45rem 0.9rem;
+    border-radius: 12px; background: #0b0f0d; color: #fff; text-decoration: none; border: 1px solid #0b0f0d;
+    font-weight: 600; font-size: 1.125rem; line-height: 1.1;
+  }
+  .stores :global(.store:hover) { background: #1d2522; color: #fff; }
+  .stores :global(.store span) { display: flex; flex-direction: column; text-align: left; }
+  .stores :global(.store small) { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.02em; opacity: 0.85; }
+  :global(:root[data-theme='dark']) .stores :global(.store) { border-color: #4a5a54; }
+  .stores :global(.stores-note) { margin: 0.6rem 0 0; font-size: 0.875rem; color: var(--muted); }
+  .stores :global(.stores-soon) { margin: 0; }
+  .stores :global(.stores-soon .tag) { font-size: 0.9375rem; padding: 0.3rem 0.8rem; }
+</style>

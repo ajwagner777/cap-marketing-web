@@ -32,6 +32,16 @@ Images are resized and served as WebP at build time. Each screenshot has a light
 
 The app screenshots come from the app's demo community (`npm run seed -w @hoa/api` in `hoa-autopilot`), taken at 1440×900 at 2x, signed in as the demo users, once in each theme. To retake them, run the app with the demo seed and take the same pages again; keep the file names so the pages pick them up. Demo-only notices (the QuickBooks stand-in banner, localhost links) were removed before capture.
 
+### Phones on the Mobile apps page
+
+`/mobile/` shows each app in an iPhone and in an Android phone, on a transparent background (`src/components/Device.astro`, pictures in `src/assets/device/`). They're made from the raw store screenshots in `hoa-autopilot/icons/app-icons/<app>/screenshots/raw/` (the uncaptioned frames behind the App Store and Play uploads):
+
+```sh
+python3 tool/device_frames.py ~/Development/hoa-autopilot/icons/app-icons/member/screenshots/raw /tmp/framed
+```
+
+It writes `<app>-<ios|android>-NN.png` (720 px wide); copy the ones the page uses into `src/assets/device/`.
+
 ## Privacy policy, terms and data deletion
 
 `/privacy/`, `/terms/` and `/data-deletion/` are drafts written for this product and still need a lawyer's review. The facts they depend on (company legal name, entity, address, effective dates, governing law, retention periods, minimum age) live in `src/data/legal.ts`. Any value still in `[SQUARE BRACKETS]` shows highlighted on the page. Once they're reviewed and filled in, set `draft: false` there to remove the draft notice at the top of all three pages.
@@ -88,6 +98,12 @@ To set it up:
 `/pricing/` shows the app's current packages and feature prices, monthly and yearly, from the API's public price list (`GET {PUBLIC_API_URL}/public/pricing`; no key, any origin). The build reads it and writes the prices into the page, and the page reads it again in the browser, so a price changed in the app shows within a few minutes without a redeploy. If the list can't be reached at build time, or no prices are set yet, the page says "ask us for a price" and the browser fills prices in once it can reach them. Rendering is in `src/lib/pricing.ts`, shared by the build and the browser.
 
 Each package has a **Sign up** button. It links to the app's sign-up page with the free-trial code and that package, billed the way the monthly/yearly switch shows (`/signup?promo=CODE&package=KEY&interval=year`), and the app's sign-up wizard opens its package step with it already picked (ADR-088 in hoa-autopilot). A package the app no longer offers is ignored there. The links are built by `signupHref` in `src/lib/signup.ts`, like every Start for Free link.
+
+## App Store and Google Play buttons
+
+The Mobile apps page shows each app's store buttons from the app's public list (`GET {PUBLIC_API_URL}/public/apps`, ADR-090 in hoa-autopilot), set in the app under **Platform → Mobile apps**. Like prices, it's read at build time and again in the browser (`src/lib/apps.ts`), so adding a link needs no redeploy. A store without a link gets no button ("Coming soon to Google Play"); with no links at all the page says "Coming to the App Store and Google Play".
+
+The buttons go to the web app's **Get the app** page (`getAppUrl`, `/get-app/<app>?store=ios|android`), not to the store: someone not signed in there goes straight on to the store, and someone signed in can hand the app their name and how they sign in, so the app asks only for their password.
 
 ## Deploying on Vercel
 
