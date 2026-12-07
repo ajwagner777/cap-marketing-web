@@ -7,13 +7,16 @@ import StartFree from '../components/StartFree.astro';
 import { buildTrial, trialText } from '../lib/signup';
 import { features } from '../data/features';
 import { site } from '../data/site';
-import { bestSaving, EXAMPLE_HOMES, fetchPricing, hasPrices, renderPricing } from '../lib/pricing';
+import { bestSaving, EXAMPLE_HOMES, fetchPricing, hasPrices, maxHomesOf, renderPricing } from '../lib/pricing';
 
 // Read at build time; the browser reads it again so a later price change still shows (src/lib/pricing.ts).
 const pricing = await fetchPricing(site.apiUrl);
 const live = hasPrices(pricing);
 const saving = live ? bestSaving(pricing) : null;
 const to = { appUrl: site.appUrl, apiUrl: site.apiUrl };
+// The slider's top, set in the app under Platform → Prices; past it, Talk to Sales.
+const maxHomes = maxHomesOf(pricing);
+const startHomes = Math.min(EXAMPLE_HOMES, maxHomes);
 const offer = trialText(await buildTrial());
 
 const faqs = [
@@ -68,11 +71,18 @@ const faqs = [
           <input type="radio" name="interval" id="iv-year" value="year" />
           <label for="iv-year">Yearly <span class="save" data-best-saving>{saving ? `save up to ${saving}%` : ''}</span></label>
         </fieldset>
-        <label class="homes" data-homes-box hidden>
-          <span>Homes in your community</span>
-          <input type="number" inputmode="numeric" min="1" max="100000" value={EXAMPLE_HOMES} />
-        </label>
+        <div class="homes-row">
+          <div class="homes" data-homes-box data-max={maxHomes} hidden>
+            <label for="homes-range">Homes in your community</label>
+            <div class="slider">
+              <input type="range" id="homes-range" min="1" max={maxHomes + 1} step="1" value={startHomes} aria-describedby="homes-out" />
+              <output id="homes-out" for="homes-range" aria-live="polite">{startHomes} homes</output>
+            </div>
+          </div>
+          <a class="button secondary talk" href="/contact/?topic=Pricing" data-talk-sales data-cta-location="pricing_talk_sales">Talk to Sales</a>
+        </div>
       </div>
+      <p class="over-note" data-over-note hidden>More than <span data-max>{maxHomes.toLocaleString('en-US')}</span> homes, or a management company with several communities? <a href="/contact/?topic=Pricing" data-talk-sales>Talk to Sales</a> for a price made for you.</p>
       <div id="price-list" aria-live="polite">
         {live ? (
           <Fragment set:html={renderPricing(pricing, to)} />
@@ -87,7 +97,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section tight">
+  <section class="band section steps-band" aria-label="How pricing works">
     <div class="wrap">
       <div class="grid steps">
         <div class="card">
@@ -117,10 +127,10 @@ const faqs = [
   <section class="section">
     <div class="wrap two-col">
       <div>
-        <h2>See the total before you change it.</h2>
-        <p class="lede">The Plan page in the app shows what each feature costs for your community and the new total as you choose, before anything changes.</p>
+        <h2>Change your plan any time.</h2>
+        <p class="lede">Start with what you need today. As your community grows, or wants to do more, we grow with you: add features, move to a bigger package, or switch to yearly billing, and the Plan page shows the new total before anything changes.</p>
         <ul class="checks">
-          <li>Change the plan any time; the difference is invoiced for the rest of the period</li>
+          <li>Change the plan whenever you like; the difference is invoiced for the rest of the period</li>
           <li>Switch between monthly and yearly billing yourself, with the saving shown first</li>
           <li>Turn a feature off and its records stay, ready for when it’s back on</li>
           <li>This month’s usage so far is on the Billing page</li>
@@ -163,27 +173,39 @@ const faqs = [
   <Cta title="Pick a package and get started." text={offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. A large or managed community? Talk to us about a contract price.` : 'Create your community and choose a package in a few minutes. A large or managed community? Talk to us about a contract price.'} />
 </Base>
 <script>
-  import { fetchPricing, hasPrices, money, renderPricing, bestSaving } from '../lib/pricing';
+  import { fetchPricing, hasPrices, maxHomesOf, money, renderPricing, bestSaving } from '../lib/pricing';
 
   const section = document.querySelector<HTMLElement>('#prices')!;
   const list = section.querySelector<HTMLElement>('#price-list')!;
   const controls = section.querySelector<HTMLElement>('.controls')!;
   const homesBox = section.querySelector<HTMLElement>('[data-homes-box]')!;
-  const homesInput = homesBox.querySelector<HTMLInputElement>('input')!;
+  const range = homesBox.querySelector<HTMLInputElement>('input[type=range]')!;
+  const out = homesBox.querySelector<HTMLOutputElement>('output')!;
+  const overNote = section.querySelector<HTMLElement>('[data-over-note]')!;
+  const talk = section.querySelectorAll<HTMLAnchorElement>('a[data-talk-sales]');
+  const talkButton = section.querySelector<HTMLAnchorElement>('a.talk')!;
+  let max = Number(homesBox.dataset.max) || 500;
 
-  /** Example totals follow the homes box. */
+  /** The slider's last notch means "more than the top": prices give way to Talk to Sales. */
   function applyHomes() {
-    const typed = Math.floor(Number(homesInput.value));
-    if (!(typed >= 1)) return;
-    const n = Math.min(100000, typed);
+    const n = Math.max(1, Math.floor(Number(range.value)) || 1);
+    const over = n > max;
+    const label = over ? `${max.toLocaleString('en-US')}+ homes` : `${n.toLocaleString('en-US')} ${n === 1 ? 'home' : 'homes'}`;
+    out.textContent = label;
+    range.setAttribute('aria-valuetext', over ? `More than ${max.toLocaleString('en-US')} homes` : label);
+    section.toggleAttribute('data-over', over);
+    overNote.hidden = !over;
+    talkButton.classList.toggle('secondary', !over);
+    for (const a of talk) a.href = `/contact/?topic=Pricing&homes=${over ? `${max}%2B` : n}`;
+    if (over) return;
     for (const el of list.querySelectorAll<HTMLElement>('.example')) {
-      const amount = Number(el.dataset.amount);
-      el.firstChild!.textContent = `${money(amount * n)} a ${el.dataset.interval} for `;
-      el.querySelector('[data-homes]')!.textContent = String(n);
+      el.querySelector('[data-total]')!.textContent = money(Number(el.dataset.amount) * n);
+      el.querySelector('[data-homes]')!.textContent = n.toLocaleString('en-US');
     }
   }
   homesBox.hidden = false;
-  homesInput.addEventListener('input', applyHomes);
+  range.addEventListener('input', applyHomes);
+  applyHomes();
 
   // Prices may have changed since this page was built: show the current ones.
   fetchPricing(section.dataset.api!).then((p) => {
@@ -192,6 +214,14 @@ const faqs = [
     controls.hidden = false;
     const best = bestSaving(p);
     section.querySelector<HTMLElement>('[data-best-saving]')!.textContent = best ? `save up to ${best}%` : '';
+    const top = maxHomesOf(p);
+    if (top !== max) {
+      const wasOver = Number(range.value) > max;
+      max = top;
+      range.max = String(top + 1);
+      if (wasOver) range.value = String(top + 1);
+      overNote.querySelector('[data-max]')?.replaceChildren(top.toLocaleString('en-US'));
+    }
     applyHomes();
   });
 </script>
@@ -224,9 +254,22 @@ const faqs = [
   .interval input:checked + label { background: var(--accent); color: var(--on-accent); }
   .interval input:focus-visible + label { box-shadow: var(--focus); }
   .interval .save { font-weight: 500; font-size: 0.875rem; opacity: 0.85; }
-  .homes { display: inline-flex; align-items: center; gap: 0.75rem; color: var(--ink-2); }
+  /* Homes slider and Talk to Sales. The slider needs JavaScript; without it Talk to Sales stays. */
+  .homes-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1.25rem; flex: 1 1 26rem; justify-content: flex-end; }
+  .homes { display: flex; flex-direction: column; gap: 0.35rem; color: var(--ink-2); flex: 1 1 18rem; max-width: 30rem; }
   .homes[hidden] { display: none; }
-  .homes input { width: 7rem; min-height: 40px; padding: 0 0.75rem; border: 1px solid var(--control-border); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font: inherit; }
+  .homes label { font-weight: 600; font-size: 0.9375rem; }
+  .slider { display: flex; align-items: center; gap: 1rem; }
+  .slider input { flex: 1; min-width: 0; height: 40px; accent-color: var(--accent); cursor: pointer; margin: 0; }
+  .slider input:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-pill); }
+  .slider output { min-width: 6.5rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+  .talk { flex: none; }
+  .over-note { margin: -0.5rem 0 1.5rem; padding: 0.9rem 1.1rem; border-radius: var(--r-panel); background: var(--accent-tint); color: var(--accent-ink); font-weight: 500; }
+  .over-note[hidden] { display: none; }
+  .over-note a { font-weight: 700; }
+  /* Past the slider's top: the totals give way to Talk to Sales. */
+  .pricing[data-over] #price-list :global(.example) { visibility: hidden; }
+  @media (max-width: 640px) { .homes-row { justify-content: stretch; } .homes { max-width: none; } .talk { width: 100%; justify-content: center; } }
   #price-list :global(.sub) { margin: 2.5rem 0 0.75rem; }
   #price-list :global(.sub:first-child) { margin-top: 0; }
   #price-list :global(.packages) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
@@ -245,12 +288,29 @@ const faqs = [
   #price-list :global(.prices th) { font-size: 0.875rem; color: var(--muted); font-weight: 600; }
   #price-list :global(.prices .num) { text-align: right; white-space: nowrap; }
   #price-list :global(.asof) { margin-top: 1.25rem; }
+  /* Package comparison: features down the side, each one's own price, then a column per package. */
+  #price-list :global(.compare-wrap) { position: relative; } /* keeps the sr-only labels inside the scroller */
+  #price-list :global(table.compare) { min-width: 36rem; }
+  #price-list :global(table.compare.solo) { min-width: 0; }
+  #price-list :global(.compare thead th) { vertical-align: bottom; color: var(--ink); font-size: 0.9375rem; }
+  #price-list :global(.compare .pkg) { text-align: center; min-width: 8.5rem; }
+  #price-list :global(.compare .pkg-price) { display: block; font-weight: 500; font-size: 0.8125rem; color: var(--muted); margin-top: 0.2rem; }
+  #price-list :global(.compare tbody th) { font-weight: 600; color: var(--ink); font-size: 1rem; }
+  #price-list :global(.compare th[scope=row]) { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+  #price-list :global(.compare .inc) { text-align: center; vertical-align: middle; }
+  #price-list :global(.compare .inc.yes) { color: var(--accent-ink); background: color-mix(in srgb, var(--accent-tint) 45%, transparent); }
+  #price-list :global(.compare .inc.no) { color: var(--muted); }
+  #price-list :global(.compare .tick) { display: inline-block; vertical-align: middle; }
+  #price-list :global(.compare tfoot td), #price-list :global(.compare tfoot th) { border-bottom: 0; border-top: 1px solid var(--line); }
+  #price-list :global(.compare tfoot a.signup) { width: auto; }
+  @media (max-width: 560px) { #price-list :global(.compare th[scope=row]) { min-width: 8.5rem; max-width: 10rem; } #price-list :global(.compare td), #price-list :global(.compare th) { padding: 0.7rem 0.75rem; } }
   @media (max-width: 560px) { #price-list :global(.prices .num) { white-space: normal; } #price-list :global(.prices .num .per) { display: block; white-space: nowrap; } }
   .waiting { max-width: 40rem; }
   .waiting .button { margin-top: 0.5rem; }
   .steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
   .steps p { margin: 0; }
-  .num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 0.9375rem; margin-bottom: 1rem; }
+  .steps .card h2 { color: var(--band-ink); }
+  .num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #72c2b5; color: #0d1412; font-weight: 700; font-size: 0.9375rem; margin-bottom: 1rem; }
   .two-col { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
   .two-col .checks { margin-top: 1.5rem; }
   @media (max-width: 920px) { .two-col { grid-template-columns: 1fr; } }

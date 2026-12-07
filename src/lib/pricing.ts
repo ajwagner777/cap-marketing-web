@@ -21,6 +21,8 @@ export interface PublicPricing {
   referral?: { referrerReward: Reward | null; refereeReward: Reward | null } | null;
   /** The free trial new communities get, else null or absent (ADR-086). */
   trial?: { code: string } | null;
+  /** The top of the "Homes in your community" slider, set in the app under Platform → Prices (ADR-089). */
+  maxHomes?: number;
 }
 
 /** Where sign-up buttons point: the app (and the API, for refreshing the trial code; Header.astro). */
@@ -68,8 +70,28 @@ const featureHref = (key: string) => {
   return SLUGS.has(slug) ? `/features/${slug}/` : null;
 };
 
-/** The homes an example total is worked out for, until the visitor types their own. */
+/** The homes an example total is worked out for, until the visitor moves the slider. */
 export const EXAMPLE_HOMES = 100;
+
+/** The slider's top when the price list doesn't say (an API from before ADR-089). */
+export const DEFAULT_MAX_HOMES = 500;
+
+/** The slider's top: Platform → Prices in the app, else 500. */
+export function maxHomesOf(p: PublicPricing | null): number {
+  const n = p?.maxHomes;
+  return typeof n === 'number' && Number.isInteger(n) && n >= 10 ? n : DEFAULT_MAX_HOMES;
+}
+
+/** A package's price for sorting: monthly, else a twelfth of yearly; null when it has neither. */
+const sortPrice = (x: { monthly: number | null; yearly: number | null }) => x.monthly ?? (x.yearly != null ? x.yearly / 12 : null);
+
+/** Packages cheapest first, unpriced last; ties keep the app's order. The app sends them sorted too. */
+export function sortPackages<T extends { monthly: number | null; yearly: number | null }>(list: readonly T[]): T[] {
+  return list
+    .map((x, i) => ({ x, i, p: sortPrice(x) }))
+    .sort((a, b) => (a.p == null ? 1 : 0) - (b.p == null ? 1 : 0) || (a.p ?? 0) - (b.p ?? 0) || a.i - b.i)
+    .map((e) => e.x);
+}
 
 export async function fetchPricing(apiUrl: string, timeoutMs = 8000): Promise<PublicPricing | null> {
   const controller = new AbortController();
@@ -136,15 +158,22 @@ function both(monthly: string, yearly: string) {
   return `<span class="m">${monthly}</span><span class="y">${yearly}</span>`;
 }
 
+/** Just the amount, for the comparison table whose heading says "per home / month". */
+function amountOnly(amount: number | null) {
+  return amount == null ? '<span class="ask">Ask us</span>' : money(amount);
+}
+
 function perHome(amount: number | null, interval: Interval) {
   return amount == null ? '<span class="ask">Ask us</span>' : `${money(amount)}<span class="per"> per home / ${interval}</span>`;
 }
 
-/** "$110.00 a month for 100 homes", kept current by the homes box (data-amount). */
+/** "$110.00 a month for 100 homes", kept current by the homes slider (data-amount). */
 function example(amount: number | null, interval: Interval, homes: number) {
   if (amount == null) return '';
-  return `<span class="example" data-amount="${amount}" data-interval="${interval}">${money(amount * homes)} a ${interval} for <span data-homes>${homes}</span> homes</span>`;
+  return `<span class="example" data-amount="${amount}" data-interval="${interval}"><span data-total>${money(amount * homes)}</span> a ${interval} for <span data-homes>${homes}</span> homes</span>`;
 }
+
+const CHECK = '<svg class="tick" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3.5 8.4 6.6 11.4 12.5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 /**
  * "Sign up" for one package, billed monthly or yearly: a link into the app's
@@ -152,9 +181,9 @@ function example(amount: number | null, interval: Interval, homes: number) {
  * It's a Start for Free link too (data-start-free), so the trial code is kept
  * current and the click is counted as a sign_up (Analytics.astro).
  */
-function packageSignup(x: PublicPricing['packages'][number], interval: Interval, p: PublicPricing, to: SignupTarget) {
+function packageSignup(x: PublicPricing['packages'][number], interval: Interval, p: PublicPricing, to: SignupTarget, cls = 'button', where = 'pricing_package') {
   const href = signupHref(to.appUrl, p.trial, { key: x.key, interval });
-  return `<a class="button signup ${interval === 'year' ? 'y' : 'm'}" href="${esc(href)}" data-start-free data-app="${esc(to.appUrl)}" data-api="${esc(to.apiUrl)}" data-package="${esc(x.key)}" data-interval="${interval}" data-cta-location="pricing_package" aria-label="Sign up for ${esc(x.name)}, billed ${interval === 'year' ? 'yearly' : 'monthly'}">Sign up</a>`;
+  return `<a class="${cls} signup ${interval === 'year' ? 'y' : 'm'}" href="${esc(href)}" data-start-free data-app="${esc(to.appUrl)}" data-api="${esc(to.apiUrl)}" data-package="${esc(x.key)}" data-interval="${interval}" data-cta-location="${where}" aria-label="Sign up for ${esc(x.name)}, billed ${interval === 'year' ? 'yearly' : 'monthly'}">Sign up</a>`;
 }
 
 /** The plain sign-up link (no package), for the features table. */
@@ -164,7 +193,7 @@ function plainSignup(p: PublicPricing, to: SignupTarget, label: string, cls: str
 
 export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPLE_HOMES): string {
   const names = new Map(p.features.map((f) => [f.key, f.name]));
-  const priced = p.packages.filter((x) => x.monthly != null || x.yearly != null);
+  const priced = sortPackages(p.packages.filter((x) => x.monthly != null || x.yearly != null));
 
   const packageCards = priced
     .map((x) => {
@@ -180,15 +209,32 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
     })
     .join('\n');
 
-  const rows = p.features
+  // Features in more packages first, so the table reads as each package adding to the one before.
+  const inCount = (k: string) => priced.filter((x) => x.featureKeys.includes(k)).length;
+  const features = p.features.map((f, i) => ({ f, i, n: inCount(f.key) })).sort((a, b) => b.n - a.n || a.i - b.i).map((e) => e.f);
+
+  const pkgHeads = priced
+    .map((x) => `<th scope="col" class="pkg">${esc(x.name)}<span class="pkg-price">${both(x.monthly == null ? 'Ask us' : `${money(x.monthly)} per home / month`, x.yearly == null ? 'Ask us' : `${money(x.yearly)} per home / year`)}</span></th>`)
+    .join('');
+
+  const rows = features
     .map((f) => {
       const href = featureHref(f.key);
       const name = href ? `<a href="${href}">${esc(f.name)}</a>` : esc(f.name);
       const needs = f.dependsOn.length ? `<div class="muted small">Needs ${f.dependsOn.map((d) => esc(names.get(d) ?? d)).join(', ')}</div>` : '';
       const saving = savingText(f.monthly, f.yearly);
-      return `<tr><td>${name}${needs}</td><td class="num">${both(perHome(f.monthly, 'month'), `${perHome(f.yearly, 'year')}${saving ? `<div class="saving small">${saving}</div>` : ''}`)}</td></tr>`;
+      const cells = priced
+        .map((x) => (x.featureKeys.includes(f.key)
+          ? `<td class="inc yes">${CHECK}<span class="sr-only">Included in ${esc(x.name)}</span></td>`
+          : `<td class="inc no"><span aria-hidden="true">–</span><span class="sr-only">Not in ${esc(x.name)}</span></td>`))
+        .join('');
+      return `<tr><th scope="row">${name}${needs}</th><td class="num">${both(amountOnly(f.monthly), `${amountOnly(f.yearly)}${saving ? `<div class="saving small">${saving}</div>` : ''}`)}</td>${cells}</tr>`;
     })
     .join('\n');
+
+  const signupRow = priced.length
+    ? `<tfoot><tr><th scope="row" class="muted small">Sign up</th><td></td>${priced.map((x) => `<td class="inc">${packageSignup(x, 'month', p, to, 'button small secondary', 'pricing_compare')}${packageSignup(x, 'year', p, to, 'button small secondary', 'pricing_compare')}</td>`).join('')}</tr></tfoot>`
+    : '';
 
   const usage = p.usage
     .map((u) => `<tr><td>${esc(u.name)}</td><td class="num">${u.rate == null ? '<span class="muted">Not charged</span>' : `${rateText(u.rate)}<span class="per"> per ${esc(u.unit)}</span>`}</td></tr>`)
@@ -196,11 +242,14 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
 
   return `${priced.length ? `<h2 class="h3 sub">Packages</h2>
 <div class="grid packages">${packageCards}</div>` : ''}
-<h2 class="h3 sub">Features on their own</h2>
-<p class="muted">Add any feature to a package, or choose features one by one without a package.</p>
-<div class="table-wrap"><table class="prices"><thead><tr><th>Feature</th><th class="num">${both('Billed monthly', 'Billed yearly')}</th></tr></thead><tbody>
+<h2 class="h3 sub">${priced.length ? 'Compare packages' : 'Features on their own'}</h2>
+<p class="muted">${priced.length ? 'What each package includes, and what every feature costs on its own. Add any feature to a package, or choose features one by one without one.' : 'Choose features one by one. Each is priced per lot or unit.'}</p>
+<div class="table-wrap compare-wrap"><table class="prices compare${priced.length ? '' : ' solo'}">
+<caption class="sr-only">${priced.length ? 'Packages compared, with each feature’s price on its own, per home' : 'Each feature’s price per home'}</caption>
+<thead><tr><th scope="col">Feature</th><th scope="col" class="num">On its own<span class="pkg-price">${both('per home / month', 'per home / year')}</span></th>${pkgHeads}</tr></thead>
+<tbody>
 ${rows}
-</tbody></table></div>
+</tbody>${signupRow}</table></div>
 <div class="inline-cta"><p>Rather pick features one by one? Sign up, then choose them on the Plan page.</p>${plainSignup(p, to, 'Start for Free', 'button secondary small', 'pricing_features')}</div>
 <h2 class="h3 sub">Messages by use</h2>
 <p class="muted">Billed after each month on its own invoice, monthly or yearly plan alike. Sign-in emails and our own invoices are free.</p>
@@ -208,5 +257,5 @@ ${rows}
 ${usage}
 </tbody></table></div>
 ${referralNote(p)}
-<p class="muted small asof">Prices in US dollars, current as of ${esc(dayText(p.asOf))}. A contract can set its own.</p>`;
+<p class="muted small asof">Prices in US dollars, current as of ${esc(dayText(p.asOf))}.</p>`;
 }

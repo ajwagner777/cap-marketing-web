@@ -96,6 +96,14 @@ const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something el
   const pick = (t: string | null) => { if (t && [...select.options].some((o) => o.value === t)) select.value = t; };
   pick(wanted);
 
+  // From the pricing page's Talk to Sales: start the message with the community's size.
+  const homes = params.get('homes')?.match(/^(\d{1,6})(\+?)$/);
+  const message = form.querySelector<HTMLTextAreaElement>('#cf-message');
+  if (homes && message && !message.value) {
+    const n = Number(homes[1]).toLocaleString('en-US');
+    message.value = homes[2] ? `Our community has more than ${n} homes. ` : `Our community has about ${n} homes. `;
+  }
+
   async function connect() {
     if (!key) return;
     try {
