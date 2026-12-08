@@ -12,6 +12,7 @@ const toc = [
   { id: 'use', title: 'How we use it' },
   { id: 'messages', title: 'Email, texts, letters and notifications' },
   { id: 'payments', title: 'Payments' },
+  { id: 'analytics', title: 'How we see the app being used' },
   { id: 'sharing', title: 'Who sees your information' },
   { id: 'providers', title: 'Service providers we use' },
   { id: 'website', title: 'This website and cookies' },
@@ -33,6 +34,7 @@ const providers = [
   { name: 'Google Firebase', what: 'Delivering push notifications to the iPhone and Android apps (through Apple’s push service on iPhone).', data: 'Device notification token, notification text' },
   { name: 'Apple, Google, Facebook', what: 'Signing in, only if you choose to sign in with one of them.', data: 'Your name, email and an account identifier from that service' },
   { name: 'Intuit QuickBooks Online', what: 'Accounting sync, only if your community connects its QuickBooks company.', data: 'Owner names, property addresses, charges, payments and payouts' },
+  { name: 'PostHog', what: 'Understanding how the app and the phone apps are used, session recordings with what’s on screen hidden, error reports and server logs, so we can fix problems and improve the service. See How we see the app being used.', data: 'Your account’s internal identifier, your role, your community’s identifier and name, the screens you open and actions you complete, masked session recordings, error reports, device and browser type, approximate location from your IP address, and server logs with email addresses and phone numbers removed' },
   { name: 'Vercel', what: 'Hosting this marketing website.', data: 'Standard web request data, such as IP address' },
   { name: 'Google Analytics and Tag Manager', what: 'Counting visits to this marketing website and which pages and buttons are used. Not used in the app or the phone apps.', data: 'Pages visited, clicks on sign-up buttons, a random browser identifier in a cookie, approximate location, device and browser type' },
 ];
@@ -92,8 +94,9 @@ const providers = [
     <li>Push notification tokens for the phone apps, if you allow notifications.</li>
     <li>An audit trail: who changed what and when, sign-ins, and attempts to do something without permission.</li>
     <li>Ordinary server logs, such as request times, errors and IP addresses, used to keep the service running and secure.</li>
+    <li>How the app and the phone apps are used: the screens you open, the actions you complete, masked session recordings and error reports. See <a href="#analytics">How we see the app being used</a>.</li>
   </ul>
-  <p>We don’t use analytics or advertising trackers in the app or the phone apps.</p>
+  <p>We don’t use advertising trackers in the app or the phone apps.</p>
 
   <h2 id="use">How we use it</h2>
   <ul>
@@ -101,7 +104,7 @@ const providers = [
     <li>To send what your community sends, in the way you’ve chosen to hear it.</li>
     <li>To take payments for your community, and to bill communities for their subscription.</li>
     <li>To keep accounts secure: checking sign-ins, signing out other devices when asked, spotting abuse and keeping the audit trail.</li>
-    <li>To answer support questions, and to fix and improve the service.</li>
+    <li>To answer support questions, and to find and fix problems and improve the service, including by looking at how the app is used (see <a href="#analytics">How we see the app being used</a>).</li>
     <li>To meet legal obligations and to enforce our <a href="/terms/">terms of service</a>.</li>
   </ul>
   <p>We don’t sell personal information or share it for advertising, and we don’t use what communities store in Community Autopilot to market anything to their members.</p>
@@ -118,6 +121,18 @@ const providers = [
   <p>Each community connects <strong>its own Stripe account</strong>. When an owner pays dues or a fee, the money goes from the owner to the community through Stripe and on to the community’s bank. Community Autopilot doesn’t collect or hold that money and doesn’t take a cut of it.</p>
   <p>Stripe handles card and bank details under its own <a href="https://stripe.com/privacy" rel="noopener">privacy policy</a>. We keep payment records (amounts, dates, status, card brand and last four digits) so owners and staff can see them, and so autopay can run when an owner has set it up.</p>
   <p>Communities and management companies pay us for Community Autopilot through Stripe as well. We keep the billing contact, plan and invoices for those accounts.</p>
+
+  <h2 id="analytics">How we see the app being used</h2>
+  <p>To find problems and decide what to improve, the Community Autopilot web app, the member and staff phone apps and our servers send information about how the service is used to PostHog, a product analytics service that works for us. We use it only to run and improve Community Autopilot, never for advertising, and PostHog doesn’t sell it or use it for its own purposes.</p>
+  <ul>
+    <li><strong>Usage events:</strong> which screens are opened and which actions are completed, such as “a vote was cast” or “a payment was started”, with the app they came from, your role and your community. Events identify you only by an internal account number. They don’t include your name, email address, phone number, address, amounts, what you type or the contents of your records.</li>
+    <li><strong>Session recordings:</strong> a reconstruction of how a visit moved through the app, such as taps, clicks, scrolling and page changes, to see where people get stuck. All text, everything typed into forms, and photos and other images are hidden in the recording before it leaves your browser or phone, so a recording shows the layout of a screen but not what was on it.</li>
+    <li><strong>Error reports:</strong> when something goes wrong, a technical description of the error, the screen it happened on and your device and browser type, with email addresses and phone numbers removed.</li>
+    <li><strong>Server logs:</strong> the records our servers write while running the service, with email addresses and phone numbers removed.</li>
+    <li><strong>Device and location:</strong> device, operating system and browser type, app version, and an approximate location worked out from your IP address.</li>
+    <li><strong>Web addresses</strong> are sent without the parts that can identify a person, such as the codes in invite, password reset and payment links.</li>
+  </ul>
+  <p>In the web app, PostHog keeps a random identifier in your browser’s storage to tell visits apart; the phone apps keep one on the phone. Signing out clears the link between that identifier and your account on that browser or phone.</p>
 
   <h2 id="sharing">Who sees your information</h2>
   <ul>
@@ -144,7 +159,7 @@ const providers = [
 
   <h2 id="website">This website and cookies</h2>
   <p>This marketing website uses Google Analytics, loaded through Google Tag Manager, to count visits and see which pages and sign-up buttons people use. Google Analytics sets cookies with a random identifier for your browser, and Google receives the pages you visit, your approximate location (from your IP address, which Google Analytics doesn’t store) and your device and browser type. We use it only to understand and improve this site, not for advertising, and we don’t send Google your name, email address or anything you type into the contact form. If your browser sends a Global Privacy Control signal, the site doesn’t load Google Tag Manager or Google Analytics at all. You can also block it with Google’s <a href="https://tools.google.com/dlpage/gaoptout">opt-out browser add-on</a>. This website has no advertising cookies. It also remembers whether you picked the light or dark theme, in your own browser. If you write to us through the contact form, we receive what you fill in (your name, email address, and if you give them your phone number, community and number of homes) with your message, and we use it only to reply and to follow up on your question.</p>
-  <p>The Community Autopilot app uses cookies and similar browser storage only to keep you signed in and to remember your settings, such as light or dark.</p>
+  <p>The Community Autopilot app uses cookies and similar browser storage to keep you signed in, to remember your settings, such as light or dark, and for the product analytics described in <a href="#analytics">How we see the app being used</a>. It uses no advertising cookies.</p>
 
   <h2 id="retention">How long we keep it</h2>
   <ul>
@@ -152,6 +167,7 @@ const providers = [
     <li><strong>When a community stops using Community Autopilot</strong>, it can export its records, and we delete them within <Fill v={legal.retentionAfterCancel} />. Copies in backups are deleted within a further <Fill v={legal.backupRetention} />.</li>
     <li><strong>Billing and tax records</strong> are kept as long as the law requires.</li>
     <li><strong>Security records</strong>, such as the audit trail and server logs, are kept as long as needed to protect the service and investigate problems.</li>
+    <li><strong>Usage events, session recordings and error reports</strong> are kept as long as they help us fix and improve the service, and session recordings only for a limited time. When an account is deleted, its usage data is no longer linked to it in the app.</li>
   </ul>
 
   <h2 id="security">Security</h2>
