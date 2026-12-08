@@ -123,7 +123,7 @@ const providers = [
   <p>Communities and management companies pay us for Community Autopilot through Stripe as well. We keep the billing contact, plan and invoices for those accounts.</p>
 
   <h2 id="analytics">How we see the app being used</h2>
-  <p>To find problems and decide what to improve, the Community Autopilot web app, the member and staff phone apps and our servers send information about how the service is used to PostHog, a product analytics service that works for us. We use it only to run and improve Community Autopilot, never for advertising, and PostHog doesn’t sell it or use it for its own purposes.</p>
+  <p>To find problems and decide what to improve, the Community Autopilot web app, the member and staff phone apps and our servers send information about how the service is used to PostHog, a product analytics service that works for us. We use it only to run and improve Community Autopilot, never for advertising, and PostHog handles it for us under its own terms and <a href="https://posthog.com/privacy" rel="noopener">privacy policy</a>.</p>
   <ul>
     <li><strong>Usage events:</strong> which screens are opened and which actions are completed, such as “a vote was cast” or “a payment was started”, with the app they came from, your role and your community. Events identify you only by an internal account number. They don’t include your name, email address, phone number, address, amounts, what you type or the contents of your records.</li>
     <li><strong>Session recordings:</strong> a reconstruction of how a visit moved through the app, such as taps, clicks, scrolling and page changes, to see where people get stuck. All text, everything typed into forms, and photos and other images are hidden in the recording before it leaves your browser or phone, so a recording shows the layout of a screen but not what was on it.</li>
@@ -167,7 +167,7 @@ const providers = [
     <li><strong>When a community stops using Community Autopilot</strong>, it can export its records, and we delete them within <Fill v={legal.retentionAfterCancel} />. Copies in backups are deleted within a further <Fill v={legal.backupRetention} />.</li>
     <li><strong>Billing and tax records</strong> are kept as long as the law requires.</li>
     <li><strong>Security records</strong>, such as the audit trail and server logs, are kept as long as needed to protect the service and investigate problems.</li>
-    <li><strong>Usage events, session recordings and error reports</strong> are kept as long as they help us fix and improve the service, and session recordings only for a limited time. When an account is deleted, its usage data is no longer linked to it in the app.</li>
+    <li><strong>Usage events, session recordings and error reports</strong> are kept as long as they help us fix and improve the service, and session recordings only for a limited time. If you ask, we’ll delete the usage data linked to your account.</li>
   </ul>
 
   <h2 id="security">Security</h2>
