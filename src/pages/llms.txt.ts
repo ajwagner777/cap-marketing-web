@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ site: base }) => {
       })
     : ['- Every price is published on the pricing page.'];
   const usage = (pricing?.usage ?? [])
-    .map((u) => (u.rate != null ? `- ${u.name}: ${rateText(u.rate)} per ${u.unit}` : u.from != null ? `- ${u.name}: from ${money(u.from)} per ${u.unit}` : null))
+    .map((u) => (u.rate != null ? `- ${u.name}: ${rateText(u.rate)} per ${u.unit}` : u.from != null ? `- ${u.name}: ${money(u.from)} for a one-page First Class letter (see the pricing page for Standard, Priority and other options)` : null))
     .filter(Boolean);
 
   const body = `# ${site.name}
