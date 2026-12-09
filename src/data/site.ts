@@ -43,5 +43,6 @@ export const nav = [
   { href: '/features/', label: 'Features' },
   { href: '/pricing/', label: 'Pricing' },
   { href: '/mobile/', label: 'Mobile apps' },
+  { href: '/guides/', label: 'Guides' },
   { href: '/about/', label: 'About' },
 ];

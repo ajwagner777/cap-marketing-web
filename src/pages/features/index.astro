@@ -78,7 +78,7 @@ const nav = [
             </div>
             <div class="grid three">
               {list.map((f) => {
-                const key = featureKeyForSlug(f.slug);
+                const key = featureKeyForSlug(f.partOf ?? f.slug);
                 return (
                   <a class="card feature-card" href={`/features/${f.slug}/`}>
                     <Icon name={f.icon} class="bg-icon" />

@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import StartFree from '../../components/StartFree.astro';
+import { render } from 'astro:content';
+import { publishedGuides, dayText, isoDay, type Guide } from '../../lib/guides';
+import { featureBySlug } from '../../data/features';
+import { article } from '../../lib/seo';
+import { site } from '../../data/site';
+import { fetchPricing, sortPackages, money } from '../../lib/pricing';
+
+export async function getStaticPaths() {
+  const guides = await publishedGuides();
+  return guides.map((g) => ({ params: { slug: g.id }, props: { guide: g, others: guides.filter((o) => o.id !== g.id).slice(0, 4) } }));
+}
+const { guide: g, others } = Astro.props as { guide: Guide; others: Guide[] };
+const { Content } = await render(g);
+const d = g.data;
+const path = `/guides/${g.id}/`;
+const image = `/og/guides/${g.id}.png`;
+const related = d.features.map(featureBySlug).filter((f): f is NonNullable<typeof f> => !!f);
+
+// Guides that discuss price show the live price list, so the article never disagrees with /pricing/.
+const pricing = d.prices ? await fetchPricing(site.apiUrl) : null;
+const packages = pricing ? sortPackages(pricing.packages.filter((p) => p.monthly != null || p.yearly != null)) : [];
+---
+<Base
+  fullTitle={`${d.title} | Community Autopilot`}
+  description={d.description}
+  image={image}
+  crumbs={[{ name: 'Guides', path: '/guides/' }, { name: d.title, path }]}
+  schema={[article(Astro.site!, { title: d.title, description: d.description, path, image, published: d.published, updated: d.updated })]}
+>
+  <article class="section guide">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a> <span aria-hidden="true">/</span> {d.label}</nav>
+      <h1>{d.title}</h1>
+      <p class="byline">
+        By the Community Autopilot team{' · '}
+        {d.updated ? <>Updated <time datetime={isoDay(d.updated)}>{dayText(d.updated)}</time></> : <time datetime={isoDay(d.published)}>{dayText(d.published)}</time>}
+      </p>
+
+      <aside class="answer" aria-label="The short answer">
+        <h2>The short answer</h2>
+        <p>{d.answer}</p>
+      </aside>
+
+      {d.prices && (
+        <aside class="card prices" aria-label="Community Autopilot's current prices">
+          <h2 class="h3">Community Autopilot's current prices</h2>
+          {packages.length ? (
+            <>
+              <ul>
+                {packages.map((p) => (
+                  <li>
+                    <strong>{p.name}</strong>
+                    <span>{[p.monthly != null && `${money(p.monthly)} a home a month`, p.yearly != null && `${money(p.yearly)} a home a year`].filter(Boolean).join(', or ')}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="muted small">From the live price list{pricing?.asOf ? ` on ${dayText(new Date(pricing.asOf))}` : ''}. <a href="/pricing/">See every package and feature</a>.</p>
+            </>
+          ) : (
+            <p class="muted">Priced per home, by package or feature by feature. <a href="/pricing/">See the current prices</a>.</p>
+          )}
+        </aside>
+      )}
+
+      <div class="guide-body">
+        <Content />
+      </div>
+
+      {related.length > 0 && (
+        <aside class="related-features" aria-label="Related features">
+          <h2 class="h3">In Community Autopilot</h2>
+          <ul>
+            {related.map((f) => (
+              <li><a href={`/features/${f.slug}/`}><span class="icon-chip small"><Icon name={f.icon} size={18} /></span><span><strong>{f.name}</strong><span class="muted">{f.summary}</span></span></a></li>
+            ))}
+          </ul>
+          <div class="actions"><StartFree location={`guide_${g.id}`} /><a class="button secondary" href="/pricing/">See prices</a></div>
+        </aside>
+      )}
+    </div>
+  </article>
+
+  {others.length > 0 && (
+    <section class="section tight">
+      <div class="wrap">
+        <h2 class="more-title">More guides</h2>
+        <div class="grid two">
+          {others.map((o) => (
+            <a class="card more" href={`/guides/${o.id}/`}>
+              <span class="eyebrow">{o.data.label}</span>
+              <h3>{o.data.title}</h3>
+              <p class="muted">{o.data.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <Cta />
+</Base>
+<style>
+  .guide h1 { font-size: clamp(2rem, 4.4vw, 3rem); margin-bottom: 0.75rem; }
+  .crumbs { font-size: 0.9375rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .crumbs a { color: var(--muted); }
+  .byline { color: var(--muted); margin: 0 0 2rem; }
+  .answer { border-left: 4px solid var(--accent); background: var(--accent-tint); padding: 1.1rem 1.35rem; border-radius: 0 var(--r-panel) var(--r-panel) 0; margin: 0 0 2rem; }
+  .answer h2 { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-ink); margin: 0 0 0.4rem; }
+  .answer p { margin: 0; color: var(--ink); font-size: 1.125rem; line-height: 1.55; }
+  .prices { margin: 0 0 2rem; }
+  .prices ul { list-style: none; padding: 0; margin: 0.75rem 0; display: grid; gap: 0.5rem; }
+  .prices li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; }
+  .prices li span { color: var(--ink-2); }
+  .prices .small { font-size: 0.9375rem; margin: 0; }
+
+  .guide-body { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.65; }
+  .guide-body :global(h2) { font-size: clamp(1.375rem, 2.4vw, 1.75rem); color: var(--ink); letter-spacing: -0.02em; margin: 2.75rem 0 0.75rem; scroll-margin-top: 5.5rem; }
+  .guide-body :global(h3) { font-size: 1.1875rem; color: var(--ink); margin: 2rem 0 0.5rem; }
+  .guide-body :global(p) { margin: 0 0 1.1em; }
+  .guide-body :global(ul), .guide-body :global(ol) { margin: 0 0 1.25em; padding-left: 1.3em; }
+  .guide-body :global(li) { margin: 0.4rem 0; }
+  .guide-body :global(li::marker) { color: var(--muted); }
+  .guide-body :global(strong) { color: var(--ink); font-weight: 650; }
+  .guide-body :global(em) { color: var(--ink); }
+  .guide-body :global(ul.contains-task-list) { list-style: none; padding-left: 0.2em; }
+  .guide-body :global(.task-list-item input) { margin-right: 0.6rem; accent-color: var(--accent); }
+  .guide-body :global(table) { display: block; overflow-x: auto; border-collapse: collapse; width: 100%; margin: 0 0 1.5rem; font-size: 0.9625rem; line-height: 1.5; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); }
+  .guide-body :global(th), .guide-body :global(td) { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); min-width: 8rem; }
+  .guide-body :global(tr:last-child td) { border-bottom: 0; }
+  .guide-body :global(th) { color: var(--ink); font-weight: 650; background: var(--surface-sunk); font-size: 0.875rem; }
+  .guide-body :global(td:first-child) { color: var(--ink); font-weight: 600; }
+
+  .related-features { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .related-features ul { list-style: none; padding: 0; margin: 1rem 0 1.5rem; display: grid; gap: 0.25rem; }
+  .related-features li a { display: flex; gap: 0.85rem; align-items: flex-start; padding: 0.7rem 0.75rem; margin: 0 -0.75rem; border-radius: var(--r-panel); text-decoration: none; color: var(--ink); }
+  .related-features li a:hover { background: var(--surface); }
+  .related-features strong { display: block; font-weight: 650; }
+  .related-features .muted { display: block; font-size: 0.9375rem; line-height: 1.45; }
+  .icon-chip.small { width: 34px; height: 34px; border-radius: 9px; margin: 0.1rem 0 0; flex: none; }
+  .more-title { font-size: 1.5rem; }
+  .more { text-decoration: none; color: var(--ink); }
+  .more:hover { border-color: var(--accent); color: var(--ink); }
+  .more .eyebrow { margin-bottom: 0.4rem; }
+  .more p { margin: 0; }
+</style>

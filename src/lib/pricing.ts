@@ -68,7 +68,7 @@ export type Interval = 'month' | 'year';
 const SLUG: Record<string, string> = { resale: 'closing-documents', chat: 'messages', contact_form: 'website-form' };
 const SLUGS = new Set([
   'dues', 'payments', 'quickbooks', 'closing-documents', 'violations', 'properties', 'encounters', 'documents',
-  'messages', 'announcements', 'email', 'voting', 'reservations', 'board', 'website-form',
+  'messages', 'announcements', 'email', 'voting', 'reservations', 'board', 'website-form', 'requests',
 ]);
 const featureHref = (key: string) => {
   const slug = SLUG[key] ?? key;

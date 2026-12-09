@@ -11,8 +11,9 @@ export function getStaticPaths() {
 }
 const { feature: f } = Astro.props as { feature: Feature };
 const related = f.related.map(featureBySlug);
+const parent = f.partOf ? featureBySlug(f.partOf) : undefined;
 ---
-<Base title={f.seoTitle} description={`${f.summary} ${f.name} in Community Autopilot, HOA software for self-managed boards.`} crumbs={[{ name: 'Features', path: '/features/' }, { name: f.name, path: `/features/${f.slug}/` }]}>
+<Base title={f.seoTitle} description={`${f.summary} ${f.name} in Community Autopilot, HOA software for self-managed boards.`} crumbs={[{ name: 'Features', path: '/features/' }, { name: f.name, path: `/features/${f.slug}/` }]} image={`/og/features/${f.slug}.png`}>
   <section class="section head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/features/">Features</a> <span aria-hidden="true">/</span> <a href={`/features/#${f.group}`}>{groups[f.group].name}</a></nav>
@@ -22,13 +23,16 @@ const related = f.related.map(featureBySlug);
       </div>
       <h1>{f.headline}</h1>
       <p class="lede">{f.intro}</p>
+      {parent && <p class="part-of"><Icon name="check" size={18} /> <span>Comes with <a href={`/features/${parent.slug}/`}>{parent.name}</a>, at no extra cost.</span></p>}
       <div class="actions"><StartFree /><a class="button secondary" href="/pricing/">Pricing</a></div>
     </div>
   </section>
 
-  <section class="wrap">
-    <Shot name={f.shot} alt={f.shotAlt} eager />
-  </section>
+  {f.shot && (
+    <section class="wrap">
+      <Shot name={f.shot} alt={f.shotAlt!} eager />
+    </section>
+  )}
 
   <section class="section">
     <div class="wrap lists">
@@ -77,6 +81,8 @@ const related = f.related.map(featureBySlug);
   .head { padding-bottom: clamp(2rem, 4vw, 3rem); }
   .head h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); max-width: 22ch; }
   .head .lede { margin-bottom: 1.75rem; }
+  .part-of { display: flex; gap: 0.5rem; align-items: center; margin: -0.75rem 0 1.75rem; color: var(--ink-2); font-weight: 500; }
+  .part-of :global(svg) { color: var(--accent-ink); flex: none; }
   .crumbs { font-size: 0.9375rem; color: var(--muted); margin-bottom: 1.75rem; }
   .crumbs a { color: var(--muted); }
   .title { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.5rem; }

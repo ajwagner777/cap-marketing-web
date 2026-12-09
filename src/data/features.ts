@@ -23,11 +23,14 @@ export interface Feature {
   staff: string[];
   /** What members (owners) see and do. Empty when it's a staff tool. */
   members: string[];
-  shot: string;
-  shotAlt: string;
+  /** Screenshots, when there are some; a page without one leads with its lists. */
+  shot?: string;
+  shotAlt?: string;
   /** A second screenshot, usually the member's side. */
   shot2?: string;
   shot2Alt?: string;
+  /** Part of another feature (its slug): priced and turned on with it. */
+  partOf?: string;
   related: string[];
 }
 
@@ -56,7 +59,7 @@ export const features: Feature[] = [
     summary: 'Regular dues, special assessments and late fees, with a ledger and balance for every property.',
     headline: 'Dues that post themselves, and a ledger you can trust.',
     intro:
-      'Set the dues once, by unit and lot type. Each due date the charges post to every property\'s ledger, reminders go out, and late fees follow your rules.Special assessments split by voting share and run in installments.',
+      'Set the dues once, by unit and lot type. Each due date the charges post to every property\'s ledger, reminders go out, and late fees follow your rules. Special assessments split by voting share and run in installments.',
     staff: [
       'Monthly, quarterly or yearly dues, with different amounts for units and lots',
       'Special assessments split by share and paid in installments',
@@ -110,9 +113,9 @@ related: ['payments', 'quickbooks', 'properties'],
         icon: 'sync',
           group: 'money',
             summary: 'Dues, charges and payments sent to the association\'s own QuickBooks Online company.',
-  headline: 'Your treasurer\'s books, kept current without re - typing.',
+  headline: 'Your treasurer\'s books, kept current without re-typing.',
   intro:
-  'Connect the association\'s QuickBooks Online company and every charge and payment is sent across as it happens: dues, assessments, late fees, booking fees, fines and refunds.Stripe payouts arrive as transfers, with the fees as one expense.',
+  'Connect the association\'s QuickBooks Online company and every charge and payment is sent across as it happens: dues, assessments, late fees, booking fees, fines and refunds. Stripe payouts arrive as transfers, with the fees as one expense.',
   staff: [
     'Each owner is a customer, with each property as a sub-customer under them',
     'Existing customers matched by email or name, and you choose when it\'s unclear',
@@ -221,7 +224,7 @@ related: ['payments', 'quickbooks', 'properties'],
     'Send the person a note about what was decided, by email or text',
     'Staff-only notes kept apart from what the owner can see',
   ],
-    members: ['Their own contact history with the office, and what\'s still to do '],
+    members: ['Their own contact history with the office, and what\'s still to do'],
     shot: 'encounters',
     shotAlt: 'The Encounters log: recent calls, messages and letters, with open follow-ups.',
       related: ['messages', 'violations', 'website-form'],
@@ -237,7 +240,9 @@ related: ['payments', 'quickbooks', 'properties'],
                 intro:
   'Keep the governing documents, minutes, financials and forms in folders members can browse. Search reads the text inside PDFs, so “satellite dish” finds the right section of the CC&Rs. Uploading a new version keeps the old ones, and board files stay staff-only.',
     staff: [
-      'Folders, with staff-only folders and documents for board records',
+      'Folders for everyone, for the board only, or for staff only',
+      'Board-only documents open to whoever holds a board seat today, and to one committee if you choose',
+      'Florida records folders, laid out from the statutes for HOAs and condos, offered to Florida communities',
       'Every version kept when you upload a new one',
       'New and Updated labels so members notice what changed',
       'Previews for PDFs, images and spreadsheets',
@@ -361,7 +366,7 @@ related: ['payments', 'quickbooks', 'properties'],
             summary: 'Who holds each board seat and committee role, now and before.',
               headline: 'Who\'s on the board, and who was.',
   intro:
-  'List the board\'s positions and who holds each one, with terms and history, and the committees and their members.Vacant seats show up on the staff home, and an election can seat the winner.',
+  'List the board\'s positions and who holds each one, with terms and history, and the committees and their members. Vacant seats show up on the staff home, and an election can seat the winner.',
   staff: ['Positions, terms and vacancies', 'Committees, chairs and members', 'Past terms kept as history'],
     members: ['The current board and committees, and who to talk to'],
       shot: 'board',
@@ -389,6 +394,99 @@ related: ['payments', 'quickbooks', 'properties'],
           shotAlt: 'The website form inbox: messages from the association\'s website, matched to homes.',
   related: ['encounters', 'messages'],
   },
+  {
+    slug: 'statements',
+    name: 'Statements & payment plans',
+    seoTitle: 'HOA past-due notices, owner statements and payment plans',
+    icon: 'mail',
+    group: 'money',
+    partOf: 'dues',
+    summary: 'Owner statements, automatic past-due notices at 30, 60 or 90 days, and payment plans for owners who fall behind.',
+    headline: 'Past-due balances followed up, without the awkward calls.',
+    intro:
+      'Send any owner a statement of their account, by email or by post. Turn on past-due notices and they go out on their own when a balance reaches the stages you choose. When an owner needs time, set up a payment plan: the past-due amount splits into monthly payments that get reminders, autopay and late fees like any other charge.',
+    staff: [
+      'Statements for one property or every owner, as a PDF, by email or by post',
+      'Past-due notices at 30, 60 or 90 days, sent once per stage, by email, text or post',
+      'Payment plans of 2 to 24 monthly payments, one per property',
+      'Charges on a plan are marked as such, so notices and late fees leave them alone',
+      'A missed plan ends after a grace period, and what’s left falls due',
+      'Every statement and notice listed on the property',
+    ],
+    members: [
+      'Download a statement of their account any time, on the web or in the app',
+      'See their payment plan, and pay each payment online or by autopay',
+    ],
+    related: ['dues', 'payments', 'finances'],
+  },
+  {
+    slug: 'finances',
+    name: 'Finances & treasurer reports',
+    seoTitle: 'HOA accounting and treasurer reports',
+    icon: 'bank',
+    group: 'money',
+    partOf: 'dues',
+    summary: 'The association’s books, kept for you: balance sheet, income against budget, general ledger and receivables aging.',
+    headline: 'Treasurer’s reports without the spreadsheet.',
+    intro:
+      'Community Autopilot keeps double-entry books from what already happens in it: dues, payments, payment plans, charges and Stripe payouts. The treasurer adds the budget and any entries for things that happen elsewhere, and the monthly report is ready. If the association uses QuickBooks Online, the same reports read from QuickBooks instead.',
+    staff: [
+      'Balance sheet, income against budget for the month and year to date, cash activity and receivables aging',
+      'A monthly financial report PDF for the board',
+      'The general ledger, with a CSV download, and each property’s own entries',
+      'A yearly budget, from the month your fiscal year starts',
+      'Entries for what happens outside the app, voided rather than deleted',
+      'Reads from QuickBooks Online instead when it’s connected',
+    ],
+    members: [],
+    related: ['board-report', 'quickbooks', 'dues'],
+  },
+  {
+    slug: 'board-report',
+    name: 'Board report & exports',
+    seoTitle: 'HOA monthly board report and CSV exports',
+    icon: 'file',
+    group: 'money',
+    partOf: 'dues',
+    summary: 'A monthly board report PDF across dues, violations, votes and reservations, and CSV downloads of every main list.',
+    headline: 'The board packet, ready on the first of the month.',
+    intro:
+      'Each month’s board report gathers what the board asks about: balances and how late they are, money in, violations, votes, reservations, new owners and the finances. Download any past month, or have it emailed to the board on the 1st. Balances, payments, properties, violations and members download as CSV for anything else.',
+    staff: [
+      'A board report PDF for any month, as things stood at that month’s end',
+      'A section from each feature the community uses',
+      'Emailed to the board on the 1st, if you turn it on',
+      'CSV downloads of balances with aging, money in, properties, violations and members',
+      'Open to staff who handle dues and to anyone holding a board seat',
+    ],
+    members: ['Board members open the report from their own dues page, on the web or in the app'],
+    related: ['finances', 'dues', 'violations'],
+  },
+  {
+    slug: 'requests',
+    name: 'Owner requests',
+    seoTitle: 'HOA architectural review and maintenance requests',
+    icon: 'home',
+    group: 'rules',
+    summary: 'Architectural and maintenance requests from owners, reviewed by the board or a committee, with the decision on record.',
+    headline: 'Architectural requests, decided and on the record.',
+    intro:
+      'Owners send an architectural change or a maintenance request from the web or the app, with photos and documents. Staff or the architectural committee review it, and each step, from under review to approved with conditions, reaches the owner in their messages and is logged in Encounters.',
+    staff: [
+      'Kinds of request for architectural changes, maintenance and anything else, each with its own review time',
+      'Architectural requests go to the architectural committee, who can review from the web or the member app',
+      'Approve, approve with conditions, or decline, with the reason kept',
+      'Maintenance requests move from open to in progress to done',
+      'A follow-up for whoever is assigned, logged in Encounters',
+      'Nobody reviews their own request',
+    ],
+    members: [
+      'Send a request with photos and documents, from the web or the app',
+      'Follow each step, and answer questions in the same conversation',
+      'Their past requests and decisions, any time',
+    ],
+    related: ['violations', 'properties', 'board'],
+  },
 ];
 
 export const featureBySlug = (slug: string) => features.find((f) => f.slug === slug)!;
@@ -400,6 +498,7 @@ export const included = [
   { icon: 'phone', name: 'Native apps', text: 'iPhone and Android apps for members and for staff, with push notifications.' },
   { icon: 'moon', name: 'Light and dark', text: 'Every screen works in both, on every device.' },
   { icon: 'help', name: 'Help on every page', text: 'A question mark on each screen opens the answer, with pictures.' },
+  { icon: 'key', name: 'Two-step sign-in', text: 'An authenticator app, passkey, text or email code, with recovery codes for a lost phone.' },
   { icon: 'shield', name: 'Audit trail', text: 'Every change, sign-in and denied attempt is recorded, with who and when.' },
   { icon: 'switch', name: 'Several communities', text: 'Managers switch between communities; owners in two see both.' },
   { icon: 'bell', name: 'Their choice of channel', text: 'Members choose email, text or phone notification for each kind of news.' },

@@ -10,11 +10,13 @@ import { competitors, us } from '../data/compare';
 import { pricingFaqs } from '../data/pricing-faq';
 import { fetchPricing, sortPackages, money, rateText } from '../lib/pricing';
 import { buildTrial, trialText, signupHref } from '../lib/signup';
+import { publishedGuides } from '../lib/guides';
 
 export const GET: APIRoute = async ({ site: base }) => {
   const url = (path: string) => new URL(path, base).href;
   const pricing = await fetchPricing(site.apiUrl);
   const trial = await buildTrial();
+  const guides = await publishedGuides();
   const offer = trialText(trial);
   const packages = pricing ? sortPackages(pricing.packages.filter((p) => p.monthly != null || p.yearly != null)) : [];
 
@@ -70,7 +72,13 @@ Honest side-by-side pages with the software self-managed boards look at most. Ot
 
 ${competitors.map((c) => `- [${c.slug === 'spreadsheets' ? 'Community Autopilot vs spreadsheets and email' : `Community Autopilot vs ${c.name}`}](${url(`/compare/${c.slug}/`)}): ${c.summary}`).join('\n')}
 
-## Pricing questions
+${guides.length ? `## Guides
+
+Plain answers for volunteer boards, each starting with a short answer.
+
+${guides.map((g) => `- [${g.data.title}](${url(`/guides/${g.id}/`)}): ${g.data.answer}`).join('\n')}
+
+` : ''}## Pricing questions
 
 ${pricingFaqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 
@@ -80,6 +88,7 @@ ${pricingFaqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 - [All features](${url('/features/')})
 - [Pricing](${url('/pricing/')})
 - [Mobile apps](${url('/mobile/')}): the member app and the staff app for iPhone and Android
+- [Guides](${url('/guides/')}): how-tos and buying guides for self-managed HOA boards
 - [About](${url('/about/')})
 - [Contact](${url('/contact/')})
 - [Start for Free](${signupHref(site.appUrl, trial)})

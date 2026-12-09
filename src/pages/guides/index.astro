@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import { publishedGuides, dayText } from '../../lib/guides';
+
+const guides = await publishedGuides();
+---
+<Base title="Guides for self-managed HOA boards" description="Practical guides for volunteer HOA and condo boards: choosing software, collecting dues, violation letters, meetings, voting and the treasurer's job." crumbs={[{ name: 'Guides', path: '/guides/' }]}>
+  <section class="section page-head">
+    <div class="wrap">
+      <span class="eyebrow">Guides</span>
+      <h1>Guides for self-managed boards.</h1>
+      <p class="lede">Practical answers for the volunteers who run HOAs and condo associations: what to do, in what order, with templates you can copy. Written by the team behind Community Autopilot, and useful whatever software you use.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid two">
+        {guides.map((g) => (
+          <a class="card guide-card" href={`/guides/${g.id}/`}>
+            <span class="eyebrow">{g.data.label}</span>
+            <h2 class="h3">{g.data.title}</h2>
+            <p class="muted">{g.data.description}</p>
+            <span class="meta">{dayText(g.data.updated ?? g.data.published)}</span>
+            <span class="go">Read the guide <Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
+<style>
+  .page-head { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .guide-card { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
+  .guide-card:hover { border-color: var(--accent); color: var(--ink); }
+  .guide-card .eyebrow { margin-bottom: 0.5rem; }
+  .guide-card h2 { font-size: 1.3125rem; }
+  .guide-card p { margin: 0 0 1rem; flex: 1; }
+  .meta { color: var(--muted); font-size: 0.9375rem; margin-bottom: 0.6rem; }
+  .go { display: inline-flex; gap: 0.35rem; align-items: center; color: var(--accent-ink); font-weight: 600; }
+</style>

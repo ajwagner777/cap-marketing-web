@@ -25,6 +25,7 @@ export function siteGraph(base: URL | string): Json[] {
       logo: { '@type': 'ImageObject', url: abs('/apple-touch-icon.png', base), width: 180, height: 180 },
       description: site.description,
       parentOrganization: { '@type': 'Organization', name: 'Cerulean Spheres LLC' },
+      founder: { '@type': 'Person', name: 'Aaron Wagner' },
       areaServed: 'US',
     },
     {
@@ -107,4 +108,20 @@ export function faqPage(faqs: { q: string; a: string }[]): Json {
 /** One script tag's worth: everything on the page in a single @graph. */
 export function graph(nodes: Json[]): string {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes }).replace(/</g, '\\u003c');
+}
+
+/** A guide. The organization is its author and publisher. */
+export function article(base: URL | string, a: { title: string; description: string; path: string; image: string; published: Date; updated?: Date }): Json {
+  return {
+    '@type': 'Article',
+    headline: a.title,
+    description: a.description,
+    mainEntityOfPage: abs(a.path, base),
+    image: abs(a.image, base),
+    datePublished: a.published.toISOString().slice(0, 10),
+    dateModified: (a.updated ?? a.published).toISOString().slice(0, 10),
+    author: { '@id': orgId(base) },
+    publisher: { '@id': orgId(base) },
+    inLanguage: 'en-US',
+  };
 }
