@@ -30,7 +30,7 @@ Everything else, such as a hosted website, amenity reservations or resale certif
 | [Community Autopilot](/pricing/) | Boards that want dues, enforcement and elections to run on schedule | Per home, by package or feature, monthly or yearly | Native iPhone and Android apps for owners and for the board |
 | [PayHOA](/compare/payhoa/) | Boards that want accounting and bank reconciliation in the same product | $49 a month for 1–25 units, $59 for 26–50, up to $249 for 401–500, billed yearly | No native app listed |
 | [EasyHOA](/compare/easyhoa/) | Up to 150 units wanting one flat price with a website | $49 to $99 a month in four tiers up to 150 units | Web app for phones |
-| [HOA Start](/compare/hoa-start/) | Communities wanting a website builder, gate access or hands-on help | By quote, billed yearly | Mobile web app |
+| [HOA Start](/compare/hoa-start/) | Communities wanting a website builder, gate access or ongoing concierge help | By quote, billed yearly | Mobile web app |
 | [HOA Express](/compare/hoa-express/) | Small HOAs that mainly need a website | Free up to 50 households; paid plans from $15 a month | Not listed |
 | [Spreadsheets](/compare/spreadsheets/) | A handful of homes with yearly dues | Free | None |
 
@@ -38,7 +38,7 @@ Everything else, such as a hosted website, amenity reservations or resale certif
 
 Community Autopilot is built for self-managed HOAs and condo associations. Dues post to every property's ledger on schedule, owners get reminders and can use autopay, late fees and past-due notices follow your rules, and owners who fall behind can be put on a payment plan. Violation notices go out by email, text or post and follow up on their own, with hearings and fines. Elections have secret ballots, quorum, proxies and weighted votes.
 
-Owners pay into the association's own Stripe account, so we never hold the money and take no cut. Cards cost Stripe's 2.9% + 30¢, and the association can have owners who pay by credit card cover that fee. Bank payments cost 0.8%, capped at $5. There are native apps for owners and a separate one for the board.
+Owners pay into the association's own Stripe account, so we never hold the money and take no cut. Cards cost Stripe's 2.9% + 30¢, and the association can have owners who pay by credit card cover that fee. Bank payments cost 0.8%, capped at $5. There are native apps for owners and a separate one for the board. Every community gets free, white-glove onboarding: we import your records and set up dues and payments with you.
 
 **Choose something else if** you want a hosted website (we add a contact form to the site you have) or bank reconciliation inside the HOA software (we keep the books and work with QuickBooks Online, but don't connect to the bank).
 
@@ -60,7 +60,7 @@ EasyHOA prices in four flat tiers: $49 a month up to 25 units, $69 up to 50, $89
 
 HOA Start has a broad feature list, including a website builder, events, reservations, voting, violations, ARC requests, bookkeeping, and gate and visitor management. Pricing is by quote, and it sells guided onboarding and ongoing concierge help.
 
-**Choose HOA Start if** you need gate access, a full website builder, or someone to set things up and run parts of it for you. [Community Autopilot vs HOA Start](/compare/hoa-start/).
+**Choose HOA Start if** you need gate access, a full website builder, or someone to run parts of it for you day to day. [Community Autopilot vs HOA Start](/compare/hoa-start/).
 
 ## HOA Express
 

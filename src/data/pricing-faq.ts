@@ -1,4 +1,6 @@
 /** Pricing questions: shown on /pricing/, marked up as an FAQPage there, and listed in /llms.txt. */
+import { onboarding } from './onboarding';
+
 export const pricingFaqs = [
   {
     q: 'Do you take a cut of what owners pay?',
@@ -19,6 +21,10 @@ export const pricingFaqs = [
   {
     q: 'Which emails and texts are charged?',
     a: 'Emails, texts and mailed letters the community sends, such as newsletters, reminders and violation letters. Sign-in emails and our own invoices aren\'t counted. Usage is billed on its own invoice after each month ends.',
+  },
+  {
+    q: 'Do you charge to set us up?',
+    a: `No. ${onboarding.summary} We import your homes, owners and opening balances, set up dues, late fees and online payments with you, and help you invite the board and owners. You can also start for free and set it up yourself.`,
   },
   {
     q: 'Is there a charge per person?',

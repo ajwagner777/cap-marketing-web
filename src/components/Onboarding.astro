@@ -1,0 +1,33 @@
+---
+/** The white-glove onboarding offer (src/data/onboarding.ts), as a panel. */
+import StartFree from './StartFree.astro';
+import { onboarding } from '../data/onboarding';
+interface Props { location: string; eyebrow?: string; title?: string }
+const { location, eyebrow = 'Onboarding', title = onboarding.headline } = Astro.props;
+---
+<section class="section tight onboarding">
+  <div class="wrap">
+    <div class="card panel">
+      <div class="copy">
+        <span class="eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+        <p class="lede">{onboarding.summary}</p>
+        <div class="actions">
+          <a class="button" href={onboarding.contact} data-cta-location={location}>Get set up with us</a>
+          <StartFree class="button secondary" label="Or start on your own" location={location} />
+        </div>
+      </div>
+      <ul class="checks">
+        {onboarding.steps.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .panel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.5rem, 4vw, 3rem); border-color: var(--accent); background: linear-gradient(135deg, var(--accent-tint), var(--surface) 70%); }
+  .panel h2 { margin-bottom: 0.6rem; }
+  .panel .lede { margin-bottom: 1.5rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .checks li { color: var(--ink); }
+  @media (max-width: 860px) { .panel { grid-template-columns: 1fr; } }
+</style>

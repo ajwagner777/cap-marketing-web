@@ -4,6 +4,7 @@ description: A step-by-step plan for moving a self-managed HOA's owner list, bal
 answer: Move an HOA off spreadsheets in five steps. Clean up one owner list with a row per property, agree each property's balance as of a cut-off date, import both into the new software, set up dues and online payments, then invite owners. Most self-managed boards can switch in two to four weeks, timed to start before a dues date.
 label: Getting started
 published: 2026-12-02
+updated: 2026-12-09
 features: [properties, dues, payments]
 ---
 
@@ -44,7 +45,7 @@ Bring each property in as **one opening balance**, not years of history. The old
 
 Import the cleaned spreadsheet. Good software shows you what it's about to do before it changes anything: how many properties and owners, which rows have problems, and which owners already exist.
 
-*In Community Autopilot:* properties and owners import from Excel or CSV, with problems flagged before anything is saved. The staff home then shows a setup checklist for the steps that remain.
+*In Community Autopilot:* properties and owners import from Excel or CSV, with problems flagged before anything is saved. The staff home then shows a setup checklist for the steps that remain. Or skip this step: onboarding is free and white-glove, so you can send us the spreadsheet and we'll import it and check it with you.
 
 ## Step 4: dues and payments
 
@@ -84,4 +85,4 @@ Don't hold up the switch for everything at once. These can follow in the weeks a
 - [ ] Invite owners a week or two before the first dues date
 - [ ] Run the spreadsheet alongside for one dues cycle, then archive it
 
-Ready to try it with your own spreadsheet? [See the prices](/pricing/), start for free and import it the same day, or [see how Community Autopilot compares with spreadsheets](/compare/spreadsheets/).
+Ready to try it with your own spreadsheet? [See the prices](/pricing/), start for free and import it the same day, [send it to us](/contact/?topic=Moving%20from%20another%20system) and we'll do the import with you for free, or [see how Community Autopilot compares with spreadsheets](/compare/spreadsheets/).

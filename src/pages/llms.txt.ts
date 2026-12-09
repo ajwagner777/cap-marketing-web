@@ -11,6 +11,7 @@ import { pricingFaqs } from '../data/pricing-faq';
 import { fetchPricing, sortPackages, money, rateText } from '../lib/pricing';
 import { buildTrial, trialText, signupHref } from '../lib/signup';
 import { publishedGuides } from '../lib/guides';
+import { onboarding } from '../data/onboarding';
 
 export const GET: APIRoute = async ({ site: base }) => {
   const url = (path: string) => new URL(path, base).href;
@@ -40,6 +41,7 @@ Made by Cerulean Spheres LLC (Arizona, USA). The web app is at ${site.appUrl}. F
 
 - Who it's for: self-managed HOAs and condo associations, from a few dozen homes to several hundred, run by a volunteer board or a small office.
 - Pricing: per home (lot or unit), by package or feature by feature, billed monthly or yearly. There's no charge per person: every owner, board member and staff member can use the web and mobile apps.${offer ? `\n- Free trial: ${offer}, no card needed to begin.` : ''}
+- Onboarding: ${onboarding.line}. No charge, on every plan.
 - Owner payments: ${us.payouts}.
 - Card fees: ${us.cardFee}. Bank (ACH) fees: ${us.bankFee}.
 - Mobile apps: ${us.apps}.

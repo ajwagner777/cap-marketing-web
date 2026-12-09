@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Cta from "../../components/Cta.astro";
 import StartFree from "../../components/StartFree.astro";
+import Onboarding from "../../components/Onboarding.astro";
 import { competitors, checkedText, type Competitor } from "../../data/compare";
 import { site } from "../../data/site";
 import { buildTrial, trialText } from "../../lib/signup";
@@ -85,6 +86,8 @@ const description = `${title}: prices, fees and features side by side for self-m
       </div>
     </div>
   </section>
+
+  <Onboarding location={`compare_${c.slug}_onboarding`} eyebrow="Switching" title="Switching is free, and we do the work." />
 
   <section class="section tight" id="side-by-side">
     <div class="wrap">

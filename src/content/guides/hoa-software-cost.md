@@ -52,7 +52,7 @@ Fifty letters a year at $1.50 is $75. If you send far more, the per-letter price
 
 ## Setup, websites and extras
 
-- **Setup and data import.** Many products, including PayHOA, EasyHOA and Community Autopilot, don't charge to start. HOA Start sells guided onboarding and concierge help.
+- **Setup and data import.** PayHOA and Community Autopilot include free onboarding and data import, and EasyHOA has no setup fee. HOA Start sells guided onboarding and concierge help. Community Autopilot's onboarding is white-glove: we import your records and set up dues and payments with you.
 - **Website.** PayHOA, EasyHOA and HOA Express include a hosted community website. Community Autopilot adds a contact form to the website you already have instead.
 - **Accounting help.** PayHOA sells bookkeeping and tax filing as separate services.
 - **Texts and email.** Some products charge for messages by use. Community Autopilot bills emails, texts and mailed letters the community sends on a separate monthly invoice; sign-in emails are free.

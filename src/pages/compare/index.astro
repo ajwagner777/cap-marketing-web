@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Cta from "../../components/Cta.astro";
 import StartFree from "../../components/StartFree.astro";
+import Onboarding from "../../components/Onboarding.astro";
 import { competitors, checkedText } from "../../data/compare";
 const checked = checkedText(competitors[0]!.checked);
 ---
@@ -56,6 +57,7 @@ const checked = checkedText(competitors[0]!.checked);
       </p>
     </div>
   </section>
+  <Onboarding location="compare_onboarding" eyebrow="Switching" title="Switching is free, and we do the work." />
   <Cta />
 </Base>
 <style>

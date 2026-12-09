@@ -493,6 +493,7 @@ export const featureBySlug = (slug: string) => features.find((f) => f.slug === s
 
 /** What every community gets, whatever it turns on. */
 export const included = [
+  { icon: 'check', name: 'Free white-glove onboarding', text: 'We import your homes, owners and balances, and set up dues and payments with you, at no charge.' },
   { icon: 'people', name: 'Members and roles', text: 'Invite owners and staff, and choose what each person can see and do.' },
   { icon: 'key', name: 'Easy sign-in', text: 'Email and password, or Google, Apple or Facebook. Sign out other devices at once.' },
   { icon: 'phone', name: 'Native apps', text: 'iPhone and Android apps for members and for staff, with push notifications.' },

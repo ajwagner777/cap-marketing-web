@@ -48,7 +48,7 @@ export interface Competitor {
 
 /** What Community Autopilot does, worded once so every page says it the same way. */
 export const us = {
-  trial: 'Start for Free and set up your community yourself, no sales call. We also offer free whiteglove onboarding; let us do the hard part, and you enjoy being on autopilot',
+  trial: 'Free white-glove onboarding for every community: we import your homes, owners and balances and set up dues and payments with you. Or Start for Free and set it up yourself, no sales call',
   apps: 'Native iPhone and Android apps: one for owners, and one for the board and staff',
   payouts: 'Owner payments go into the association\'s own Stripe account and are paid out to its bank. We never hold the money and take no cut',
   cardFee: 'Stripe\'s 2.9% + 30¢. The association can have owners who pay by credit card cover the fee',
@@ -157,7 +157,7 @@ export const competitors: Competitor[] = [
       {
         icon: 'key',
         title: 'Try it yourself',
-        text: 'Start for Free, import your spreadsheet and invite the board the same day. EasyHOA offers a free demo.',
+        text: 'Start for Free, import your spreadsheet and invite the board the same day, or let us do it with free white-glove onboarding. EasyHOA offers a free demo.',
       },
     ],
     theyFit: [
@@ -223,7 +223,7 @@ export const competitors: Competitor[] = [
     theyFit: [
       'You want a full website builder with your community\'s pages.',
       'You need gate access and visitor management.',
-      'You would rather pay someone to set it up and run parts of it for you: HOA Start sells guided onboarding and ongoing concierge help.',
+      'You want someone to run parts of it for you day to day: HOA Start sells ongoing concierge help.',
       'You run a lot of community events and newsletters.',
     ],
     rows: [
@@ -248,8 +248,8 @@ export const competitors: Competitor[] = [
       { label: 'HOA Start mobile web app', url: 'https://hoastart.com/mobile-app/' },
       { label: 'HOA Start violation tracking', url: 'https://hoastart.com/violation-tracking/' },
     ],
-    usFor: 'Boards that want to see the price up front, set up themselves, and have dues and enforcement run on schedule with apps for owners and the board.',
-    themFor: 'Communities that want a website builder, gate and visitor management, or a team to set up and run parts of the software for them.',
+    usFor: 'Boards that want to see the price up front, get set up free with our help, and have dues and enforcement run on schedule with apps for owners and the board.',
+    themFor: 'Communities that want a website builder, gate and visitor management, or a team to run parts of the software for them day to day.',
   },
   {
     slug: 'hoa-express',
@@ -343,7 +343,7 @@ export const competitors: Competitor[] = [
     ],
     rows: [
       { topic: 'Price', us: null, them: 'Free' },
-      { topic: 'Getting started', us: 'Import the spreadsheet you have: properties, owners and opening balances, checked before anything changes', them: 'Already there' },
+      { topic: 'Getting started', us: 'Send us the spreadsheet you have: with free white-glove onboarding we import properties, owners and opening balances and check them with you. Or import it yourself', them: 'Already there' },
       { topic: 'Dues', us: us.dues, them: 'A row per owner, updated by hand when checks arrive' },
       { topic: 'Payments', us: us.payouts, them: 'Checks, the bank\'s bill pay, maybe Venmo' },
       { topic: 'Violations', us: us.violations, them: 'Letters typed and mailed one at a time; follow-ups when someone remembers' },
