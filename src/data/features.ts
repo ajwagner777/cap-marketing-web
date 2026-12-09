@@ -9,6 +9,8 @@ export type GroupKey = 'money' | 'rules' | 'community';
 export interface Feature {
   slug: string;
   name: string;
+  /** The search-facing tab title, in the words people search with ("HOA … software"). */
+  seoTitle: string;
   icon: string;
   group: GroupKey;
   /** One line, under the name on cards. */
@@ -48,6 +50,7 @@ export const features: Feature[] = [
   {
     slug: 'dues',
     name: 'Dues & assessments',
+    seoTitle: 'HOA dues and assessment software',
     icon: 'ledger',
     group: 'money',
     summary: 'Regular dues, special assessments and late fees, with a ledger and balance for every property.',
@@ -74,6 +77,7 @@ export const features: Feature[] = [
   {
     slug: 'payments',
     name: 'Member payments',
+    seoTitle: 'Online HOA dues payments by card or bank',
     icon: 'card',
     group: 'money',
     summary: 'Owners pay dues, fees, deposits and fines online by card or bank, straight to the association.',
@@ -102,6 +106,7 @@ export const features: Feature[] = [
   {
     slug: 'quickbooks',
     name: 'QuickBooks Online',
+    seoTitle: 'HOA software with QuickBooks Online sync',
     icon: 'sync',
     group: 'money',
     summary: 'Dues, charges and payments sent to the association’s own QuickBooks Online company.',
@@ -123,6 +128,7 @@ export const features: Feature[] = [
   {
     slug: 'closing-documents',
     name: 'Closing documents',
+    seoTitle: 'HOA resale certificates and estoppel requests',
     icon: 'folder-key',
     group: 'money',
     summary: 'Title companies request resale certificates and balance statements on a public page.',
@@ -145,6 +151,7 @@ export const features: Feature[] = [
   {
     slug: 'violations',
     name: 'Violation letters',
+    seoTitle: 'HOA violation letter software',
     icon: 'alert',
     group: 'rules',
     summary: 'Letters by email, text or post, automatic follow-ups, hearings and fines.',
@@ -173,6 +180,7 @@ export const features: Feature[] = [
   {
     slug: 'properties',
     name: 'Properties',
+    seoTitle: 'HOA property and owner records',
     icon: 'building',
     group: 'rules',
     summary: 'Every lot and unit, who owns it now, and who owned it before.',
@@ -199,6 +207,7 @@ export const features: Feature[] = [
   {
     slug: 'encounters',
     name: 'Encounters',
+    seoTitle: 'HOA owner contact log and follow-ups',
     icon: 'clipboard',
     group: 'rules',
     summary: 'Calls, emails and visits with owners and the people who act for them, with follow-ups.',
@@ -220,6 +229,7 @@ export const features: Feature[] = [
   {
     slug: 'documents',
     name: 'Document library',
+    seoTitle: 'HOA document library for CC&Rs and minutes',
     icon: 'file',
     group: 'rules',
     summary: 'Governing documents, minutes, financials and forms, searchable and versioned.',
@@ -240,6 +250,7 @@ export const features: Feature[] = [
   {
     slug: 'messages',
     name: 'Messages',
+    seoTitle: 'HOA messaging between owners and the board',
     icon: 'chat',
     group: 'community',
     summary: 'Owners and the office chat in real time, with email or text for whoever is away.',
@@ -260,6 +271,7 @@ export const features: Feature[] = [
   {
     slug: 'announcements',
     name: 'Announcements',
+    seoTitle: 'HOA announcements in an app',
     icon: 'megaphone',
     group: 'community',
     summary: 'News for everyone in the community, with what matters pinned to the top.',
@@ -275,6 +287,7 @@ export const features: Feature[] = [
   {
     slug: 'email',
     name: 'Community email',
+    seoTitle: 'HOA email newsletters and official notices',
     icon: 'mail',
     group: 'community',
     summary: 'Newsletters and official notices by email and text, with delivery for each one.',
@@ -294,6 +307,7 @@ export const features: Feature[] = [
   {
     slug: 'voting',
     name: 'Voting',
+    seoTitle: 'HOA online voting and board elections',
     icon: 'ballot',
     group: 'community',
     summary: 'Board elections, resolutions and polls, with secret ballots, quorum and proxies.',
@@ -320,6 +334,7 @@ export const features: Feature[] = [
   {
     slug: 'reservations',
     name: 'Amenity reservations',
+    seoTitle: 'HOA amenity and clubhouse reservations',
     icon: 'calendar',
     group: 'community',
     summary: 'The clubhouse, courts and guest suite booked online, and parking assigned.',
@@ -340,6 +355,7 @@ export const features: Feature[] = [
   {
     slug: 'board',
     name: 'Board & committees',
+    seoTitle: 'HOA board and committee records',
     icon: 'people',
     group: 'community',
     summary: 'Who holds each board seat and committee role, now and before.',
@@ -355,6 +371,7 @@ export const features: Feature[] = [
   {
     slug: 'website-form',
     name: 'Website contact form',
+    seoTitle: 'HOA website contact form',
     icon: 'globe',
     group: 'community',
     summary: 'A contact form for the association’s own website, with an inbox for staff.',

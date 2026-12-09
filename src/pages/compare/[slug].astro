@@ -25,9 +25,13 @@ const offer = trialText(await buildTrial());
 const trialNote = offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)} to start.` : '';
 const them = c.slug === 'spreadsheets' ? 'Spreadsheets and email' : c.name;
 const title = c.slug === 'spreadsheets' ? 'Community Autopilot vs spreadsheets' : `Community Autopilot vs ${c.name}`;
+// Tab title in the words people search with: "<name> alternative" and "<name> vs …".
+const seoTitle = c.slug === 'spreadsheets'
+  ? 'HOA software vs spreadsheets: what changes | Community Autopilot'
+  : `${c.name} alternative: ${c.name} vs Community Autopilot`;
 const description = `${title}: prices, fees and features side by side for self-managed HOAs and condos, and which one fits your community.`;
 ---
-<Base title={title} description={description}>
+<Base fullTitle={seoTitle} description={description} crumbs={[{ name: 'Compare', path: '/compare/' }, { name: them, path: `/compare/${c.slug}/` }]}>
   <section class="section head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/compare/">Compare</a> <span aria-hidden="true">/</span> {them}</nav>

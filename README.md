@@ -54,7 +54,7 @@ All optional. Set them in Vercel under Settings → Environment Variables.
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `SITE_URL` | `https://communityautopilot.com` | Canonical URLs, Open Graph URLs, the sitemap and robots.txt |
+| `CANONICAL_URL` | `https://www.communityautopilot.app` | Canonical URLs, Open Graph URLs, structured data, the sitemap, robots.txt and llms.txt. Leave it unset: the default is the host that answers without a redirect. (The old `SITE_URL` is ignored; Vercel's pointed at the apex, which redirects to www.) |
 | `PUBLIC_APP_URL` | `https://web.communityautopilot.app` | Where "Sign in" goes, and the API the contact form posts to |
 | `PUBLIC_API_URL` | `PUBLIC_APP_URL` | Where the pricing page reads live prices (`/public/pricing`) |
 | `PUBLIC_CONTACT_EMAIL` | `hello@communityautopilot.com` | Shown on the site, and the contact form's fallback |
@@ -110,14 +110,22 @@ The buttons go to the web app's **Get the app** page (`getAppUrl`, `/get-app/<ap
 1. In Vercel, **Add New → Project** and import this GitLab repository (`ceruleanspheres/cap-marketing-web`). Vercel needs its GitLab integration connected to see it.
 2. Framework preset: **Astro** (detected). Root directory: the repository root. Build command `npm run build`, output directory `dist`, install command `npm install`. These are also set in `vercel.json`.
 3. Node.js version 22 or later (Settings → General).
-4. Add the environment variables above, at least `SITE_URL` once the domain is settled.
+4. Add the environment variables above as needed.
 5. Under **Domains**, add the marketing domain (for example `communityautopilot.com` and `www.`) and follow Vercel's DNS instructions. The app stays on its own host (`app.` on DigitalOcean).
 
 Every push to `main` deploys to production; other branches get preview deployments. `vercel.json` adds long-lived caching for hashed assets and fonts, and basic security headers.
 
 ## Still to do outside this repo
 
-- Settle the domain, and set `SITE_URL` and `PUBLIC_APP_URL` to match.
+- If the canonical host ever changes, set `CANONICAL_URL` (and `PUBLIC_APP_URL` if the app moves).
+
+## Search and AI assistants
+
+- **Titles and descriptions:** each page passes `title` (gets " | Community Autopilot" added) or `fullTitle` to `Base.astro`. Feature pages use `seoTitle` in `src/data/features.ts`, written in the words people search with ("HOA violation letter software"). Keep titles under about 65 characters and descriptions under about 160.
+- **Structured data:** `src/lib/seo.ts`. Every page has the Organization and WebSite; pages that pass `crumbs` get a BreadcrumbList; the home and pricing pages add the SoftwareApplication (with the cheapest package as its offer when live prices are available), and pricing adds an FAQPage from `src/data/pricing-faq.ts`. Check changes with Google's Rich Results Test.
+- **`/llms.txt`:** `src/pages/llms.txt.ts`, a plain-text summary for AI assistants, built from the same data as the pages plus the live price list. New pages and facts belong in the data files, and they show up there too.
+- **robots.txt:** the site's own allows everything. Cloudflare puts its managed block in front of it (blocking AI *training* crawlers such as GPTBot and ClaudeBot); AI *search* crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot) and user-triggered fetchers are allowed. Change that in Cloudflare, not here.
+- **404** is `noindex` and left out of the sitemap.
 - Set up the inbox for the contact email address.
 - Store links on `/mobile/` once the apps are published (it says "Coming to the App Store and Google Play" until then).
 - Real prices: enter them in the app under Platform → Prices and packages (monthly and yearly). Until then the pricing page explains the model without numbers.

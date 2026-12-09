@@ -12,7 +12,7 @@ export function getStaticPaths() {
 const { feature: f } = Astro.props as { feature: Feature };
 const related = f.related.map(featureBySlug);
 ---
-<Base title={f.name} description={`${f.name} in Community Autopilot. ${f.summary}`}>
+<Base title={f.seoTitle} description={`${f.summary} ${f.name} in Community Autopilot, HOA software for self-managed boards.`} crumbs={[{ name: 'Features', path: '/features/' }, { name: f.name, path: `/features/${f.slug}/` }]}>
   <section class="section head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/features/">Features</a> <span aria-hidden="true">/</span> <a href={`/features/#${f.group}`}>{groups[f.group].name}</a></nav>

@@ -7,6 +7,11 @@ import Cta from '../components/Cta.astro';
 import StartFree from '../components/StartFree.astro';
 import { features, groups, included, type GroupKey } from '../data/features';
 import { competitors } from '../data/compare';
+import { site } from '../data/site';
+import { fetchPricing } from '../lib/pricing';
+import { softwareApp } from '../lib/seo';
+
+const pricing = await fetchPricing(site.apiUrl);
 
 const sections: { key: GroupKey; shot: string; alt: string; title: string }[] = [
   { key: 'money', shot: 'dues', alt: 'The Dues page: what’s owed, how late it is, and each property’s balance.', title: 'Dues collected, and the books kept.' },
@@ -14,7 +19,7 @@ const sections: { key: GroupKey; shot: string; alt: string; title: string }[] = 
   { key: 'community', shot: 'voting-turnout', alt: 'A board election in progress, with running totals and turnout against quorum.', title: 'A community that votes, books and talks in one place.' },
 ];
 ---
-<Base>
+<Base fullTitle="HOA software for self-managed HOAs and condos | Community Autopilot" schema={[softwareApp(Astro.site!, pricing)]}>
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">

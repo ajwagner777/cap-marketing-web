@@ -6,7 +6,7 @@ import Email from '../components/Email.astro';
 import { encodeEmail } from '../lib/email';
 const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something else'];
 ---
-<Base title="Contact" description="Talk to Community Autopilot about your homeowners association: a demo, pricing, or moving from another system.">
+<Base title="Contact" crumbs={[{ name: 'Contact', path: '/contact/' }]} description="Talk to Community Autopilot about your homeowners association: a demo, pricing, or moving from another system.">
   <section class="section">
     <div class="wrap contact">
       <div class="intro">

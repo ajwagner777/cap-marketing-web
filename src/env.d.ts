@@ -1,6 +1,6 @@
 /// <reference types="astro/client" />
 interface ImportMetaEnv {
-  readonly SITE_URL?: string;
+  readonly CANONICAL_URL?: string;
   readonly PUBLIC_APP_URL?: string;
   readonly PUBLIC_API_URL?: string;
   readonly PUBLIC_CONTACT_FORM_KEY?: string;
