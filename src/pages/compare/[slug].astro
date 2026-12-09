@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Cta from '../../components/Cta.astro';
+import StartFree from '../../components/StartFree.astro';
+import { competitors, checkedText, type Competitor } from '../../data/compare';
+import { site } from '../../data/site';
+import { buildTrial, trialText } from '../../lib/signup';
+import { fetchPricing, sortPackages, money } from '../../lib/pricing';
+
+export function getStaticPaths() {
+  return competitors.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Competitor };
+const others = competitors.filter((x) => x.slug !== c.slug);
+
+// Our price line comes from the app's public price list, like the pricing page,
+// so it can't disagree with it. Without the list it points to the pricing page.
+const pricing = await fetchPricing(site.apiUrl);
+const cheapest = pricing ? sortPackages(pricing.packages.filter((x) => x.monthly != null))[0] : undefined;
+const priceLine = cheapest?.monthly
+  ? `From ${money(cheapest.monthly)} a home a month (${cheapest.name}): ${money(cheapest.monthly * 25)} a month for 25 homes, ${money(cheapest.monthly * 100)} for 100. Monthly or yearly, by package or feature by feature`
+  : 'Priced per home, by package or feature by feature, monthly or yearly. Every price is on our pricing page';
+const offer = trialText(await buildTrial());
+const trialNote = offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)} to start.` : '';
+const them = c.slug === 'spreadsheets' ? 'Spreadsheets and email' : c.name;
+const title = c.slug === 'spreadsheets' ? 'Community Autopilot vs spreadsheets' : `Community Autopilot vs ${c.name}`;
+const description = `${title}: prices, fees and features side by side for self-managed HOAs and condos, and which one fits your community.`;
+---
+<Base title={title} description={description}>
+  <section class="section head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/compare/">Compare</a> <span aria-hidden="true">/</span> {them}</nav>
+      <span class="eyebrow">For self-managed associations</span>
+      <h1>{c.headline}</h1>
+      <p class="lede">{c.intro}</p>
+      <div class="actions"><StartFree location={`compare_${c.slug}_hero`} /><a class="button secondary" href="#side-by-side">See them side by side</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why boards choose Community Autopilot</span>
+        <h2>Where we’re the stronger choice</h2>
+      </div>
+      <div class="grid two">
+        {c.standOut.map((s) => (
+          <div class="card">
+            <div class="icon-chip"><Icon name={s.icon} /></div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="side-by-side">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Side by side</span>
+        <h2>Community Autopilot and {c.slug === 'spreadsheets' ? 'spreadsheets' : c.name}</h2>
+        {c.site && <p class="muted">What {c.name} offers comes from <a href={c.site} rel="nofollow noopener">their website</a>, read on {checkedText(c.checked)}. Check it for their current terms.</p>}
+      </div>
+      <div class="table-wrap">
+        <table class="vs">
+          <caption class="sr-only">{title}, topic by topic</caption>
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Topic</span></th><th scope="col" class="us">Community Autopilot</th><th scope="col">{them}</th></tr>
+          </thead>
+          <tbody>
+            {c.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.topic}</th>
+                <td class="us">{r.us ?? priceLine}{r.us === null && trialNote && <span class="note">{trialNote}</span>}{r.us === null && <a class="note" href="/pricing/">See packages and prices</a>}</td>
+                <td>{r.them}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="inline-cta"><p>See it with your own community’s homes and owners.</p><StartFree class="button small" location={`compare_${c.slug}_table`} /></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap fit">
+      <div>
+        <h2>When {c.slug === 'spreadsheets' ? 'a spreadsheet' : c.name} may suit you better</h2>
+        <p class="muted">No product is right for every association. {c.slug === 'spreadsheets' ? 'Staying put makes sense if:' : `${c.name} may be the better fit if:`}</p>
+        <ul class="plain">{c.theyFit.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="card who">
+        <h2 class="h3">Who each is for</h2>
+        <p><strong>Community Autopilot:</strong> {c.usFor}</p>
+        <p><strong>{them}:</strong> {c.themFor}</p>
+      </div>
+    </div>
+  </section>
+
+  {c.sources.length > 0 && (
+    <section class="wrap sources">
+      <p class="fineprint">
+        Sources, read {checkedText(c.checked)}: {c.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url} rel="nofollow noopener">{s.label}</a></>)}.
+        {c.name} is a trademark of its owner. Community Autopilot isn’t affiliated with or endorsed by {c.name}.
+        Spotted something out of date? <a href="/contact/?topic=Something%20else">Tell us</a> and we’ll fix it.
+      </p>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="related-title">More comparisons</h2>
+      <div class="grid three">
+        {others.map((o) => (
+          <a class="card rel" href={`/compare/${o.slug}/`}>
+            <h3>{o.slug === 'spreadsheets' ? 'vs spreadsheets and email' : `vs ${o.name}`}</h3>
+            <p class="muted">{o.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
+<style>
+  .head { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .head h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); max-width: 24ch; }
+  .head .lede { margin-bottom: 1.75rem; }
+  .crumbs { font-size: 0.9375rem; color: var(--muted); margin-bottom: 1.75rem; }
+  .crumbs a { color: var(--muted); }
+  .card p { color: var(--ink-2); }
+
+  .table-wrap { position: relative; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+  table.vs { width: 100%; min-width: 40rem; border-collapse: collapse; }
+  .vs th, .vs td { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .vs tbody tr:last-child th, .vs tbody tr:last-child td { border-bottom: 0; }
+  .vs thead th { font-size: 0.9375rem; color: var(--ink); font-weight: 650; vertical-align: bottom; }
+  .vs tbody th { font-weight: 600; color: var(--ink); width: 9.5rem; }
+  .vs td { color: var(--ink-2); width: 45%; }
+  .vs .us { background: color-mix(in srgb, var(--accent-tint) 45%, transparent); }
+  .vs thead .us { color: var(--accent-ink); }
+  .vs .note { display: block; margin-top: 0.35rem; font-size: 0.9375rem; }
+  @media (max-width: 560px) { .vs th, .vs td { padding: 0.75rem; } .vs tbody th { width: 7rem; } }
+  .inline-cta { display: flex; gap: 1rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; margin-top: 1.25rem; }
+  .inline-cta p { margin: 0; color: var(--muted); }
+
+  .fit { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (max-width: 920px) { .fit { grid-template-columns: 1fr; } }
+  .fit h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+  .plain { padding-left: 1.2rem; display: grid; gap: 0.6rem; color: var(--ink-2); }
+  .who p { margin-bottom: 0.9rem; }
+
+  .sources { margin-top: 1rem; }
+  .sources .fineprint { max-width: 60rem; }
+  .related-title { font-size: 1.5rem; }
+  .rel { text-decoration: none; color: var(--ink); }
+  .rel:hover { border-color: var(--accent); color: var(--ink); }
+  .rel p { margin: 0; }
+</style>

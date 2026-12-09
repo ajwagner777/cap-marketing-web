@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import Cta from '../components/Cta.astro';
 import StartFree from '../components/StartFree.astro';
 import { features, groups, included, type GroupKey } from '../data/features';
+import { competitors } from '../data/compare';
 
 const sections: { key: GroupKey; shot: string; alt: string; title: string }[] = [
   { key: 'money', shot: 'dues', alt: 'The Dues page: what’s owed, how late it is, and each property’s balance.', title: 'Dues collected, and the books kept.' },
@@ -170,6 +171,25 @@ const sections: { key: GroupKey; shot: string; alt: string; title: string }[] = 
     </div>
   </section>
 
+  <section class="section compare-teaser">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Compare</span>
+        <h2>See how we compare.</h2>
+        <p class="lede">Prices, fees and features side by side with the software self-managed boards look at most, including where the other one may suit you better.</p>
+      </div>
+      <div class="grid compare-cards">
+        {competitors.map((c) => (
+          <a class="card compare-card" href={`/compare/${c.slug}/`}>
+            <h3>{c.slug === 'spreadsheets' ? 'vs spreadsheets' : `vs ${c.name}`}</h3>
+            <p class="muted">{c.summary}</p>
+            <span class="go">Compare <Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section tight">
     <div class="wrap">
       <div class="card pricing-teaser">
@@ -244,6 +264,12 @@ const sections: { key: GroupKey; shot: string; alt: string; title: string }[] = 
   .inc h3 { font-size: 1.0625rem; margin-bottom: 0.3rem; }
   .inc p { font-size: 0.975rem; margin: 0; }
 
+  .compare-teaser { padding-bottom: clamp(1rem, 2vw, 1.5rem); }
+  .compare-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .compare-card { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
+  .compare-card:hover { border-color: var(--accent); color: var(--ink); }
+  .compare-card p { font-size: 0.9375rem; margin: 0 0 1rem; flex: 1; }
+  .compare-card .go { display: inline-flex; gap: 0.3rem; align-items: center; color: var(--accent-ink); font-weight: 600; font-size: 0.9375rem; }
   .pricing-teaser { display: flex; gap: 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: clamp(1.5rem, 4vw, 2.75rem); }
   .pricing-teaser h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
   .pricing-teaser .lede { margin: 0; }
