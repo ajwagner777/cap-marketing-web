@@ -147,11 +147,11 @@ export function rateText(rate: number) {
   return `$${dollars.toFixed(decimals)}`;
 }
 
-/** One usage row's price: a rate per message, or for letters by post DocuPost's price + 20%. */
+/** One usage row's price: a rate per message, or for letters by post a price per letter. */
 function usageCell(u: PublicPricing['usage'][number]) {
   if (u.perPiece) {
     const example = u.from != null ? `, e.g. ${money(u.from)} for a one-page First Class letter` : '';
-    return `DocuPost's price + 20%<span class="per">${esc(example)}</span>`;
+    return `Per letter, by postage and pages<span class="per">${esc(example)}</span>`;
   }
   return u.rate == null ? '<span class="muted">Not charged</span>' : `${rateText(u.rate)}<span class="per"> per ${esc(u.unit)}</span>`;
 }
@@ -295,7 +295,7 @@ ${rows}
 </tbody>${signupRow}</table></div>
 <div class="inline-cta"><p>Rather pick features one by one? Sign up, then choose them on the Plan page.</p>${plainSignup(p, to, 'Start for Free', 'button secondary small', 'pricing_features')}</div>
 <h2 class="h3 sub">Messages by use</h2>
-<p class="muted">Billed after each month on its own invoice, monthly or yearly plan alike. Sign-in emails and our own invoices are free. Letters by post cost DocuPost's published price + 20% each, for the postage you choose (Standard, First Class, Certified or Priority Mail) and the pages printed.</p>
+<p class="muted">Billed after each month on its own invoice, monthly or yearly plan alike. Sign-in emails and our own invoices are free. Letters by post are priced per letter, by the postage you choose (Standard, First Class, Certified or Priority Mail) and the pages printed.</p>
 <div class="table-wrap"><table class="prices"><tbody>
 ${usage}
 </tbody></table></div>
