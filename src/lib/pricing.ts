@@ -46,7 +46,7 @@ export interface Reward {
 export function rewardText(r: Reward) {
   const what = r.kind === 'percent' ? `${r.percentOff}% off` : `${money(r.amountOff ?? 0)} off a month`;
   const m = r.durationMonths;
-  const long = m == null ? 'for as long as you’re billed' : m % 12 === 0 ? `for ${m / 12} ${m === 12 ? 'year' : 'years'}` : `for ${m} ${m === 1 ? 'month' : 'months'}`;
+  const long = m == null ? `for as long as you're billed` : m % 12 === 0 ? `for ${m / 12} ${m === 12 ? 'year' : 'years'}` : `for ${m} ${m === 1 ? 'month' : 'months'}`;
   return `${what} ${long}`;
 }
 
@@ -59,7 +59,7 @@ function referralNote(p: PublicPricing) {
     r.referrerReward ? `once they pay their first invoice, you get ${esc(rewardText(r.referrerReward))}` : null,
   ].filter(Boolean);
   return `<h2 class="h3 sub">Refer a community</h2>
-<p>Every community gets its own referral link on its Plan page. When another community signs up with it, ${parts.join(', and ')}. Rewards for several referrals add up. Messages by use aren’t discounted.</p>`;
+<p>Every community gets its own referral link on its Plan page. When another community signs up with it, ${parts.join(', and ')}. Rewards for several referrals add up. Messages by use aren't discounted.</p>`;
 }
 
 export type Interval = 'month' | 'year';
@@ -151,7 +151,7 @@ export function rateText(rate: number) {
 function usageCell(u: PublicPricing['usage'][number]) {
   if (u.perPiece) {
     const example = u.from != null ? `, e.g. ${money(u.from)} for a one-page First Class letter` : '';
-    return `DocuPost’s price + 20%<span class="per">${esc(example)}</span>`;
+    return `DocuPost's price + 20%<span class="per">${esc(example)}</span>`;
   }
   return u.rate == null ? '<span class="muted">Not charged</span>' : `${rateText(u.rate)}<span class="per"> per ${esc(u.unit)}</span>`;
 }
@@ -269,7 +269,7 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
       const cells = priced
         .map((x) => (x.featureKeys.includes(f.key)
           ? `<td class="inc yes">${CHECK}<span class="sr-only">Included in ${esc(x.name)}</span></td>`
-          : `<td class="inc no"><span aria-hidden="true">–</span><span class="sr-only">Not in ${esc(x.name)}</span></td>`))
+          : `<td class="inc no"><span aria-hidden="true">-</span><span class="sr-only">Not in ${esc(x.name)}</span></td>`))
         .join('');
       return `<tr><th scope="row">${name}${needs}<div class="addon small">${both(addon(f.monthly), `${addon(f.yearly)}${saving ? ` <span class="saving">${saving}</span>` : ''}`)}</div></th>${cells}</tr>`;
     })
@@ -288,14 +288,14 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
 <h2 class="h3 sub">${priced.length ? 'Compare packages' : 'Features on their own'}</h2>
 <p class="muted">${priced.length ? 'What each package includes, and what each feature costs as an add-on. Add any feature to a package, or choose features one by one without one.' : 'Choose features one by one. Each is priced per lot or unit.'}</p>
 <div class="table-wrap compare-wrap"><table class="prices compare${priced.length ? '' : ' solo'}">
-<caption class="sr-only">${priced.length ? 'Packages compared, with each feature’s add-on price per home' : 'Each feature’s add-on price per home'}</caption>
+<caption class="sr-only">${priced.length ? 'Packages compared, with each feature\'s add-on price per home' : 'Each feature\'s add-on price per home'}</caption>
 <thead><tr><th scope="col">Feature<span class="pkg-price">${both('Add-on prices per home / month', 'Add-on prices per home / year')}</span></th>${pkgHeads}</tr></thead>
 <tbody>
 ${rows}
 </tbody>${signupRow}</table></div>
 <div class="inline-cta"><p>Rather pick features one by one? Sign up, then choose them on the Plan page.</p>${plainSignup(p, to, 'Start for Free', 'button secondary small', 'pricing_features')}</div>
 <h2 class="h3 sub">Messages by use</h2>
-<p class="muted">Billed after each month on its own invoice, monthly or yearly plan alike. Sign-in emails and our own invoices are free. Letters by post cost DocuPost’s published price + 20% each, for the postage you choose (Standard, First Class, Certified or Priority Mail) and the pages printed.</p>
+<p class="muted">Billed after each month on its own invoice, monthly or yearly plan alike. Sign-in emails and our own invoices are free. Letters by post cost DocuPost's published price + 20% each, for the postage you choose (Standard, First Class, Certified or Priority Mail) and the pages printed.</p>
 <div class="table-wrap"><table class="prices"><tbody>
 ${usage}
 </tbody></table></div>

@@ -1,15 +1,22 @@
 ---
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import Shot from '../components/Shot.astro';
-import Cta from '../components/Cta.astro';
-import StartFree from '../components/StartFree.astro';
-import { buildTrial, trialText } from '../lib/signup';
-import { features } from '../data/features';
-import { site } from '../data/site';
-import { pricingFaqs as faqs } from '../data/pricing-faq';
-import { softwareApp, faqPage } from '../lib/seo';
-import { bestSaving, EXAMPLE_HOMES, fetchPricing, hasPrices, maxHomesOf, renderPricing } from '../lib/pricing';
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Shot from "../components/Shot.astro";
+import Cta from "../components/Cta.astro";
+import StartFree from "../components/StartFree.astro";
+import { buildTrial, trialText } from "../lib/signup";
+import { features } from "../data/features";
+import { site } from "../data/site";
+import { pricingFaqs as faqs } from "../data/pricing-faq";
+import { softwareApp, faqPage } from "../lib/seo";
+import {
+  bestSaving,
+  EXAMPLE_HOMES,
+  fetchPricing,
+  hasPrices,
+  maxHomesOf,
+  renderPricing,
+} from "../lib/pricing";
 
 // Read at build time; the browser reads it again so a later price change still shows (src/lib/pricing.ts).
 const pricing = await fetchPricing(site.apiUrl);
@@ -20,49 +27,118 @@ const to = { appUrl: site.appUrl, apiUrl: site.apiUrl };
 const maxHomes = maxHomesOf(pricing);
 const startHomes = Math.min(EXAMPLE_HOMES, maxHomes);
 const offer = trialText(await buildTrial());
-
 ---
-<Base title="HOA software pricing, per home" description="Priced per lot or unit, by package or feature by feature, billed monthly or yearly. Owner payments go straight to the association with no fee from us." crumbs={[{ name: 'Pricing', path: '/pricing/' }]} schema={[softwareApp(Astro.site!, pricing), faqPage(faqs)]}>
+
+<Base
+  title="HOA software pricing, per home"
+  description="Priced per lot or unit, by package or feature by feature, billed monthly or yearly. Owner payments go straight to the association with no fee from us."
+  crumbs={[{ name: "Pricing", path: "/pricing/" }]}
+  schema={[softwareApp(Astro.site!, pricing), faqPage(faqs)]}
+>
   <section class="section head">
     <div class="wrap">
       <span class="eyebrow">Pricing</span>
       <h1>Priced per home, for the features you use.</h1>
-      <p class="lede">You pay for each feature your community turns on, by the number of lots and units, or for a package that bundles them. Pay monthly, or yearly for less.</p>
-      <div class="actions"><StartFree location="pricing_hero" /> <a class="button secondary" href="#prices">See prices</a></div>
-      <p class="muted small head-note">{offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. ` : ''}More than {maxHomes.toLocaleString('en-US')} homes? <a href="/contact/?topic=Pricing">Talk to Sales</a>.</p>
+      <p class="lede">
+        You pay for each feature your community turns on, by the number of lots
+        and units, or for a package that bundles them. Pay monthly, or yearly
+        for less.
+      </p>
+      <div class="actions">
+        <StartFree location="pricing_hero" />{" "}
+        <a class="button secondary" href="#prices">
+          See prices
+        </a>
+      </div>
+      <p class="muted small head-note">
+        {offer
+          ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. `
+          : ""}
+        More than {maxHomes.toLocaleString("en-US")} homes?{" "}
+        <a href="/contact/?topic=Pricing">Talk to Sales</a>.
+      </p>
     </div>
   </section>
 
-  <section class="section tight pricing" id="prices" data-api={site.apiUrl} data-app={site.appUrl} data-live={live ? 'yes' : 'no'}>
+  <section
+    class="section tight pricing"
+    id="prices"
+    data-api={site.apiUrl}
+    data-app={site.appUrl}
+    data-live={live ? "yes" : "no"}
+  >
     <div class="wrap">
       <div class="controls" hidden={!live}>
         <fieldset class="interval">
           <legend class="sr-only">Billing</legend>
-          <input type="radio" name="interval" id="iv-month" value="month" checked />
+          <input
+            type="radio"
+            name="interval"
+            id="iv-month"
+            value="month"
+            checked
+          />
           <label for="iv-month">Monthly</label>
           <input type="radio" name="interval" id="iv-year" value="year" />
-          <label for="iv-year">Yearly <span class="save" data-best-saving>{saving ? `save up to ${saving}%` : ''}</span></label>
+          <label for="iv-year">
+            Yearly{" "}
+            <span class="save" data-best-saving>
+              {saving ? `save up to ${saving}%` : ""}
+            </span>
+          </label>
         </fieldset>
         <div class="homes-row">
           <div class="homes" data-homes-box data-max={maxHomes} hidden>
             <label for="homes-range">Homes in your community</label>
             <div class="slider">
-              <input type="range" id="homes-range" min="1" max={maxHomes + 1} step="1" value={startHomes} aria-describedby="homes-out" />
-              <output id="homes-out" for="homes-range" aria-live="polite">{startHomes} homes</output>
+              <input
+                type="range"
+                id="homes-range"
+                min="1"
+                max={maxHomes + 1}
+                step="1"
+                value={startHomes}
+                aria-describedby="homes-out"
+              />
+              <output id="homes-out" for="homes-range" aria-live="polite">
+                {startHomes} homes
+              </output>
             </div>
           </div>
-          <a class="button secondary talk" href="/contact/?topic=Pricing" data-talk-sales data-cta-location="pricing_talk_sales">Talk to Sales</a>
+          <a
+            class="button secondary talk"
+            href="/contact/?topic=Pricing"
+            data-talk-sales
+            data-cta-location="pricing_talk_sales"
+          >
+            Talk to Sales
+          </a>
         </div>
       </div>
-      <p class="over-note" data-over-note hidden>More than <span data-max>{maxHomes.toLocaleString('en-US')}</span> homes? <a href="/contact/?topic=Pricing" data-talk-sales>Talk to Sales</a> and we’ll help you get started.</p>
+      <p class="over-note" data-over-note hidden>
+        More than <span data-max>{maxHomes.toLocaleString("en-US")}</span>{" "}
+        homes?{" "}
+        <a href="/contact/?topic=Pricing" data-talk-sales>
+          Talk to Sales
+        </a>{" "}
+        and we'll help you get started.
+      </p>
       <div id="price-list" aria-live="polite">
         {live ? (
           <Fragment set:html={renderPricing(pricing, to)} />
         ) : (
           <div class="card waiting">
             <h2 class="h3">Prices for your community</h2>
-            <p class="muted">Tell us how many lots and units you have and which features you’re thinking about, and we’ll send you a price, monthly or yearly.</p>
-            <div class="waiting-actions"><StartFree class="button small" location="pricing_waiting" /> <a class="button secondary small" href="/contact/?topic=Pricing">Ask for a price</a></div>
+            <p class="muted">
+              Tell us how many lots and units you have and which features you're
+              thinking about, and we'll send you a price, monthly or yearly.
+            </p>
+            <div class="waiting-actions">
+              <StartFree class="button small" location="pricing_waiting" />{" "}
+              <a class="button secondary small" href="/contact/?topic=Pricing">
+                Ask for a price
+              </a>
+            </div>
           </div>
         )}
       </div>
@@ -75,22 +151,35 @@ const offer = trialText(await buildTrial());
         <div class="card">
           <div class="num">1</div>
           <h2 class="h3">Choose features or a package</h2>
-          <p class="muted">Pick each feature on its own, or a package that bundles several for one price. You can add any other feature to a package.</p>
+          <p class="muted">
+            Pick each feature on its own, or a package that bundles several for
+            one price. You can add any other feature to a package.
+          </p>
         </div>
         <div class="card">
           <div class="num">2</div>
           <h2 class="h3">Priced by the home</h2>
-          <p class="muted">Each feature is priced per lot or unit, counted from your Properties list.</p>
+          <p class="muted">
+            Each feature is priced per lot or unit, counted from your Properties
+            list.
+          </p>
         </div>
         <div class="card">
           <div class="num">3</div>
           <h2 class="h3">Billed your way</h2>
-          <p class="muted">Monthly, or yearly for less, by emailed invoice or automatic payment. Switch any time. The treasurer or a billing admin can see every invoice.</p>
+          <p class="muted">
+            Monthly, or yearly for less, by emailed invoice or automatic
+            payment. Switch any time. The treasurer or a billing admin can see
+            every invoice.
+          </p>
         </div>
         <div class="card">
           <div class="num">4</div>
           <h2 class="h3">Messages by use</h2>
-          <p class="muted">Emails, texts and letters mailed for you are charged per message, on a separate invoice after each month. Sign-in emails are free.</p>
+          <p class="muted">
+            Emails, texts and letters mailed for you are charged per message, on
+            a separate invoice after each month. Sign-in emails are free.
+          </p>
         </div>
       </div>
     </div>
@@ -100,16 +189,35 @@ const offer = trialText(await buildTrial());
     <div class="wrap two-col">
       <div>
         <h2>Change your plan any time.</h2>
-        <p class="lede">Start with what you need today. As your community grows, or wants to do more, we grow with you: add features, move to a bigger package, or switch to yearly billing, and the Plan page shows the new total before anything changes.</p>
+        <p class="lede">
+          Start with what you need today. As your community grows, or wants to
+          do more, we grow with you: add features, move to a bigger package, or
+          switch to yearly billing, and the Plan page shows the new total before
+          anything changes.
+        </p>
         <ul class="checks">
-          <li>Change the plan whenever you like; the difference is invoiced for the rest of the period</li>
-          <li>Switch between monthly and yearly billing yourself, with the saving shown first</li>
-          <li>Turn a feature off and its records stay, ready for when it’s back on</li>
-          <li>This month’s usage so far is on the Billing page</li>
+          <li>
+            Change the plan whenever you like; the difference is invoiced for
+            the rest of the period
+          </li>
+          <li>
+            Switch between monthly and yearly billing yourself, with the saving
+            shown first
+          </li>
+          <li>
+            Turn a feature off and its records stay, ready for when it's back on
+          </li>
+          <li>This month's usage so far is on the Billing page</li>
         </ul>
-        <div class="row-actions"><StartFree location="pricing_plan" /></div>
+        <div class="row-actions">
+          <StartFree location="pricing_plan" />
+        </div>
       </div>
-      <Shot name="plan-focus" alt="The Plan page: the current package, add-ons, the price per lot or unit, and the total per month." sizes="(min-width: 1160px) 640px, 100vw" />
+      <Shot
+        name="plan-focus"
+        alt="The Plan page: the current package, add-ons, the price per lot or unit, and the total per month."
+        sizes="(min-width: 1160px) 640px, 100vw"
+      />
     </div>
   </section>
 
@@ -118,12 +226,20 @@ const offer = trialText(await buildTrial());
       <div>
         <span class="eyebrow">Not on the bill</span>
         <h2>No fee on what owners pay.</h2>
-        <p class="lede">Dues and charges are paid to the association’s own Stripe account. We don’t add a fee and never hold the association’s money.</p>
+        <p class="lede">
+          Dues and charges are paid to the association's own Stripe account. We
+          don't add a fee and never hold the association's money.
+        </p>
       </div>
       <div class="card">
         <h3>Features you can choose</h3>
         <ul class="feature-list">
-          {features.map((f) => <li><Icon name={f.icon} size={18} /> <a href={`/features/${f.slug}/`}>{f.name}</a></li>)}
+          {features.map((f) => (
+            <li>
+              <Icon name={f.icon} size={18} />{" "}
+              <a href={`/features/${f.slug}/`}>{f.name}</a>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
@@ -142,180 +258,668 @@ const offer = trialText(await buildTrial());
       </div>
     </div>
   </section>
-  <Cta title="Pick a package and get started." text={offer ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin.` : 'Create your community and choose a package in a few minutes.'} />
+  <Cta
+    title="Pick a package and get started."
+    text={
+      offer
+        ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin.`
+        : "Create your community and choose a package in a few minutes."
+    }
+  />
 </Base>
 <script>
-  import { fetchPricing, hasPrices, maxHomesOf, money, renderPricing, bestSaving } from '../lib/pricing';
+  import {
+    fetchPricing,
+    hasPrices,
+    maxHomesOf,
+    money,
+    renderPricing,
+    bestSaving,
+  } from "../lib/pricing";
 
-  const section = document.querySelector<HTMLElement>('#prices')!;
-  const list = section.querySelector<HTMLElement>('#price-list')!;
-  const controls = section.querySelector<HTMLElement>('.controls')!;
-  const homesBox = section.querySelector<HTMLElement>('[data-homes-box]')!;
-  const range = homesBox.querySelector<HTMLInputElement>('input[type=range]')!;
-  const out = homesBox.querySelector<HTMLOutputElement>('output')!;
-  const overNote = section.querySelector<HTMLElement>('[data-over-note]')!;
-  const talk = section.querySelectorAll<HTMLAnchorElement>('a[data-talk-sales]');
-  const talkButton = section.querySelector<HTMLAnchorElement>('a.talk')!;
+  const section = document.querySelector<HTMLElement>("#prices")!;
+  const list = section.querySelector<HTMLElement>("#price-list")!;
+  const controls = section.querySelector<HTMLElement>(".controls")!;
+  const homesBox = section.querySelector<HTMLElement>("[data-homes-box]")!;
+  const range = homesBox.querySelector<HTMLInputElement>("input[type=range]")!;
+  const out = homesBox.querySelector<HTMLOutputElement>("output")!;
+  const overNote = section.querySelector<HTMLElement>("[data-over-note]")!;
+  const talk =
+    section.querySelectorAll<HTMLAnchorElement>("a[data-talk-sales]");
+  const talkButton = section.querySelector<HTMLAnchorElement>("a.talk")!;
   let max = Number(homesBox.dataset.max) || 500;
 
   /** The slider's last notch means "more than the top": prices give way to Talk to Sales. */
   function applyHomes() {
     const n = Math.max(1, Math.floor(Number(range.value)) || 1);
     const over = n > max;
-    const label = over ? `${max.toLocaleString('en-US')}+ homes` : `${n.toLocaleString('en-US')} ${n === 1 ? 'home' : 'homes'}`;
+    const label = over
+      ? `${max.toLocaleString("en-US")}+ homes`
+      : `${n.toLocaleString("en-US")} ${n === 1 ? "home" : "homes"}`;
     out.textContent = label;
-    range.setAttribute('aria-valuetext', over ? `More than ${max.toLocaleString('en-US')} homes` : label);
-    section.toggleAttribute('data-over', over);
+    range.setAttribute(
+      "aria-valuetext",
+      over ? `More than ${max.toLocaleString("en-US")} homes` : label,
+    );
+    section.toggleAttribute("data-over", over);
     overNote.hidden = !over;
-    talkButton.classList.toggle('secondary', !over);
-    for (const a of talk) a.href = `/contact/?topic=Pricing&homes=${over ? `${max}%2B` : n}`;
+    talkButton.classList.toggle("secondary", !over);
+    for (const a of talk)
+      a.href = `/contact/?topic=Pricing&homes=${over ? `${max}%2B` : n}`;
     if (over) return;
-    for (const el of list.querySelectorAll<HTMLElement>('.example')) {
-      el.querySelector('[data-total]')!.textContent = money(Number(el.dataset.amount) * n);
-      el.querySelector('[data-homes]')!.textContent = n.toLocaleString('en-US');
+    for (const el of list.querySelectorAll<HTMLElement>(".example")) {
+      el.querySelector("[data-total]")!.textContent = money(
+        Number(el.dataset.amount) * n,
+      );
+      el.querySelector("[data-homes]")!.textContent = n.toLocaleString("en-US");
     }
   }
   homesBox.hidden = false;
-  range.addEventListener('input', applyHomes);
+  range.addEventListener("input", applyHomes);
   applyHomes();
 
   // Prices may have changed since this page was built: show the current ones.
   fetchPricing(section.dataset.api!).then((p) => {
     if (!hasPrices(p)) return;
-    list.innerHTML = renderPricing(p, { appUrl: section.dataset.app!, apiUrl: section.dataset.api! });
+    list.innerHTML = renderPricing(p, {
+      appUrl: section.dataset.app!,
+      apiUrl: section.dataset.api!,
+    });
     controls.hidden = false;
     const best = bestSaving(p);
-    section.querySelector<HTMLElement>('[data-best-saving]')!.textContent = best ? `save up to ${best}%` : '';
+    section.querySelector<HTMLElement>("[data-best-saving]")!.textContent = best
+      ? `save up to ${best}%`
+      : "";
     const top = maxHomesOf(p);
     if (top !== max) {
       const wasOver = Number(range.value) > max;
       max = top;
       range.max = String(top + 1);
       if (wasOver) range.value = String(top + 1);
-      overNote.querySelector('[data-max]')?.replaceChildren(top.toLocaleString('en-US'));
+      overNote
+        .querySelector("[data-max]")
+        ?.replaceChildren(top.toLocaleString("en-US"));
     }
     applyHomes();
   });
 </script>
 <style>
-  .head .lede { margin-bottom: 1.75rem; }
-  .head .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .head-note { margin: 1rem 0 0; }
+  .head .lede {
+    margin-bottom: 1.75rem;
+  }
+  .head .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .head-note {
+    margin: 1rem 0 0;
+  }
 
   /* Sign up on each package: one link per interval, the switch shows the matching one (ADR-088 in the app). */
-  #price-list :global(.package) { display: flex; flex-direction: column; }
-  #price-list :global(.package-cta) { margin-top: auto; padding-top: 1.25rem; }
+  #price-list :global(.package) {
+    display: flex;
+    flex-direction: column;
+  }
+  #price-list :global(.package-cta) {
+    margin-top: auto;
+    padding-top: 1.25rem;
+  }
   /* "Most popular" (ADR-091 in the app): a bigger card that rises above its neighbours, an accent border and a badge. */
-  #price-list :global(.packages) { align-items: stretch; padding-top: 0.75rem; }
-  #price-list :global(.package.popular) { position: relative; z-index: 1; border: 2px solid var(--accent); background: linear-gradient(180deg, var(--accent-tint), var(--surface) 9rem); box-shadow: 0 18px 40px -18px rgb(22 74 69 / 0.45); padding-top: calc(var(--card-pad, 1.75rem) + 0.5rem); margin-block: -0.75rem; }
-  #price-list :global(.package.popular h3) { font-size: 1.375rem; }
-  #price-list :global(.package.popular .price) { font-size: 2.125rem; }
-  #price-list :global(.package .badge) { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); padding: 0.3rem 0.85rem; border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
-  @media (min-width: 900px) { #price-list :global(.package.popular) { margin-block: -1.25rem; padding-bottom: calc(var(--card-pad, 1.75rem) + 0.75rem); } }
-  @media (max-width: 640px) { #price-list :global(.package.popular) { margin-block: 0.5rem 0; } }
-  #price-list :global(.compare .pkg.popular) { color: var(--accent-ink); }
-  #price-list :global(.compare .pkg-badge) { display: block; margin: 0 auto 0.3rem; width: max-content; padding: 0.1rem 0.55rem; border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.02em; }
-  #price-list :global(a.signup) { width: 100%; justify-content: center; }
-  #price-list :global(a.signup.y) { display: none; }
-  .pricing:has(#iv-year:checked) #price-list :global(a.signup.y) { display: inline-flex; }
-  .pricing:has(#iv-year:checked) #price-list :global(a.signup.m) { display: none; }
-  #price-list :global(.inline-cta) { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; justify-content: space-between; margin-top: 1rem; }
-  #price-list :global(.inline-cta p) { margin: 0; color: var(--ink-2); }
-  .waiting-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-  .row-actions { margin-top: 1.75rem; }
+  #price-list :global(.packages) {
+    align-items: stretch;
+    padding-top: 0.75rem;
+  }
+  #price-list :global(.package.popular) {
+    position: relative;
+    z-index: 1;
+    border: 2px solid var(--accent);
+    background: linear-gradient(
+      180deg,
+      var(--accent-tint),
+      var(--surface) 9rem
+    );
+    box-shadow: 0 18px 40px -18px rgb(22 74 69 / 0.45);
+    padding-top: calc(var(--card-pad, 1.75rem) + 0.5rem);
+    margin-block: -0.75rem;
+  }
+  #price-list :global(.package.popular h3) {
+    font-size: 1.375rem;
+  }
+  #price-list :global(.package.popular .price) {
+    font-size: 2.125rem;
+  }
+  #price-list :global(.package .badge) {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  @media (min-width: 900px) {
+    #price-list :global(.package.popular) {
+      margin-block: -1.25rem;
+      padding-bottom: calc(var(--card-pad, 1.75rem) + 0.75rem);
+    }
+  }
+  @media (max-width: 640px) {
+    #price-list :global(.package.popular) {
+      margin-block: 0.5rem 0;
+    }
+  }
+  #price-list :global(.compare .pkg.popular) {
+    color: var(--accent-ink);
+  }
+  #price-list :global(.compare .pkg-badge) {
+    display: block;
+    margin: 0 auto 0.3rem;
+    width: max-content;
+    padding: 0.1rem 0.55rem;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  #price-list :global(a.signup) {
+    width: 100%;
+    justify-content: center;
+  }
+  #price-list :global(a.signup.y) {
+    display: none;
+  }
+  .pricing:has(#iv-year:checked) #price-list :global(a.signup.y) {
+    display: inline-flex;
+  }
+  .pricing:has(#iv-year:checked) #price-list :global(a.signup.m) {
+    display: none;
+  }
+  #price-list :global(.inline-cta) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+  }
+  #price-list :global(.inline-cta p) {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .waiting-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  .row-actions {
+    margin-top: 1.75rem;
+  }
 
   /* Monthly or yearly: both are in the HTML, the switch shows one (works without JavaScript). */
-  .pricing :global(.y) { display: none; }
-  .pricing:has(#iv-year:checked) :global(.y) { display: inline; }
-  .pricing:has(#iv-year:checked) :global(.m) { display: none; }
-  .controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
-  .controls[hidden] { display: none; }
-  .interval { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r-pill); padding: 4px; margin: 0; background: var(--surface); }
-  .interval input { position: absolute; opacity: 0; pointer-events: none; }
-  .interval label { padding: 0.5rem 1.1rem; border-radius: var(--r-pill); cursor: pointer; font-weight: 600; color: var(--ink-2); }
-  .interval input:checked + label { background: var(--accent); color: var(--on-accent); }
-  .interval input:focus-visible + label { box-shadow: var(--focus); }
-  .interval .save { font-weight: 500; font-size: 0.875rem; opacity: 0.85; }
+  .pricing :global(.y) {
+    display: none;
+  }
+  .pricing:has(#iv-year:checked) :global(.y) {
+    display: inline;
+  }
+  .pricing:has(#iv-year:checked) :global(.m) {
+    display: none;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  .controls[hidden] {
+    display: none;
+  }
+  .interval {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    padding: 4px;
+    margin: 0;
+    background: var(--surface);
+  }
+  .interval input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .interval label {
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--r-pill);
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .interval input:checked + label {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .interval input:focus-visible + label {
+    box-shadow: var(--focus);
+  }
+  .interval .save {
+    font-weight: 500;
+    font-size: 0.875rem;
+    opacity: 0.85;
+  }
   /* Homes slider and Talk to Sales. The slider needs JavaScript; without it Talk to Sales stays. */
-  .homes-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1.25rem; flex: 1 1 26rem; justify-content: flex-end; }
-  .homes { display: flex; flex-direction: column; gap: 0.35rem; color: var(--ink-2); flex: 1 1 18rem; max-width: 30rem; }
-  .homes[hidden] { display: none; }
-  .homes label { font-weight: 600; font-size: 0.9375rem; }
-  .slider { display: flex; align-items: center; gap: 1rem; }
-  .slider input { flex: 1; min-width: 0; height: 40px; accent-color: var(--accent); cursor: pointer; margin: 0; }
-  .slider input:focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-pill); }
-  .slider output { min-width: 6.5rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
-  .talk { flex: none; }
-  .over-note { margin: -0.5rem 0 1.5rem; padding: 0.9rem 1.1rem; border-radius: var(--r-panel); background: var(--accent-tint); color: var(--accent-ink); font-weight: 500; }
-  .over-note[hidden] { display: none; }
-  .over-note a { font-weight: 700; }
+  .homes-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem 1.25rem;
+    flex: 1 1 26rem;
+    justify-content: flex-end;
+  }
+  .homes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    color: var(--ink-2);
+    flex: 1 1 18rem;
+    max-width: 30rem;
+  }
+  .homes[hidden] {
+    display: none;
+  }
+  .homes label {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .slider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .slider input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    margin: 0;
+  }
+  .slider input:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+    border-radius: var(--r-pill);
+  }
+  .slider output {
+    min-width: 6.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .talk {
+    flex: none;
+  }
+  .over-note {
+    margin: -0.5rem 0 1.5rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--r-panel);
+    background: var(--accent-tint);
+    color: var(--accent-ink);
+    font-weight: 500;
+  }
+  .over-note[hidden] {
+    display: none;
+  }
+  .over-note a {
+    font-weight: 700;
+  }
   /* Past the slider's top: the totals give way to Talk to Sales. */
-  .pricing[data-over] #price-list :global(.example) { visibility: hidden; }
-  @media (max-width: 640px) { .homes-row { justify-content: stretch; } .homes { max-width: none; } .talk { width: 100%; justify-content: center; } }
-  #price-list :global(.sub) { margin: 2.5rem 0 0.75rem; }
-  #price-list :global(.sub:first-child) { margin-top: 0; }
-  #price-list :global(.packages) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-  #price-list :global(.package h3) { margin-bottom: 0.25rem; }
-  #price-list :global(.price) { font-size: 1.75rem; font-weight: 700; margin: 1rem 0 0.25rem; }
-  #price-list :global(.per) { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
-  #price-list :global(.ask) { color: var(--muted); font-weight: 500; }
-  #price-list :global(.small) { font-size: 0.9375rem; }
-  #price-list :global(.package .checks) { margin: 1rem 0 0; }
-  #price-list :global(.example) { color: var(--ink-2); }
-  #price-list :global(.saving) { color: var(--success); }
-  #price-list :global(.table-wrap) { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
-  #price-list :global(table.prices) { width: 100%; border-collapse: collapse; }
-  #price-list :global(.prices td), #price-list :global(.prices th) { padding: 0.8rem 1.1rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-  #price-list :global(.prices tr:last-child td) { border-bottom: 0; }
-  #price-list :global(.prices th) { font-size: 0.875rem; color: var(--muted); font-weight: 600; }
-  #price-list :global(.prices .num) { text-align: right; white-space: nowrap; }
-  #price-list :global(.asof) { margin-top: 1.25rem; }
+  .pricing[data-over] #price-list :global(.example) {
+    visibility: hidden;
+  }
+  @media (max-width: 640px) {
+    .homes-row {
+      justify-content: stretch;
+    }
+    .homes {
+      max-width: none;
+    }
+    .talk {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  #price-list :global(.sub) {
+    margin: 2.5rem 0 0.75rem;
+  }
+  #price-list :global(.sub:first-child) {
+    margin-top: 0;
+  }
+  #price-list :global(.packages) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  }
+  #price-list :global(.package h3) {
+    margin-bottom: 0.25rem;
+  }
+  #price-list :global(.price) {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 1rem 0 0.25rem;
+  }
+  #price-list :global(.per) {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  #price-list :global(.ask) {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  #price-list :global(.small) {
+    font-size: 0.9375rem;
+  }
+  #price-list :global(.package .checks) {
+    margin: 1rem 0 0;
+  }
+  #price-list :global(.example) {
+    color: var(--ink-2);
+  }
+  #price-list :global(.saving) {
+    color: var(--success);
+  }
+  #price-list :global(.table-wrap) {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+  }
+  #price-list :global(table.prices) {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  #price-list :global(.prices td),
+  #price-list :global(.prices th) {
+    padding: 0.8rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  #price-list :global(.prices tr:last-child td) {
+    border-bottom: 0;
+  }
+  #price-list :global(.prices th) {
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  #price-list :global(.prices .num) {
+    text-align: right;
+    white-space: nowrap;
+  }
+  #price-list :global(.asof) {
+    margin-top: 1.25rem;
+  }
   /* Package comparison: features down the side, each one's own price, then a column per package. */
-  #price-list :global(.compare-wrap) { position: relative; } /* keeps the sr-only labels inside the scroller */
-  #price-list :global(table.compare) { min-width: 30rem; }
-  #price-list :global(table.compare.solo) { min-width: 0; }
-  #price-list :global(.compare thead th) { vertical-align: bottom; color: var(--ink); font-size: 0.9375rem; }
-  #price-list :global(.compare .pkg) { text-align: center; min-width: 8.5rem; }
-  #price-list :global(.compare .pkg-price) { display: block; font-weight: 500; font-size: 0.8125rem; color: var(--muted); margin-top: 0.2rem; }
-  #price-list :global(.compare tbody th) { font-weight: 600; color: var(--ink); font-size: 1rem; }
-  #price-list :global(.compare .addon) { font-weight: 500; color: var(--ink-2); margin-top: 0.15rem; }
-  #price-list :global(.compare .addon .saving) { font-weight: 600; }
+  #price-list :global(.compare-wrap) {
+    position: relative;
+  } /* keeps the sr-only labels inside the scroller */
+  #price-list :global(table.compare) {
+    min-width: 30rem;
+  }
+  #price-list :global(table.compare.solo) {
+    min-width: 0;
+  }
+  #price-list :global(.compare thead th) {
+    vertical-align: bottom;
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+  #price-list :global(.compare .pkg) {
+    text-align: center;
+    min-width: 8.5rem;
+  }
+  #price-list :global(.compare .pkg-price) {
+    display: block;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+  #price-list :global(.compare tbody th) {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  #price-list :global(.compare .addon) {
+    font-weight: 500;
+    color: var(--ink-2);
+    margin-top: 0.15rem;
+  }
+  #price-list :global(.compare .addon .saving) {
+    font-weight: 600;
+  }
   /* "Needs …" as an i with a tooltip. Shown on hover and on focus (a tap focuses it, Safari included, thanks to tabindex). */
-  #price-list :global(.info) { position: relative; display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 0.3rem; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--muted); font: italic 600 11px/1 Georgia, serif; vertical-align: 2px; cursor: help; }
-  #price-list :global(.info:hover), #price-list :global(.info:focus-visible), #price-list :global(.info:focus) { color: var(--accent-ink); border-color: var(--accent); outline: none; }
-  #price-list :global(.info:focus-visible) { box-shadow: var(--focus); }
-  #price-list :global(.info::after) { content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-30%); z-index: 3; width: max-content; max-width: 14rem; padding: 0.45rem 0.65rem; border-radius: 8px; background: var(--ink); color: var(--canvas); font-family: var(--font); font-size: 0.8125rem; line-height: 1.35; font-weight: 500; font-style: normal; text-align: left; white-space: normal; box-shadow: 0 4px 14px rgb(0 0 0 / 0.18); opacity: 0; visibility: hidden; transition: opacity 0.12s; pointer-events: none; }
-  #price-list :global(.info:hover::after), #price-list :global(.info:focus::after) { opacity: 1; visibility: visible; }
+  #price-list :global(.info) {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    margin-left: 0.3rem;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    font:
+      italic 600 11px/1 Georgia,
+      serif;
+    vertical-align: 2px;
+    cursor: help;
+  }
+  #price-list :global(.info:hover),
+  #price-list :global(.info:focus-visible),
+  #price-list :global(.info:focus) {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    outline: none;
+  }
+  #price-list :global(.info:focus-visible) {
+    box-shadow: var(--focus);
+  }
+  #price-list :global(.info::after) {
+    content: attr(data-tip);
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 8px);
+    transform: translateX(-30%);
+    z-index: 3;
+    width: max-content;
+    max-width: 14rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--canvas);
+    font-family: var(--font);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    font-weight: 500;
+    font-style: normal;
+    text-align: left;
+    white-space: normal;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s;
+    pointer-events: none;
+  }
+  #price-list :global(.info:hover::after),
+  #price-list :global(.info:focus::after) {
+    opacity: 1;
+    visibility: visible;
+  }
   /* The row with an open tooltip sits above the rows below it (each name cell is sticky, so each stacks on its own). */
-  #price-list :global(.compare th[scope=row]:hover), #price-list :global(.compare th[scope=row]:focus-within) { z-index: 4; }
-  #price-list :global(.compare th[scope=row]) { position: sticky; left: 0; background: var(--surface); z-index: 1; }
-  #price-list :global(.compare .inc) { text-align: center; vertical-align: middle; }
-  #price-list :global(.compare .inc.yes) { color: var(--accent-ink); background: color-mix(in srgb, var(--accent-tint) 45%, transparent); }
-  #price-list :global(.compare .inc.no) { color: var(--muted); }
-  #price-list :global(.compare .tick) { display: inline-block; vertical-align: middle; }
-  #price-list :global(.compare tfoot td), #price-list :global(.compare tfoot th) { border-bottom: 0; border-top: 1px solid var(--line); }
-  #price-list :global(.compare tfoot a.signup) { width: auto; }
-  @media (max-width: 560px) { #price-list :global(.compare th[scope=row]) { min-width: 8.5rem; max-width: 10rem; } #price-list :global(.compare td), #price-list :global(.compare th) { padding: 0.7rem 0.75rem; } }
-  @media (max-width: 560px) { #price-list :global(.prices .num) { white-space: normal; } #price-list :global(.prices .num .per) { display: block; white-space: nowrap; } }
-  .waiting { max-width: 40rem; }
-  .waiting .button { margin-top: 0.5rem; }
-  .steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-  .steps p { margin: 0; }
-  .steps .card h2 { color: var(--band-ink); }
-  .num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #72c2b5; color: #0d1412; font-weight: 700; font-size: 0.9375rem; margin-bottom: 1rem; }
-  .two-col { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-  .two-col .checks { margin-top: 1.5rem; }
-  @media (max-width: 920px) { .two-col { grid-template-columns: 1fr; } }
-  .feature-list { list-style: none; padding: 0; margin: 0.75rem 0 0; columns: 2; column-gap: 1.5rem; }
-  .feature-list li { display: flex; gap: 0.5rem; align-items: center; padding: 0.3rem 0; break-inside: avoid; color: #9fd8ce; font-size: 0.975rem; }
-  .feature-list a { color: var(--band-ink) !important; text-decoration: none; }
-  .feature-list a:hover { text-decoration: underline; }
-  @media (max-width: 480px) { .feature-list { columns: 1; } }
-  .faqs { margin-top: 1.5rem; border-top: 1px solid var(--line); }
-  details { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; padding: 1.1rem 2rem 1.1rem 0; font-weight: 650; font-size: 1.0625rem; list-style: none; position: relative; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; position: absolute; right: 0.25rem; top: 0.9rem; font-size: 1.4rem; font-weight: 400; color: var(--muted); }
-  details[open] summary::after { content: '−'; }
-  details p { color: var(--ink-2); margin: 0 0 1.25rem; }
+  #price-list :global(.compare th[scope="row"]:hover),
+  #price-list :global(.compare th[scope="row"]:focus-within) {
+    z-index: 4;
+  }
+  #price-list :global(.compare th[scope="row"]) {
+    position: sticky;
+    left: 0;
+    background: var(--surface);
+    z-index: 1;
+  }
+  #price-list :global(.compare .inc) {
+    text-align: center;
+    vertical-align: middle;
+  }
+  #price-list :global(.compare .inc.yes) {
+    color: var(--accent-ink);
+    background: color-mix(in srgb, var(--accent-tint) 45%, transparent);
+  }
+  #price-list :global(.compare .inc.no) {
+    color: var(--muted);
+  }
+  #price-list :global(.compare .tick) {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  #price-list :global(.compare tfoot td),
+  #price-list :global(.compare tfoot th) {
+    border-bottom: 0;
+    border-top: 1px solid var(--line);
+  }
+  #price-list :global(.compare tfoot a.signup) {
+    width: auto;
+  }
+  @media (max-width: 560px) {
+    #price-list :global(.compare th[scope="row"]) {
+      min-width: 8.5rem;
+      max-width: 10rem;
+    }
+    #price-list :global(.compare td),
+    #price-list :global(.compare th) {
+      padding: 0.7rem 0.75rem;
+    }
+  }
+  @media (max-width: 560px) {
+    #price-list :global(.prices .num) {
+      white-space: normal;
+    }
+    #price-list :global(.prices .num .per) {
+      display: block;
+      white-space: nowrap;
+    }
+  }
+  .waiting {
+    max-width: 40rem;
+  }
+  .waiting .button {
+    margin-top: 0.5rem;
+  }
+  .steps {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  }
+  .steps p {
+    margin: 0;
+  }
+  .steps .card h2 {
+    color: var(--band-ink);
+  }
+  .num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #72c2b5;
+    color: #0d1412;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .two-col .checks {
+    margin-top: 1.5rem;
+  }
+  @media (max-width: 920px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+  .feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+  .feature-list li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.3rem 0;
+    break-inside: avoid;
+    color: #9fd8ce;
+    font-size: 0.975rem;
+  }
+  .feature-list a {
+    color: var(--band-ink) !important;
+    text-decoration: none;
+  }
+  .feature-list a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 480px) {
+    .feature-list {
+      columns: 1;
+    }
+  }
+  .faqs {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    cursor: pointer;
+    padding: 1.1rem 2rem 1.1rem 0;
+    font-weight: 650;
+    font-size: 1.0625rem;
+    list-style: none;
+    position: relative;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 0.25rem;
+    top: 0.9rem;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  details[open] summary::after {
+    content: "−";
+  }
+  details p {
+    color: var(--ink-2);
+    margin: 0 0 1.25rem;
+  }
 </style>

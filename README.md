@@ -88,7 +88,7 @@ The event fires on the click, as the visitor leaves for the app; sign-ups comple
 To set it up:
 
 1. In Google Analytics, create a GA4 property and a **Web** data stream for `https://www.communityautopilot.app`. Copy its Measurement ID (`G-…`). Under Admin → Data collection, leave Google signals off (the privacy policy says the site doesn't advertise).
-2. In Google Tag Manager, create a **Web** container. Add a **Google tag** with that Measurement ID, triggered on **Initialization – All Pages**.
+2. In Google Tag Manager, create a **Web** container. Add a **Google tag** with that Measurement ID, triggered on **Initialization - All Pages**.
 3. For the sign-up event: under Variables, add **Data Layer Variables** `method`, `cta_location`, `trial`, `link_url`, `package` and `billing_interval`. Add a **Custom Event** trigger with event name `sign_up`. Add a **Google Analytics: GA4 Event** tag, Measurement ID as above, event name `sign_up`, with event parameters `method`, `cta_location`, `trial`, `link_url`, `package` and `billing_interval` from those variables, fired by that trigger. Submit (publish) the container.
 4. In Google Analytics, under Admin → Events, mark `sign_up` as a key event once it has shown up, and under Custom definitions add `cta_location`, `trial`, `package` and `billing_interval` as event-scoped dimensions to report on them.
 5. Copy the container ID (`GTM-…`) into `PUBLIC_GTM_ID` in Vercel (Production environment) and redeploy. Tag Manager's **Preview** mode against the live site shows the `sign_up` event when a "Start for Free" button is clicked.

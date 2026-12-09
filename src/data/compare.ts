@@ -48,22 +48,22 @@ export interface Competitor {
 
 /** What Community Autopilot does, worded once so every page says it the same way. */
 export const us = {
-  trial: 'Start for Free and set up your community yourself, no sales call',
+  trial: 'Start for Free and set up your community yourself, no sales call. We also offer free whiteglove onboarding; let us do the hard part, and you enjoy being on autopilot',
   apps: 'Native iPhone and Android apps: one for owners, and one for the board and staff',
-  payouts: 'Owner payments go into the association’s own Stripe account and are paid out to its bank. We never hold the money and take no cut',
-  cardFee: 'Stripe’s 2.9% + 30¢. The association can have owners who pay by credit card cover the fee',
-  bankFee: 'Stripe’s 0.8%, never more than $5',
+  payouts: 'Owner payments go into the association\'s own Stripe account and are paid out to its bank. We never hold the money and take no cut',
+  cardFee: 'Stripe\'s 2.9% + 30¢. The association can have owners who pay by credit card cover the fee',
+  bankFee: 'Stripe\'s 0.8%, never more than $5',
   dues: 'Dues and assessments post on schedule, with reminders, autopay, late fees, payment plans, owner statements and automatic past-due notices',
   books: 'A ledger for every property, monthly treasurer reports and a board report PDF. Sends everything to QuickBooks Online if the treasurer uses it',
   violations: 'Notices by email, text or post; reminders and final notices go out on their own; owners answer from the notice; hearings and fines',
-  mail: 'DocuPost’s published price + 20%: $1.50 Standard, $1.78 First Class for one page. Certified Mail and Priority too',
+  mail: '$1.50 Standard, $1.78 First Class for one page. Certified Mail and Priority too',
   voting: 'Elections and resolutions with secret ballots, quorum, proxies, paper ballots and weighted votes',
-  requests: 'Architectural and maintenance requests, with the board’s decision on record',
+  requests: 'Architectural and maintenance requests, with the board\'s decision on record',
   reservations: 'Clubhouse, courts and guest suites booked online, with fees and deposits; parking and storage assigned',
-  documents: 'Searchable library with versions, board-only documents and Florida records folders',
-  closing: 'A public page where title companies order resale certificates and balance statements',
-  website: 'No hosted website. A contact form and WordPress plugin for the website you already have',
-  security: 'Two-step sign-in with an authenticator app, passkey, text or email',
+  documents: 'Searchable library with versions, board-only documents and records folders',
+  closing: 'A public page where title companies order resale certificates, balance statements, and other closing documents required by state law or community rules',
+  website: 'A contact form and WordPress plugin for the website you already have',
+  security: 'Industry standard multi-factor with your preferred authenticator app, passkey, text message, and email',
 };
 
 export const competitors: Competitor[] = [
@@ -75,22 +75,22 @@ export const competitors: Competitor[] = [
     summary: 'Widely used by self-managed boards, with published prices. How the two line up on price, fees, apps and accounting.',
     headline: 'Community Autopilot or PayHOA?',
     intro:
-      'PayHOA is a widely used choice for self-managed associations. It publishes its prices, offers a 30-day trial and includes accounting with bank sync. Both products cover the core of running an HOA: dues, payments, violations, voting, requests and documents. Here is where they differ.',
+      'PayHOA is a widely used choice for self-managed associations. They have many of the same features as Community Autopilot: dues, payments, violations, voting, requests and documents. Here is where we shine.',
     standOut: [
       {
         icon: 'phone',
         title: 'Real apps for owners and the board',
-        text: 'Owners pay, book, vote and answer notices in a native iPhone or Android app. The board has its own app to log a call, open a violation with a photo or answer a message from anywhere. PayHOA describes its product as a web-based app, and its site lists no App Store or Google Play app.',
+        text: 'Owners pay, book, vote and answer notices in a native iPhone or Android app. The board has its own app to log a call, open a violation with a photo or answer a message from anywhere. PayHOA doesn\'t offer this.',
       },
       {
         icon: 'card',
-        title: 'Lower card fees, and the money is the association’s',
-        text: 'Card payments cost Stripe’s 2.9% + 30¢ instead of 3.5% + $0.50, and they go into the association’s own Stripe account. On a $250 dues payment that is $7.55 instead of $9.25.',
+        title: 'Lower card fees, and the money is the association\'s',
+        text: 'Card payments go through your own Stripe account. We never touch that money, and you never have to wait for us to settle funds. The funds hit your account directly, so we\'re never in the middle, and we don\'t take a cut.',
       },
       {
         icon: 'ledger',
-        title: 'Pay by the home, for what you use',
-        text: 'Prices are per home, by package or feature by feature, rather than in size brackets. A small community pays for its own number of homes.',
+        title: 'Pay only for what you use',
+        text: 'Prices are per home or lot, rather than brackets. Communities of all sizes pay only for what they use, no more.',
       },
       {
         icon: 'ballot',
@@ -99,20 +99,19 @@ export const competitors: Competitor[] = [
       },
     ],
     theyFit: [
-      'You want bank sync and reconciliation inside the HOA software. We send the books to QuickBooks Online instead and don’t connect to the bank.',
+      'You want bank sync and reconciliation inside the HOA software. We send the books to QuickBooks Online instead and don\'t connect to the bank.',
       'You want a hosted HOA website. PayHOA includes one; we add a contact form to the site you already have.',
-      'You want someone else to keep the books or file taxes. PayHOA sells bookkeeping and 1120-H filing; we don’t.',
-      'You mail a lot of letters: PayHOA’s $1.05 and $1.25 per letter are cheaper than our $1.50 and $1.78.',
-      'Owners mostly pay large amounts by bank: PayHOA’s flat $2.45 is less than our 0.8% on payments over about $306.',
+      'You want someone else to keep the books or file taxes. PayHOA sells bookkeeping and 1120-H filing.',
+      'Owners mostly pay large amounts by bank: PayHOA\'s flat $2.45 is less than our 0.8% on payments over about $306.',
     ],
     rows: [
-      { topic: 'Price', us: null, them: '$49 a month for 1–25 units up to $249 a month for 401–500 units, billed yearly ($54 to $275 billed monthly); $0.55 a unit over 500' },
+      { topic: 'Price', us: null, them: '$49 a month for 1-25 units up to $249 a month for 401-500 units, billed yearly ($54 to $275 billed monthly); $0.55 a unit over 500' },
       { topic: 'Getting started', us: us.trial, them: '30-day free trial, no card needed. Free onboarding and data import' },
-      { topic: 'Phone apps', us: us.apps, them: 'A web-based app, on a phone or a computer. Their site lists no App Store or Google Play app' },
+      { topic: 'Phone apps', us: us.apps, them: 'No native mobile App Store or Google Play apps' },
       { topic: 'Card payments', us: us.cardFee, them: '3.5% + $0.50. The association absorbs it or charges owners a convenience fee' },
-      { topic: 'Bank payments', us: us.bankFee, them: '$2.45 a payment' },
+      { topic: 'Bank payments', us: us.bankFee, them: '$2.45 per payment' },
       { topic: 'Dues', us: us.dues, them: 'Invoicing, payments and automated past-due reminders' },
-      { topic: 'Accounting', us: us.books, them: 'Built-in GL accounting, bank sync and reconciliation, 40+ reports. Bookkeeping and tax filing sold as services' },
+      { topic: 'Accounting', us: us.books, them: 'Built-in GL accounting, bank sync, and reconciliation. Bookkeeping and tax filing sold as services' },
       { topic: 'Violations', us: us.violations, them: 'Automated violation management with custom templates and delivery-confirmed mail' },
       { topic: 'Letters by post', us: us.mail, them: '$1.05 Standard, $1.25 First Class a letter' },
       { topic: 'Voting', us: us.voting, them: 'Surveys and voting, with anonymous polls' },
@@ -128,7 +127,7 @@ export const competitors: Competitor[] = [
       { label: 'PayHOA: one HOA app that can do everything', url: 'https://www.payhoa.com/one-hoa-app-that-can-do-everything/' },
     ],
     usFor: 'Boards that want owners and the board in real apps, dues and violations that follow up on their own, lower card fees and per-home pricing, with the books in QuickBooks Online.',
-    themFor: 'Boards that want accounting and bank reconciliation in the same product, a hosted website, and bookkeeping or tax filing they can buy alongside it.',
+    themFor: 'Boards that want accounting and bank reconciliation in the same product, a hosted website, or bookkeeping or tax filing they can buy alongside it.',
   },
   {
     slug: 'easyhoa',
@@ -138,17 +137,17 @@ export const competitors: Competitor[] = [
     summary: 'Flat monthly tiers for communities up to 150 units. How the features and prices compare.',
     headline: 'Community Autopilot or EasyHOA?',
     intro:
-      'EasyHOA is built for self-managed boards and prices in flat tiers up to 150 units, with accounting, dues, communication, requests, violations and a community website at every size. Here is how it lines up.',
+      'EasyHOA is built for self-managed boards and prices in flat tiers up to 150 units, with accounting, dues, communication, requests, violations and a community website at every size. Here is how we stack up.',
     standOut: [
       {
         icon: 'alert',
         title: 'Violation letters that follow up on their own',
-        text: 'A notice goes out by email, text or post, and if the fix-by date passes the reminder and final notice follow automatically. Owners answer from the notice; hearings and fines are on the record.',
+        text: 'A notice goes out by email, text or post, and if the fix-by date passes the reminder and final notice follow automatically. Owners answer from the notice; every communication is on the record.',
       },
       {
         icon: 'calendar',
         title: 'More of the association in one place',
-        text: 'Amenity reservations with fees and deposits, a closing-documents page for title companies, elections with quorum and proxies, and a separate app for the board. EasyHOA’s site doesn’t list these.',
+        text: 'Amenity reservations with fees and deposits, a closing-documents page for title companies, elections with quorum and proxies, and a separate app for the board. EasyHOA doesn\'t offer these.',
       },
       {
         icon: 'card',
@@ -168,10 +167,10 @@ export const competitors: Competitor[] = [
       'You want tax filing or bookkeeping from the same company.',
     ],
     rows: [
-      { topic: 'Price', us: null, them: '$49 a month for 1–25 units, $69 for 26–50, $89 for 51–100, $99 for 101–150. Over 150, ask them' },
+      { topic: 'Price', us: null, them: '$49 a month for 1-25 units, $69 for 26-50, $89 for 51-100, $99 for 101-150. Over 150, ask them' },
       { topic: 'Getting started', us: us.trial, them: 'Free demo. No setup fee' },
-      { topic: 'Phone apps', us: us.apps, them: 'Owners use it on their phones; their help center links iOS and Android apps' },
-      { topic: 'Payment fees', us: `Cards: ${us.cardFee}. Bank: ${us.bankFee}`, them: 'Not listed on their site; confirm with their team' },
+      { topic: 'Phone apps', us: us.apps, them: 'Owners have a web app for their phones. No native mobile app for owners or board/staff' },
+      { topic: 'Payment fees', us: `Cards: ${us.cardFee}. Bank: ${us.bankFee}`, them: 'Not listed on their site' },
       { topic: 'Dues', us: us.dues, them: 'Online dues and recurring billing' },
       { topic: 'Accounting', us: us.books, them: 'Accounting and budgets, bank connection through Plaid, financial reports' },
       { topic: 'Violations', us: us.violations, them: 'Requests and violations tracking, with violation follow-up' },
@@ -203,12 +202,12 @@ export const competitors: Competitor[] = [
       {
         icon: 'ledger',
         title: 'Prices you can see before you talk to anyone',
-        text: 'Our prices are per home and published on our pricing page, along with card, bank and letter fees. HOA Start asks you to request a quote.',
+        text: 'Our prices are per unit and published on our pricing page, along with card, bank and letter fees. HOA Start asks you to request a quote.',
       },
       {
         icon: 'phone',
         title: 'Native apps for owners and the board',
-        text: 'Two apps in the App Store and Google Play: one for owners, one for the board and staff. HOA Start’s own app page describes a mobile web app for residents.',
+        text: 'Two apps in the App Store and Google Play: one for owners, one for the board and staff. HOA Start\'s own app page describes a mobile web app for residents.',
       },
       {
         icon: 'alert',
@@ -218,11 +217,11 @@ export const competitors: Competitor[] = [
       {
         icon: 'bank',
         title: 'Money and books for the treasurer',
-        text: 'Payments go into the association’s own Stripe account. Every property has a ledger, the treasurer gets monthly reports, and everything can go to QuickBooks Online.',
+        text: 'Payments go into the association\'s own Stripe account. Every property has a ledger, the treasurer gets monthly reports, and everything can go to QuickBooks Online.',
       },
     ],
     theyFit: [
-      'You want a full website builder with your community’s pages.',
+      'You want a full website builder with your community\'s pages.',
       'You need gate access and visitor management.',
       'You would rather pay someone to set it up and run parts of it for you: HOA Start sells guided onboarding and ongoing concierge help.',
       'You run a lot of community events and newsletters.',
@@ -257,20 +256,20 @@ export const competitors: Competitor[] = [
     name: 'HOA Express',
     site: 'https://www.hoa-express.com',
     checked: '2026-12-08',
-    summary: 'A website builder for small HOAs, with a free plan. When a website is enough, and when it isn’t.',
+    summary: 'A website builder for small HOAs, with a free plan. When a website is enough, and when it isn\'t.',
     headline: 'Community Autopilot or HOA Express?',
     intro:
-      'HOA Express is mainly a website for your community: pages, documents, a calendar, a directory, email and text blasts, and online payments on its Engage plan. It has a free plan for up to 50 households. It’s a different kind of product from ours, so this comparison is mostly about which one you need.',
+      'HOA Express is mainly a website for your community: pages, documents, a calendar, a directory, email and text blasts, and online payments on its Engage plan. It has a free plan for up to 50 households. It\'s a different kind of product from ours, so this comparison is mostly about which one you need.',
     standOut: [
       {
         icon: 'ledger',
         title: 'Dues with a ledger behind them',
-        text: 'Dues and assessments post to every property’s ledger on schedule, with reminders, autopay, late fees, payment plans and statements. HOA Express collects payments but doesn’t list dues tracking.',
+        text: 'Dues and assessments post to every property\'s ledger on schedule, with reminders, autopay, late fees, payment plans and statements. HOA Express collects payments but doesn\'t list dues tracking.',
       },
       {
         icon: 'alert',
         title: 'Violations, from notice to hearing',
-        text: 'Notices by email, text or post with automatic follow-ups, owner replies, hearings and fines. HOA Express doesn’t list violations.',
+        text: 'Notices by email, text or post with automatic follow-ups, owner replies, hearings and fines. HOA Express doesn\'t list violations.',
       },
       {
         icon: 'ballot',
@@ -315,7 +314,7 @@ export const competitors: Competitor[] = [
     summary: 'What most volunteer boards use today. What changes when the busywork runs itself.',
     headline: 'Community Autopilot or spreadsheets and email?',
     intro:
-      'Most self-managed boards run on a spreadsheet, a shared email account, the bank’s bill pay and a folder of Word letters. It’s free and everyone knows how it works, until the treasurer moves away or the dues spreadsheet and the bank stop agreeing.',
+      'Most self-managed boards run on a spreadsheet, a shared email account, the bank\'s bill pay and a folder of Word letters. It\'s free and everyone knows how it works, until the treasurer moves away or the dues spreadsheet and the bank stop agreeing.',
     standOut: [
       {
         icon: 'bank',
@@ -325,12 +324,12 @@ export const competitors: Competitor[] = [
       {
         icon: 'alert',
         title: 'Let the system be the bad guy',
-        text: 'Violation notices go out and follow up on a schedule, so enforcement isn’t personal and nothing depends on someone remembering.',
+        text: 'Violation notices go out and follow up on a schedule, so enforcement isn\'t personal and nothing depends on someone remembering.',
       },
       {
         icon: 'home',
         title: 'Owners help themselves',
-        text: 'Balances, statements, documents, bookings and ballots are on each owner’s own page and in the app, so the board’s inbox goes quiet.',
+        text: 'Balances, statements, documents, bookings and ballots are on each owner\'s own page and in the app, so the board\'s inbox goes quiet.',
       },
       {
         icon: 'shield',
@@ -340,13 +339,13 @@ export const competitors: Competitor[] = [
     ],
     theyFit: [
       'Your community has a handful of homes, dues once a year, and a treasurer who enjoys it.',
-      'You don’t collect online and don’t enforce rules.',
+      'You don\'t collect online and don\'t enforce rules.',
     ],
     rows: [
       { topic: 'Price', us: null, them: 'Free' },
       { topic: 'Getting started', us: 'Import the spreadsheet you have: properties, owners and opening balances, checked before anything changes', them: 'Already there' },
       { topic: 'Dues', us: us.dues, them: 'A row per owner, updated by hand when checks arrive' },
-      { topic: 'Payments', us: us.payouts, them: 'Checks, the bank’s bill pay, maybe Venmo' },
+      { topic: 'Payments', us: us.payouts, them: 'Checks, the bank\'s bill pay, maybe Venmo' },
       { topic: 'Violations', us: us.violations, them: 'Letters typed and mailed one at a time; follow-ups when someone remembers' },
       { topic: 'Voting', us: us.voting, them: 'Paper ballots and proxies counted at the meeting' },
       { topic: 'Documents', us: us.documents, them: 'A shared drive, if someone shared it' },

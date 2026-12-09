@@ -1,72 +1,169 @@
 ---
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
-import Email from '../components/Email.astro';
-import { encodeEmail } from '../lib/email';
-const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something else'];
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+import Email from "../components/Email.astro";
+import { encodeEmail } from "../lib/email";
+const topics = [
+  "A demo",
+  "Pricing",
+  "Moving from another system",
+  "Something else",
+];
 ---
-<Base title="Contact" crumbs={[{ name: 'Contact', path: '/contact/' }]} description="Talk to Community Autopilot about your homeowners association: a demo, pricing, or moving from another system.">
+
+<Base
+  title="Contact"
+  crumbs={[{ name: "Contact", path: "/contact/" }]}
+  description="Talk to Community Autopilot about your homeowners association: a demo, pricing, or moving from another system."
+>
   <section class="section">
     <div class="wrap contact">
       <div class="intro">
         <span class="eyebrow">Contact</span>
         <h1>Tell us about your community.</h1>
-        <p class="lede">Whether you’re a volunteer board, a self-managed association or a management company, we’ll show you around with your own questions in mind, and put together a price.</p>
+        <p class="lede">
+          Whether you're a volunteer board, a self-managed association or a
+          management company, we'll show you around with your own questions in
+          mind, and put together a price.
+        </p>
         <ul class="facts">
-          <li><Icon name="mail" /> <span>Email us at <Email address={site.email} /></span></li>
-          <li><Icon name="building" /> <span>It helps to know roughly how many lots and units you have, and what you use today.</span></li>
-          <li><Icon name="key" /> <span>Already a member of a community? <a href={`${site.appUrl}/login`}>Sign in</a>, or message your office from the app.</span></li>
+          <li>
+            <Icon name="mail" />{" "}
+            <span>
+              Email us at <Email address={site.email} />
+            </span>
+          </li>
+          <li>
+            <Icon name="building" />{" "}
+            <span>
+              It helps to know roughly how many lots and units you have, and
+              what you use today.
+            </span>
+          </li>
+          <li>
+            <Icon name="key" />{" "}
+            <span>
+              Already a member of a community?{" "}
+              <a href={`${site.appUrl}/login`}>Sign in</a>, or message your
+              office from the app.
+            </span>
+          </li>
         </ul>
       </div>
 
       <div class="card form-card">
-        <form id="contact" novalidate data-key={site.contactFormKey} data-app={site.appUrl} data-mail={encodeEmail(site.email)}>
+        <form
+          id="contact"
+          novalidate
+          data-key={site.contactFormKey}
+          data-app={site.appUrl}
+          data-mail={encodeEmail(site.email)}
+        >
           <div class="field">
             <label for="cf-name">Your name</label>
-            <input id="cf-name" name="name" autocomplete="name" required maxlength="100" />
+            <input
+              id="cf-name"
+              name="name"
+              autocomplete="name"
+              required
+              maxlength="100"
+            />
           </div>
           <div class="field">
             <label for="cf-email">Email</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="200"
+            />
           </div>
           <div class="field" data-phone hidden>
-            <label for="cf-phone">Phone <span class="opt">(optional)</span></label>
-            <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+            <label for="cf-phone">
+              Phone <span class="opt">(optional)</span>
+            </label>
+            <input
+              id="cf-phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              maxlength="40"
+            />
           </div>
           <div class="two">
             <div class="field">
-              <label for="cf-community">Community <span class="opt">(optional)</span></label>
-              <input id="cf-community" name="community" autocomplete="organization" maxlength="120" />
+              <label for="cf-community">
+                Community <span class="opt">(optional)</span>
+              </label>
+              <input
+                id="cf-community"
+                name="community"
+                autocomplete="organization"
+                maxlength="120"
+              />
             </div>
             <div class="field">
-              <label for="cf-homes">Lots and units <span class="opt">(optional)</span></label>
-              <input id="cf-homes" name="homes" inputmode="numeric" maxlength="20" />
+              <label for="cf-homes">
+                Lots and units <span class="opt">(optional)</span>
+              </label>
+              <input
+                id="cf-homes"
+                name="homes"
+                inputmode="numeric"
+                maxlength="20"
+              />
             </div>
           </div>
           <div class="field" data-topic>
-            <label for="cf-topic">What’s it about?</label>
+            <label for="cf-topic">What's it about?</label>
             <select id="cf-topic" name="topic">
-              {topics.map((t) => <option value={t}>{t}</option>)}
+              {topics.map((t) => (
+                <option value={t}>{t}</option>
+              ))}
             </select>
           </div>
           <div class="field">
             <label for="cf-message">Message</label>
-            <textarea id="cf-message" name="message" rows="6" required maxlength="4000"></textarea>
+            <textarea
+              id="cf-message"
+              name="message"
+              rows="6"
+              required
+              maxlength="4000"
+            ></textarea>
           </div>
           <div class="hp" aria-hidden="true">
             <label for="cf-website">Leave this empty</label>
-            <input id="cf-website" name="website" tabindex="-1" autocomplete="off" />
+            <input
+              id="cf-website"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+            />
           </div>
           <p class="error" role="alert" hidden></p>
-          <button type="submit" class="button">Send message</button>
-          <p class="fineprint how" data-how>This opens your email app with the message ready to send.</p>
-          <p class="fineprint privacy">We use what you send only to reply. See our <a href="/privacy/">privacy policy</a>.</p>
+          <button type="submit" class="button">
+            Send message
+          </button>
+          <p class="fineprint how" data-how>
+            This opens your email app with the message ready to send.
+          </p>
+          <p class="fineprint privacy">
+            We use what you send only to reply. See our{" "}
+            <a href="/privacy/">privacy policy</a>.
+          </p>
         </form>
         <div class="sent" hidden tabindex="-1">
-          <div class="icon-chip"><Icon name="check" /></div>
-          <h2>Thanks. We’ll be in touch.</h2>
-          <p class="muted" data-sent-text>We’ll reply by email.</p>
+          <div class="icon-chip">
+            <Icon name="check" />
+          </div>
+          <h2>Thanks. We'll be in touch.</h2>
+          <p class="muted" data-sent-text>
+            We'll reply by email.
+          </p>
         </div>
       </div>
     </div>
@@ -74,34 +171,38 @@ const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something el
 </Base>
 
 <script>
-  import { decodeEmail } from '../lib/email';
+  import { decodeEmail } from "../lib/email";
   /*
    * With a public key (PUBLIC_CONTACT_FORM_KEY), this posts to the website-form endpoint of
    * Community Autopilot's own community in the app, so messages land in its Website form inbox.
    * The page's origin must be listed under Website form → Setup → Where it can appear.
    * Without a key, or if the form can't load, it opens the visitor's email app instead.
    */
-  const form = document.querySelector<HTMLFormElement>('#contact')!;
-  const sent = document.querySelector<HTMLElement>('.sent')!;
-  const errorBox = form.querySelector<HTMLElement>('.error')!;
-  const how = form.querySelector<HTMLElement>('[data-how]')!;
-  const key = form.dataset.key || '';
+  const form = document.querySelector<HTMLFormElement>("#contact")!;
+  const sent = document.querySelector<HTMLElement>(".sent")!;
+  const errorBox = form.querySelector<HTMLElement>(".error")!;
+  const how = form.querySelector<HTMLElement>("[data-how]")!;
+  const key = form.dataset.key || "";
   const base = `${form.dataset.app}/features/contact_form/public/${encodeURIComponent(key)}`;
-  let token = '';
+  let token = "";
   let live = false;
 
   const params = new URLSearchParams(location.search);
-  const wanted = params.get('topic');
-  const select = form.querySelector<HTMLSelectElement>('#cf-topic')!;
-  const pick = (t: string | null) => { if (t && [...select.options].some((o) => o.value === t)) select.value = t; };
+  const wanted = params.get("topic");
+  const select = form.querySelector<HTMLSelectElement>("#cf-topic")!;
+  const pick = (t: string | null) => {
+    if (t && [...select.options].some((o) => o.value === t)) select.value = t;
+  };
   pick(wanted);
 
   // From the pricing page's Talk to Sales: start the message with the community's size.
-  const homes = params.get('homes')?.match(/^(\d{1,6})(\+?)$/);
-  const message = form.querySelector<HTMLTextAreaElement>('#cf-message');
+  const homes = params.get("homes")?.match(/^(\d{1,6})(\+?)$/);
+  const message = form.querySelector<HTMLTextAreaElement>("#cf-message");
   if (homes && message && !message.value) {
-    const n = Number(homes[1]).toLocaleString('en-US');
-    message.value = homes[2] ? `Our community has more than ${n} homes. ` : `Our community has about ${n} homes. `;
+    const n = Number(homes[1]).toLocaleString("en-US");
+    message.value = homes[2]
+      ? `Our community has more than ${n} homes. `
+      : `Our community has about ${n} homes. `;
   }
 
   async function connect() {
@@ -114,13 +215,14 @@ const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something el
       token = cfg.token;
       live = true;
       how.hidden = true;
-      form.querySelector<HTMLElement>('[data-phone]')!.hidden = !cfg.fields?.phone;
+      form.querySelector<HTMLElement>("[data-phone]")!.hidden =
+        !cfg.fields?.phone;
       const topics: string[] = cfg.fields?.topics ?? [];
       if (topics.length) {
         select.replaceChildren(...topics.map((t) => new Option(t, t)));
         pick(wanted);
       } else {
-        form.querySelector<HTMLElement>('[data-topic]')!.hidden = true;
+        form.querySelector<HTMLElement>("[data-topic]")!.hidden = true;
       }
     } catch {
       // Keep the email fallback.
@@ -131,86 +233,216 @@ const topics = ['A demo', 'Pricing', 'Moving from another system', 'Something el
   function fail(message: string, field?: string) {
     errorBox.textContent = message;
     errorBox.hidden = false;
-    const input = field ? form.querySelector<HTMLElement>(`[name="${field}"]`) : null;
-    input?.setAttribute('aria-invalid', 'true');
+    const input = field
+      ? form.querySelector<HTMLElement>(`[name="${field}"]`)
+      : null;
+    input?.setAttribute("aria-invalid", "true");
     (input ?? errorBox).focus?.();
   }
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     errorBox.hidden = true;
-    form.querySelectorAll('[aria-invalid]').forEach((n) => n.removeAttribute('aria-invalid'));
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    form
+      .querySelectorAll("[aria-invalid]")
+      .forEach((n) => n.removeAttribute("aria-invalid"));
+    const data = Object.fromEntries(new FormData(form)) as Record<
+      string,
+      string
+    >;
     const name = data.name?.trim();
     const email = data.email?.trim();
     const body = data.message?.trim();
-    if (!name) return fail('Enter your name.', 'name');
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Enter an email address we can reply to.', 'email');
-    if (!body) return fail('Write a message.', 'message');
-    const about = [data.community?.trim() && `Community: ${data.community.trim()}`, data.homes?.trim() && `Lots and units: ${data.homes.trim()}`].filter(Boolean).join('\n');
+    if (!name) return fail("Enter your name.", "name");
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      return fail("Enter an email address we can reply to.", "email");
+    if (!body) return fail("Write a message.", "message");
+    const about = [
+      data.community?.trim() && `Community: ${data.community.trim()}`,
+      data.homes?.trim() && `Lots and units: ${data.homes.trim()}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
     const message = about ? `${about}\n\n${body}` : body;
-    const topic = form.querySelector<HTMLElement>('[data-topic]')!.hidden ? '' : data.topic;
+    const topic = form.querySelector<HTMLElement>("[data-topic]")!.hidden
+      ? ""
+      : data.topic;
 
     if (!live) {
-      const subject = `${topic || 'Question'} from ${name}${data.community ? `, ${data.community.trim()}` : ''}`;
-      const text = `${message}\n\n${name}\n${email}${data.phone ? `\n${data.phone}` : ''}`;
-      location.href = `mailto:${decodeEmail(form.dataset.mail ?? '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      const subject = `${topic || "Question"} from ${name}${data.community ? `, ${data.community.trim()}` : ""}`;
+      const text = `${message}\n\n${name}\n${email}${data.phone ? `\n${data.phone}` : ""}`;
+      location.href = `mailto:${decodeEmail(form.dataset.mail ?? "")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
       return;
     }
 
-    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const button = form.querySelector<HTMLButtonElement>(
+      "button[type=submit]",
+    )!;
     button.disabled = true;
-    button.textContent = 'Sending…';
+    button.textContent = "Sending…";
     try {
       const res = await fetch(`${base}/messages`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name, email, phone: data.phone ?? '', topic, message, pageUrl: location.href, token, website: data.website ?? '' }),
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          phone: data.phone ?? "",
+          topic,
+          message,
+          pageUrl: location.href,
+          token,
+          website: data.website ?? "",
+        }),
       });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok) return fail(out?.error?.message ?? 'Something went wrong. Try again in a minute.', out?.error?.field);
-      if (out.message) sent.querySelector<HTMLElement>('[data-sent-text]')!.textContent = out.message;
+      if (!res.ok)
+        return fail(
+          out?.error?.message ?? "Something went wrong. Try again in a minute.",
+          out?.error?.field,
+        );
+      if (out.message)
+        sent.querySelector<HTMLElement>("[data-sent-text]")!.textContent =
+          out.message;
       form.hidden = true;
       sent.hidden = false;
       sent.focus();
     } catch {
-      fail(`We couldn’t send that. Email us at ${decodeEmail(form.dataset.mail ?? '')} instead.`);
+      fail(
+        `We couldn't send that. Email us at ${decodeEmail(form.dataset.mail ?? "")} instead.`,
+      );
     } finally {
       button.disabled = false;
-      button.textContent = 'Send message';
+      button.textContent = "Send message";
     }
   });
 </script>
 
 <style>
-  .contact { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-  @media (max-width: 920px) { .contact { grid-template-columns: 1fr; } }
-  .intro .lede { margin-bottom: 2rem; }
-  .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; color: var(--ink-2); }
-  .facts li { display: flex; gap: 0.85rem; align-items: flex-start; }
-  .facts :global(svg) { flex: none; color: var(--accent-ink); margin-top: 0.15rem; }
-  .form-card { padding: clamp(1.25rem, 3vw, 2.25rem); }
-  .field { display: grid; gap: 0.4rem; margin-bottom: 1.1rem; }
-  .field[hidden] { display: none; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
-  @media (max-width: 480px) { .two { grid-template-columns: 1fr; } }
-  label { font-weight: 600; font-size: 0.9375rem; }
-  .opt { font-weight: 400; color: var(--muted); }
-  input, select, textarea {
-    font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface);
-    border: 1px solid var(--control-border); border-radius: var(--r-control); padding: 0.65rem 0.75rem; min-height: 46px; width: 100%;
+  .contact {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
   }
-  textarea { resize: vertical; }
-  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; box-shadow: var(--focus); border-color: var(--accent); }
-  [aria-invalid='true'] { border-color: var(--danger); }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .error { color: var(--danger); font-weight: 550; margin: 0 0 1rem; }
-  .how { margin: 0.9rem 0 0; }
-  .how[hidden] { display: none; }
-  .privacy { margin: 0.6rem 0 0; }
-  button[type='submit'] { width: 100%; }
-  .sent { text-align: center; padding: 2rem 0; }
-  .sent .icon-chip { margin: 0 auto 1rem; width: 52px; height: 52px; }
-  .sent h2 { font-size: 1.5rem; }
-  .sent:focus { outline: none; }
+  @media (max-width: 920px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+  }
+  .intro .lede {
+    margin-bottom: 2rem;
+  }
+  .facts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    color: var(--ink-2);
+  }
+  .facts li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+  .facts :global(svg) {
+    flex: none;
+    color: var(--accent-ink);
+    margin-top: 0.15rem;
+  }
+  .form-card {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .field[hidden] {
+    display: none;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+  }
+  @media (max-width: 480px) {
+    .two {
+      grid-template-columns: 1fr;
+    }
+  }
+  label {
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--control-border);
+    border-radius: var(--r-control);
+    padding: 0.65rem 0.75rem;
+    min-height: 46px;
+    width: 100%;
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+    border-color: var(--accent);
+  }
+  [aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .error {
+    color: var(--danger);
+    font-weight: 550;
+    margin: 0 0 1rem;
+  }
+  .how {
+    margin: 0.9rem 0 0;
+  }
+  .how[hidden] {
+    display: none;
+  }
+  .privacy {
+    margin: 0.6rem 0 0;
+  }
+  button[type="submit"] {
+    width: 100%;
+  }
+  .sent {
+    text-align: center;
+    padding: 2rem 0;
+  }
+  .sent .icon-chip {
+    margin: 0 auto 1rem;
+    width: 52px;
+    height: 52px;
+  }
+  .sent h2 {
+    font-size: 1.5rem;
+  }
+  .sent:focus {
+    outline: none;
+  }
 </style>

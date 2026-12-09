@@ -1,12 +1,12 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
-import Cta from '../../components/Cta.astro';
-import StartFree from '../../components/StartFree.astro';
-import { features, groups, included, type GroupKey } from '../../data/features';
-import { site } from '../../data/site';
-import { fetchPricing, featureKeyForSlug, planPills } from '../../lib/pricing';
-const order: GroupKey[] = ['money', 'rules', 'community'];
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Cta from "../../components/Cta.astro";
+import StartFree from "../../components/StartFree.astro";
+import { features, groups, included, type GroupKey } from "../../data/features";
+import { site } from "../../data/site";
+import { fetchPricing, featureKeyForSlug, planPills } from "../../lib/pricing";
+const order: GroupKey[] = ["money", "rules", "community"];
 
 // Which packages include each feature, from the app's public price list (the
 // same one the pricing page reads). The browser reads it again below, so the
@@ -15,22 +15,36 @@ const pricing = await fetchPricing(site.apiUrl);
 
 /** The line beside each section's sign-up button. */
 const ctaText: Record<GroupKey, string> = {
-  money: 'Collect dues online, straight to the association’s bank.',
-  rules: 'Every home, owner and letter in one place.',
-  community: 'One place for owners to hear from you, vote and book.',
+  money: "Collect dues online, straight to the association's bank.",
+  rules: "Every home, owner and letter in one place.",
+  community: "One place for owners to hear from you, vote and book.",
 };
 const nav = [
   ...order.map((g) => ({ id: g, name: groups[g].name })),
-  { id: 'included', name: 'In every plan' },
+  { id: "included", name: "In every plan" },
 ];
 ---
-<Base title="HOA management software features" description="Every feature in Community Autopilot: dues, online payments, QuickBooks, violation letters, voting, reservations, documents and messages. Turn on what you need." crumbs={[{ name: 'Features', path: '/features/' }]}>
+
+<Base
+  title="HOA management software features"
+  description="Every feature in Community Autopilot: dues, online payments, QuickBooks, violation letters, voting, reservations, documents and messages. Turn on what you need."
+  crumbs={[{ name: "Features", path: "/features/" }]}
+>
   <section class="section page-head">
     <div class="wrap">
       <span class="eyebrow">Features</span>
       <h1>Turn on what your community needs.</h1>
-      <p class="lede">Each feature adds its pages to everyone’s menu when it’s on, for staff and for owners. Start with a few and add the rest when you’re ready. Turning one off hides it and keeps its records.</p>
-      <div class="actions"><StartFree location="features_hero" /><a class="button secondary" href="/pricing/">See pricing</a></div>
+      <p class="lede">
+        Each feature adds its pages to everyone's menu when it's on, for staff
+        and for owners. Start with a few and add the rest when you're ready.
+        Turning one off hides it and keeps its records.
+      </p>
+      <div class="actions">
+        <StartFree location="features_hero" />
+        <a class="button secondary" href="/pricing/">
+          See pricing
+        </a>
+      </div>
     </div>
   </section>
 
@@ -39,7 +53,15 @@ const nav = [
       <span class="nav-title">Feature areas</span>
       <ul>
         {nav.map((n, i) => (
-          <li><a href={`#${n.id}`} data-area-link={n.id} aria-current={i === 0 ? 'true' : undefined}>{n.name}</a></li>
+          <li>
+            <a
+              href={`#${n.id}`}
+              data-area-link={n.id}
+              aria-current={i === 0 ? "true" : undefined}
+            >
+              {n.name}
+            </a>
+          </li>
         ))}
       </ul>
     </nav>
@@ -60,13 +82,19 @@ const nav = [
                 return (
                   <a class="card feature-card" href={`/features/${f.slug}/`}>
                     <Icon name={f.icon} class="bg-icon" />
-                    <div class="icon-chip"><Icon name={f.icon} /></div>
+                    <div class="icon-chip">
+                      <Icon name={f.icon} />
+                    </div>
                     <h3>{f.name}</h3>
                     <p class="muted">{f.summary}</p>
                     <span class="plans" data-plans={key} hidden={!pricing}>
-                      {pricing && <Fragment set:html={planPills(pricing, key)} />}
+                      {pricing && (
+                        <Fragment set:html={planPills(pricing, key)} />
+                      )}
                     </span>
-                    <span class="more">Learn more <Icon name="arrow" size={16} /></span>
+                    <span class="more">
+                      Learn more <Icon name="arrow" size={16} />
+                    </span>
                   </a>
                 );
               })}
@@ -75,7 +103,9 @@ const nav = [
               <p>{ctaText[g]}</p>
               <div class="area-cta-actions">
                 <StartFree location={`features_${g}`} />
-                <a class="button secondary" href="/pricing/">See pricing</a>
+                <a class="button secondary" href="/pricing/">
+                  See pricing
+                </a>
               </div>
             </div>
           </section>
@@ -92,7 +122,9 @@ const nav = [
           {included.map((x) => (
             <div class="card inc">
               <Icon name={x.icon} class="bg-icon" />
-              <div class="icon-chip"><Icon name={x.icon} /></div>
+              <div class="icon-chip">
+                <Icon name={x.icon} />
+              </div>
               <h3>{x.name}</h3>
               <p class="muted">{x.text}</p>
             </div>
@@ -105,44 +137,57 @@ const nav = [
 </Base>
 
 <script>
-  import { fetchPricing, planPills } from '../../lib/pricing';
+  import { fetchPricing, planPills } from "../../lib/pricing";
 
   // Highlight the area being read in the side nav: the last section whose top
   // has passed a line a third of the way down the window.
   const links = new Map(
-    [...document.querySelectorAll<HTMLAnchorElement>('[data-area-link]')].map((a) => [a.dataset.areaLink!, a]),
+    [...document.querySelectorAll<HTMLAnchorElement>("[data-area-link]")].map(
+      (a) => [a.dataset.areaLink!, a],
+    ),
   );
-  const areas = [...document.querySelectorAll<HTMLElement>('[data-area]')];
-  let current = '';
+  const areas = [...document.querySelectorAll<HTMLElement>("[data-area]")];
+  let current = "";
   function update() {
     const line = window.innerHeight / 3;
-    let id = areas[0]?.id ?? '';
+    let id = areas[0]?.id ?? "";
     for (const s of areas) if (s.getBoundingClientRect().top <= line) id = s.id;
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = areas.at(-1)?.id ?? id;
+    if (
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 4
+    )
+      id = areas.at(-1)?.id ?? id;
     if (id === current) return;
     current = id;
     for (const [k, a] of links) {
       if (k === id) {
-        a.setAttribute('aria-current', 'true');
-        a.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-      } else a.removeAttribute('aria-current');
+        a.setAttribute("aria-current", "true");
+        a.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+      } else a.removeAttribute("aria-current");
     }
   }
   let queued = false;
-  addEventListener('scroll', () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => { queued = false; update(); });
-  }, { passive: true });
-  addEventListener('resize', update);
+  addEventListener(
+    "scroll",
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
+    },
+    { passive: true },
+  );
+  addEventListener("resize", update);
   update();
 
   // Keep the plan pills in step with the live price list (src/lib/pricing.ts).
-  const host = document.querySelector<HTMLElement>('[data-api]');
+  const host = document.querySelector<HTMLElement>("[data-api]");
   if (host?.dataset.api) {
     fetchPricing(host.dataset.api).then((p) => {
       if (!p) return;
-      for (const el of document.querySelectorAll<HTMLElement>('[data-plans]')) {
+      for (const el of document.querySelectorAll<HTMLElement>("[data-plans]")) {
         el.innerHTML = planPills(p, el.dataset.plans!);
         el.hidden = false;
       }
@@ -151,79 +196,219 @@ const nav = [
 </script>
 
 <style>
-  .page-head { padding-bottom: clamp(2rem, 4vw, 3rem); }
-  .page-head .actions { margin-top: 1.75rem; }
+  .page-head {
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .page-head .actions {
+    margin-top: 1.75rem;
+  }
 
   /* Side nav beside the areas on wide screens; a sticky row under the header otherwise. */
-  .layout { max-width: 1400px; display: grid; grid-template-columns: minmax(0, 1fr); }
-  .areas { min-width: 0; }
+  .layout {
+    max-width: 1400px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .areas {
+    min-width: 0;
+  }
   .area-nav {
-    position: sticky; top: 68px; z-index: 10;
-    margin: 0 calc(var(--gutter) * -1); padding: 0.6rem var(--gutter);
+    position: sticky;
+    top: 68px;
+    z-index: 10;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0.6rem var(--gutter);
     background: color-mix(in srgb, var(--canvas) 88%, transparent);
-    backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid var(--line);
   }
-  .nav-title { display: none; }
-  .area-nav ul { display: flex; gap: 0.35rem; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
-  .area-nav a {
-    display: block; white-space: nowrap; padding: 0.45rem 0.85rem; border-radius: var(--r-pill);
-    color: var(--ink-2); text-decoration: none; font-weight: 550; font-size: 0.9375rem;
+  .nav-title {
+    display: none;
   }
-  .area-nav a:hover { color: var(--ink); background: var(--surface-sunk); }
-  .area-nav a[aria-current='true'] { background: var(--accent-tint); color: var(--accent-ink); font-weight: 650; }
+  .area-nav ul {
+    display: flex;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .area-nav a {
+    display: block;
+    white-space: nowrap;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--r-pill);
+    color: var(--ink-2);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 0.9375rem;
+  }
+  .area-nav a:hover {
+    color: var(--ink);
+    background: var(--surface-sunk);
+  }
+  .area-nav a[aria-current="true"] {
+    background: var(--accent-tint);
+    color: var(--accent-ink);
+    font-weight: 650;
+  }
 
   @media (min-width: 1100px) {
-    .layout { grid-template-columns: 200px minmax(0, 1fr); gap: clamp(2rem, 3vw, 3.5rem); align-items: start; }
+    .layout {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: clamp(2rem, 3vw, 3.5rem);
+      align-items: start;
+    }
     .area-nav {
-      top: calc(68px + 2rem); margin: 0; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none;
-      border: 0; padding-top: clamp(2rem, 4vw, 3rem);
+      top: calc(68px + 2rem);
+      margin: 0;
+      padding: 0;
+      background: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 0;
+      padding-top: clamp(2rem, 4vw, 3rem);
     }
     .nav-title {
-      display: block; font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--muted); margin: 0 0 0.75rem 0.85rem;
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.75rem 0.85rem;
     }
-    .area-nav ul { flex-direction: column; gap: 0.15rem; overflow: visible; border-left: 2px solid var(--line); }
-    .area-nav a { border-radius: 0 var(--r-control) var(--r-control) 0; margin-left: -2px; border-left: 2px solid transparent; padding: 0.5rem 0.85rem; }
-    .area-nav a[aria-current='true'] { border-left-color: var(--accent); }
+    .area-nav ul {
+      flex-direction: column;
+      gap: 0.15rem;
+      overflow: visible;
+      border-left: 2px solid var(--line);
+    }
+    .area-nav a {
+      border-radius: 0 var(--r-control) var(--r-control) 0;
+      margin-left: -2px;
+      border-left: 2px solid transparent;
+      padding: 0.5rem 0.85rem;
+    }
+    .area-nav a[aria-current="true"] {
+      border-left-color: var(--accent);
+    }
   }
 
   /* Each area is set apart by a rule and room above it. */
-  .area { padding: clamp(2.5rem, 5vw, 4rem) 0; scroll-margin-top: calc(68px + 3.5rem); }
-  .area + .area { border-top: 1px solid var(--line); }
-  .area .section-head { margin-bottom: 1.5rem; }
-  .area .section-head .eyebrow { margin-bottom: 0.5rem; }
-  @media (min-width: 1100px) { .area { scroll-margin-top: calc(68px + 1rem); } }
+  .area {
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+    scroll-margin-top: calc(68px + 3.5rem);
+  }
+  .area + .area {
+    border-top: 1px solid var(--line);
+  }
+  .area .section-head {
+    margin-bottom: 1.5rem;
+  }
+  .area .section-head .eyebrow {
+    margin-bottom: 0.5rem;
+  }
+  @media (min-width: 1100px) {
+    .area {
+      scroll-margin-top: calc(68px + 1rem);
+    }
+  }
 
   .area-cta {
-    display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: space-between;
-    margin-top: clamp(1.5rem, 3vw, 2rem); padding: 1.1rem 1.25rem 1.1rem 1.5rem;
-    background: var(--accent-tint); border-radius: var(--r-panel);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    padding: 1.1rem 1.25rem 1.1rem 1.5rem;
+    background: var(--accent-tint);
+    border-radius: var(--r-panel);
   }
-  .area-cta p { margin: 0; font-weight: 600; color: var(--accent-ink); font-size: 1.0625rem; }
-  .area-cta-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .area-cta p {
+    margin: 0;
+    font-weight: 600;
+    color: var(--accent-ink);
+    font-size: 1.0625rem;
+  }
+  .area-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
 
-  .feature-card { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; transition: border-color 150ms var(--ease), transform 150ms var(--ease); }
-  .feature-card:hover { border-color: var(--accent); color: var(--ink); }
-  .feature-card p { flex: 1; }
-  .plans { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.25rem; }
-  .plans :global(.addon) { background: var(--surface-sunk); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
-  .more { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent-ink); font-weight: 600; font-size: 0.9375rem; margin-top: 0.75rem; }
-  .inc p { margin: 0; }
+  .feature-card {
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    transition:
+      border-color 150ms var(--ease),
+      transform 150ms var(--ease);
+  }
+  .feature-card:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .feature-card p {
+    flex: 1;
+  }
+  .plans {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+  }
+  .plans :global(.addon) {
+    background: var(--surface-sunk);
+    color: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--accent-ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    margin-top: 0.75rem;
+  }
+  .inc p {
+    margin: 0;
+  }
 
   /* Each box's own icon, blown up behind the text: 135% of the box's height,
      anchored to the right edge, then turned 15° counter-clockwise and pushed
      half its width off the right side and 15% of its height down, so it runs
      off the box. Faint enough that the text stays readable in both modes.
      The icon is a child component, so these reach it with :global. */
-  .feature-card, .inc { position: relative; overflow: hidden; isolation: isolate; }
+  .feature-card,
+  .inc {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
   .card :global(.bg-icon) {
-    position: absolute; z-index: -1; pointer-events: none;
-    right: 0; top: -17.5%; height: 135%; width: auto; aspect-ratio: 1;
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    right: 0;
+    top: -17.5%;
+    height: 135%;
+    width: auto;
+    aspect-ratio: 1;
     transform: translate(50%, 15%) rotate(-15deg);
-    color: var(--accent); opacity: 0.08;
+    color: var(--accent);
+    opacity: 0.08;
     transition: opacity 150ms var(--ease);
   }
-  :global(:root[data-theme='dark']) .card :global(.bg-icon) { opacity: 0.1; }
-  .feature-card:hover :global(.bg-icon) { opacity: 0.14; }
+  :global(:root[data-theme="dark"]) .card :global(.bg-icon) {
+    opacity: 0.1;
+  }
+  .feature-card:hover :global(.bg-icon) {
+    opacity: 0.14;
+  }
 </style>

@@ -2,7 +2,7 @@
 export const pricingFaqs = [
   {
     q: 'Do you take a cut of what owners pay?',
-    a: 'No. Owners pay the association through its own Stripe account, and Stripe pays the association directly. We never hold the money and add no fee. Stripe charges its usual card and bank processing fees to the association’s Stripe account, and the association can have owners who pay by credit card cover that card fee.',
+    a: 'No. Owners pay the association through its own Stripe account, and Stripe pays the association directly. We never hold the money and add no fee. Stripe charges its usual card and bank processing fees to the association\'s Stripe account, and the association can have owners who pay by credit card cover that card fee.',
   },
   {
     q: 'How does yearly billing work?',
@@ -10,7 +10,7 @@ export const pricingFaqs = [
   },
   {
     q: 'What counts as a lot or unit?',
-    a: 'Every property in the community’s Properties list. Adding homes there bills from the next billing period.',
+    a: 'Every property in the community\'s Properties list. Adding homes there bills from the next billing period.',
   },
   {
     q: 'What happens if we change features mid-year?',
@@ -18,7 +18,7 @@ export const pricingFaqs = [
   },
   {
     q: 'Which emails and texts are charged?',
-    a: 'Emails, texts and mailed letters the community sends, such as newsletters, reminders and violation letters. Sign-in emails and our own invoices aren’t counted. Usage is billed on its own invoice after each month ends.',
+    a: 'Emails, texts and mailed letters the community sends, such as newsletters, reminders and violation letters. Sign-in emails and our own invoices aren\'t counted. Usage is billed on its own invoice after each month ends.',
   },
   {
     q: 'Is there a charge per person?',

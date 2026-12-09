@@ -1,21 +1,33 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
-import Cta from '../../components/Cta.astro';
-import StartFree from '../../components/StartFree.astro';
-import { competitors, checkedText } from '../../data/compare';
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Cta from "../../components/Cta.astro";
+import StartFree from "../../components/StartFree.astro";
+import { competitors, checkedText } from "../../data/compare";
 const checked = checkedText(competitors[0]!.checked);
 ---
-<Base title="Compare HOA software for self-managed boards" description="How Community Autopilot compares with PayHOA, EasyHOA, HOA Start, HOA Express and spreadsheets for self-managed HOAs and condos: prices, fees and features." crumbs={[{ name: 'Compare', path: '/compare/' }]}>
+
+<Base
+  title="Compare HOA software for self-managed boards"
+  description="How Community Autopilot compares with PayHOA, EasyHOA, HOA Start, HOA Express and spreadsheets for self-managed HOAs and condos: prices, fees and features."
+  crumbs={[{ name: "Compare", path: "/compare/" }]}
+>
   <section class="section page-head">
     <div class="wrap">
       <span class="eyebrow">Compare</span>
       <h1>See how we compare.</h1>
       <p class="lede">
-        Honest, side-by-side comparisons with the software self-managed boards look at most, and with the spreadsheet most of them use today.
-        Prices and features come from each product’s own website, and each page says where the other product may suit you better.
+        Honest, side-by-side comparisons with the software self-managed boards
+        look at most, and with the spreadsheet most of them use today. Prices
+        and features come from each product's own website, and each page says
+        where the other product may suit you better.
       </p>
-      <div class="actions"><StartFree location="compare_hero" /><a class="button secondary" href="/pricing/">See our prices</a></div>
+      <div class="actions">
+        <StartFree location="compare_hero" />
+        <a class="button secondary" href="/pricing/">
+          See our prices
+        </a>
+      </div>
     </div>
   </section>
 
@@ -24,26 +36,58 @@ const checked = checkedText(competitors[0]!.checked);
       <div class="grid two">
         {competitors.map((c) => (
           <a class="card rel" href={`/compare/${c.slug}/`}>
-            <h2 class="h3">{c.slug === 'spreadsheets' ? 'Community Autopilot vs spreadsheets and email' : `Community Autopilot vs ${c.name}`}</h2>
+            <h2 class="h3">
+              {c.slug === "spreadsheets"
+                ? "Community Autopilot vs spreadsheets and email"
+                : `Community Autopilot vs ${c.name}`}
+            </h2>
             <p class="muted">{c.summary}</p>
-            <span class="go">Compare <Icon name="arrow" size={18} /></span>
+            <span class="go">
+              Compare <Icon name="arrow" size={18} />
+            </span>
           </a>
         ))}
       </div>
       <p class="fineprint note">
-        We compare ourselves with software made for volunteer boards of HOAs and condos. Other products’ details were read on their websites on {checked};
-        names are trademarks of their owners, and we aren’t affiliated with any of them.
+        We compare ourselves with software made for volunteer boards of HOAs and
+        condos. Other products' details were read on their websites on {checked}
+        ; names are trademarks of their owners, and we aren't affiliated with
+        any of them.
       </p>
     </div>
   </section>
   <Cta />
 </Base>
 <style>
-  .page-head { padding-bottom: clamp(2rem, 4vw, 3rem); }
-  .rel { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; }
-  .rel:hover { border-color: var(--accent); color: var(--ink); }
-  .rel h2 { font-size: 1.25rem; }
-  .rel p { margin: 0 0 1rem; flex: 1; }
-  .go { display: inline-flex; gap: 0.35rem; align-items: center; color: var(--accent-ink); font-weight: 600; }
-  .note { margin-top: 2rem; max-width: 52rem; }
+  .page-head {
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .rel {
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+  .rel:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .rel h2 {
+    font-size: 1.25rem;
+  }
+  .rel p {
+    margin: 0 0 1rem;
+    flex: 1;
+  }
+  .go {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .note {
+    margin-top: 2rem;
+    max-width: 52rem;
+  }
 </style>

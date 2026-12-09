@@ -1,35 +1,36 @@
 ---
-import Legal from '../layouts/Legal.astro';
-import Fill from '../components/Fill.astro';
-import { legal } from '../data/legal';
-import Email from '../components/Email.astro';
+import Legal from "../layouts/Legal.astro";
+import Fill from "../components/Fill.astro";
+import { legal } from "../data/legal";
+import Email from "../components/Email.astro";
 
 const toc = [
-  { id: 'summary', title: 'The short version' },
-  { id: 'agreement', title: 'Who these terms are between' },
-  { id: 'accounts', title: 'Accounts and sign-in' },
-  { id: 'communities', title: 'What communities are responsible for' },
-  { id: 'members', title: 'Using Community Autopilot as a member' },
-  { id: 'payments', title: 'Payments to your community' },
-  { id: 'fees', title: 'Subscription fees' },
-  { id: 'data', title: 'Your data' },
-  { id: 'messages', title: 'Messages, texts and letters' },
-  { id: 'texts', title: 'Text messages' },
-  { id: 'use', title: 'Acceptable use' },
-  { id: 'third-party', title: 'Other services' },
-  { id: 'apps', title: 'The phone apps' },
-  { id: 'ours', title: 'Our software and your feedback' },
-  { id: 'changes-service', title: 'Changes and availability' },
-  { id: 'ending', title: 'Suspension and ending' },
-  { id: 'disclaimers', title: 'Disclaimers' },
-  { id: 'liability', title: 'Limits on liability' },
-  { id: 'indemnity', title: 'Indemnity' },
-  { id: 'law', title: 'Governing law and disputes' },
-  { id: 'changes', title: 'Changes to these terms' },
-  { id: 'general', title: 'General' },
-  { id: 'contact', title: 'Contact us' },
+  { id: "summary", title: "The short version" },
+  { id: "agreement", title: "Who these terms are between" },
+  { id: "accounts", title: "Accounts and sign-in" },
+  { id: "communities", title: "What communities are responsible for" },
+  { id: "members", title: "Using Community Autopilot as a member" },
+  { id: "payments", title: "Payments to your community" },
+  { id: "fees", title: "Subscription fees" },
+  { id: "data", title: "Your data" },
+  { id: "messages", title: "Messages, texts and letters" },
+  { id: "texts", title: "Text messages" },
+  { id: "use", title: "Acceptable use" },
+  { id: "third-party", title: "Other services" },
+  { id: "apps", title: "The phone apps" },
+  { id: "ours", title: "Our software and your feedback" },
+  { id: "changes-service", title: "Changes and availability" },
+  { id: "ending", title: "Suspension and ending" },
+  { id: "disclaimers", title: "Disclaimers" },
+  { id: "liability", title: "Limits on liability" },
+  { id: "indemnity", title: "Indemnity" },
+  { id: "law", title: "Governing law and disputes" },
+  { id: "changes", title: "Changes to these terms" },
+  { id: "general", title: "General" },
+  { id: "contact", title: "Contact us" },
 ];
 ---
+
 <Legal
   title="Terms of service"
   description="The terms for using Community Autopilot, for the communities and management companies that subscribe and the owners, residents and staff who use it."
@@ -38,144 +39,441 @@ const toc = [
 >
   <h2 id="summary">The short version</h2>
   <div class="summary">
-    <p>Communities and management companies subscribe to Community Autopilot to run their associations. They decide what goes in it, what gets sent and what gets charged, and they’re responsible for following their governing documents and the law. We provide and look after the software.</p>
-    <p>Owners and residents use it at their community’s invitation. Payments go from owners straight to their community through Stripe; we’re not part of that payment. Use the service honestly and don’t misuse it, and we’ll keep it running and your information private as our <a href="/privacy/">privacy policy</a> describes.</p>
+    <p>
+      Communities and management companies subscribe to Community Autopilot to
+      run their associations. They decide what goes in it, what gets sent and
+      what gets charged, and they're responsible for following their governing
+      documents and the law. We provide and look after the software.
+    </p>
+    <p>
+      Owners and residents use it at their community's invitation. Payments go
+      from owners straight to their community through Stripe; we're not part of
+      that payment. Use the service honestly and don't misuse it, and we'll keep
+      it running and your information private as our{" "}
+      <a href="/privacy/">privacy policy</a> describes.
+    </p>
   </div>
 
   <h2 id="agreement">Who these terms are between</h2>
-  <p>These terms are an agreement between you and <Fill v={legal.company} />, <Fill v={legal.entity} /> (“Community Autopilot”, “we”, “us”). They cover this website, the Community Autopilot web app, and the member and staff apps for iPhone and Android (together, the “service”). By using the service, you agree to them.</p>
+  <p>
+    These terms are an agreement between you and <Fill v={legal.company} />,{" "}
+    <Fill v={legal.entity} /> (“Community Autopilot”, “we”, “us”). They cover
+    this website, the Community Autopilot web app, and the member and staff apps
+    for iPhone and Android (together, the “service”). By using the service, you
+    agree to them.
+  </p>
   <ul>
-    <li>A <strong>“community”</strong> is a homeowners association, condominium association or similar organization that uses the service, and a <strong>“customer”</strong> is the community or management company that subscribes to it and pays for it.</li>
-    <li><strong>“Staff”</strong> are the board members, committee members, managers and office staff a customer gives access to.</li>
-    <li><strong>“Members”</strong> are the owners, residents and tenants a community invites.</li>
+    <li>
+      A <strong>“community”</strong> is a homeowners association, condominium
+      association or similar organization that uses the service, and a{" "}
+      <strong>“customer”</strong> is the community or management company that
+      subscribes to it and pays for it.
+    </li>
+    <li>
+      <strong>“Staff”</strong> are the board members, committee members,
+      managers and office staff a customer gives access to.
+    </li>
+    <li>
+      <strong>“Members”</strong> are the owners, residents and tenants a
+      community invites.
+    </li>
   </ul>
-  <p>If you accept these terms for a community or a company, you confirm that you’re authorized to bind it. If a customer has signed a separate written agreement with us, that agreement wins where it differs from these terms.</p>
+  <p>
+    If you accept these terms for a community or a company, you confirm that
+    you're authorized to bind it. If a customer has signed a separate written
+    agreement with us, that agreement wins where it differs from these terms.
+  </p>
 
   <h2 id="accounts">Accounts and sign-in</h2>
   <ul>
-    <li>Give accurate information, and keep it current. You must be at least <Fill v={legal.minimumAge} /> to have an account.</li>
-    <li>Keep your password and devices secure. You’re responsible for what happens under your account. If you think someone else has used it, change your password, sign out your other devices from your account, and tell your community or us.</li>
-    <li>If you sign in with Apple, Google or Facebook, that service’s terms also apply to how you use it to sign in.</li>
-    <li>Accounts are for one person. Don’t share them.</li>
+    <li>
+      Give accurate information, and keep it current. You must be at least{" "}
+      <Fill v={legal.minimumAge} /> to have an account.
+    </li>
+    <li>
+      Keep your password and devices secure. You're responsible for what happens
+      under your account. If you think someone else has used it, change your
+      password, sign out your other devices from your account, and tell your
+      community or us.
+    </li>
+    <li>
+      If you sign in with Apple, Google or Facebook, that service's terms also
+      apply to how you use it to sign in.
+    </li>
+    <li>Accounts are for one person. Don't share them.</li>
   </ul>
 
   <h2 id="communities">What communities are responsible for</h2>
-  <p>Community Autopilot is a tool. The customer, and the community it acts for, decide how to use it and are responsible for those decisions, including:</p>
+  <p>
+    Community Autopilot is a tool. The customer, and the community it acts for,
+    decide how to use it and are responsible for those decisions, including:
+  </p>
   <ul>
-    <li><strong>Their records and their right to use them.</strong> That they have the right to put the information they store into the service, including information about members, and to use it as they do.</li>
-    <li><strong>Who gets access.</strong> Whom they invite, and what each role can see and do.</li>
-    <li><strong>What they charge and send.</strong> Dues, fees, fines and late charges, and the wording, timing and delivery of notices, violation letters, reminders, announcements and community email.</li>
-    <li><strong>Following their governing documents and the law.</strong> Including laws on association management, collections and debt collection, notices, fines and hearings, elections and voting, records requests, fair housing, privacy, and email and text messages (for example, getting any consent the law requires before texting someone).</li>
-    <li><strong>Checking results.</strong> Reviewing balances, letters before they’re mailed, vote results before they’re certified, and accounting data synced to QuickBooks.</li>
+    <li>
+      <strong>Their records and their right to use them.</strong> That they have
+      the right to put the information they store into the service, including
+      information about members, and to use it as they do.
+    </li>
+    <li>
+      <strong>Who gets access.</strong> Whom they invite, and what each role can
+      see and do.
+    </li>
+    <li>
+      <strong>What they charge and send.</strong> Dues, fees, fines and late
+      charges, and the wording, timing and delivery of notices, violation
+      letters, reminders, announcements and community email.
+    </li>
+    <li>
+      <strong>Following their governing documents and the law.</strong>{" "}
+      Including laws on association management, collections and debt collection,
+      notices, fines and hearings, elections and voting, records requests, fair
+      housing, privacy, and email and text messages (for example, getting any
+      consent the law requires before texting someone).
+    </li>
+    <li>
+      <strong>Checking results.</strong> Reviewing balances, letters before
+      they're mailed, vote results before they're certified, and accounting data
+      synced to QuickBooks.
+    </li>
   </ul>
-  <p>Community Autopilot doesn’t give legal, accounting, tax or management advice. Templates, defaults and help pages are starting points; a community should check them against its own documents and, where needed, with its own advisers.</p>
+  <p>
+    Community Autopilot doesn't give legal, accounting, tax or management
+    advice. Templates, defaults and help pages are starting points; a community
+    should check them against its own documents and, where needed, with its own
+    advisers.
+  </p>
 
   <h2 id="members">Using Community Autopilot as a member</h2>
-  <p>Your community gives you access, and decides what you can see and do. The records about your home, such as balances, violations and votes, are your community’s, and questions about them go to your board or manager. If you sell your home, you keep read-only access to records from the time you owned it.</p>
-  <p>What you write in the service, such as messages, responses to violations and photos, is seen by your community’s staff. Be truthful and respectful, and only upload photos and documents you have the right to share.</p>
+  <p>
+    Your community gives you access, and decides what you can see and do. The
+    records about your home, such as balances, violations and votes, are your
+    community's, and questions about them go to your board or manager. If you
+    sell your home, you keep read-only access to records from the time you owned
+    it.
+  </p>
+  <p>
+    What you write in the service, such as messages, responses to violations and
+    photos, is seen by your community's staff. Be truthful and respectful, and
+    only upload photos and documents you have the right to share.
+  </p>
 
   <h2 id="payments">Payments to your community</h2>
   <ul>
-    <li><strong>Payments go to the community, not to us.</strong> Each community connects its own Stripe account. When a member pays, the payment is between the member and the community, processed by Stripe and deposited in the community’s bank. Community Autopilot is not a party to it, doesn’t receive or hold the money, and doesn’t add a fee to it.</li>
-    <li><strong>Stripe’s terms apply.</strong> Communities agree to Stripe’s terms when they connect, and members’ payment details are handled by Stripe. Card and bank processing fees, and who pays them, follow the community’s own Stripe setup and policies.</li>
-    <li><strong>Refunds and disputes</strong> are between the member and the community. We’ll give the community the records it needs.</li>
-    <li><strong>Autopay.</strong> A member who turns on autopay authorizes their community to charge the chosen card or bank account for charges on their account as they come due, including any past-due balance unless they choose not to include it when setting it up. They can turn autopay off at any time in their account, and it takes effect for charges not yet started.</li>
+    <li>
+      <strong>Payments go to the community, not to us.</strong> Each community
+      connects its own Stripe account. When a member pays, the payment is
+      between the member and the community, processed by Stripe and deposited in
+      the community's bank. Community Autopilot is not a party to it, doesn't
+      receive or hold the money, and doesn't add a fee to it.
+    </li>
+    <li>
+      <strong>Stripe's terms apply.</strong> Communities agree to Stripe's terms
+      when they connect, and members' payment details are handled by Stripe.
+      Card and bank processing fees, and who pays them, follow the community's
+      own Stripe setup and policies.
+    </li>
+    <li>
+      <strong>Refunds and disputes</strong> are between the member and the
+      community. We'll give the community the records it needs.
+    </li>
+    <li>
+      <strong>Autopay.</strong> A member who turns on autopay authorizes their
+      community to charge the chosen card or bank account for charges on their
+      account as they come due, including any past-due balance unless they
+      choose not to include it when setting it up. They can turn autopay off at
+      any time in their account, and it takes effect for charges not yet
+      started.
+    </li>
   </ul>
 
   <h2 id="fees">Subscription fees</h2>
   <ul>
-    <li>Customers pay the fees for their plan as shown when they subscribe or in a written order. Pricing is based on the number of homes and the features turned on, plus usage such as emails, texts and mailed letters.</li>
-    <li>Subscriptions renew automatically for the same period unless cancelled before renewal. Fees are billed in advance through Stripe; usage is billed as it’s used.</li>
-    <li>Fees don’t include taxes; the customer pays any that apply, other than taxes on our income.</li>
-    <li>If a payment fails and isn’t fixed after we’ve given notice, we may limit the account to read-only or suspend it until it’s paid.</li>
-    <li>We’ll give at least <Fill v={legal.changeNotice} /> notice before a price change takes effect for an existing subscription.</li>
-    <li>Except where the law requires otherwise or a written order says so, fees already paid aren’t refundable.</li>
+    <li>
+      Customers pay the fees for their plan as shown when they subscribe or in a
+      written order. Pricing is based on the number of homes and the features
+      turned on, plus usage such as emails, texts and mailed letters.
+    </li>
+    <li>
+      Subscriptions renew automatically for the same period unless cancelled
+      before renewal. Fees are billed in advance through Stripe; usage is billed
+      as it's used.
+    </li>
+    <li>
+      Fees don't include taxes; the customer pays any that apply, other than
+      taxes on our income.
+    </li>
+    <li>
+      If a payment fails and isn't fixed after we've given notice, we may limit
+      the account to read-only or suspend it until it's paid.
+    </li>
+    <li>
+      We'll give at least <Fill v={legal.changeNotice} /> notice before a price
+      change takes effect for an existing subscription.
+    </li>
+    <li>
+      Except where the law requires otherwise or a written order says so, fees
+      already paid aren't refundable.
+    </li>
   </ul>
 
   <h2 id="data">Your data</h2>
   <ul>
-    <li>Customers own the information they and their members put into the service (“customer data”). We claim no ownership of it.</li>
-    <li>Customers give us permission to host, copy, process, transmit and display customer data only as needed to provide, secure and support the service, and as our <a href="/privacy/">privacy policy</a> describes. We don’t sell it or use it for advertising.</li>
-    <li>Customers can export their records while they subscribe and for <Fill v={legal.retentionAfterCancel} /> after their subscription ends. After that, we delete them as the privacy policy describes.</li>
-    <li>We may use information that doesn’t identify any person or community, such as overall usage counts, to run and improve the service.</li>
+    <li>
+      Customers own the information they and their members put into the service
+      (“customer data”). We claim no ownership of it.
+    </li>
+    <li>
+      Customers give us permission to host, copy, process, transmit and display
+      customer data only as needed to provide, secure and support the service,
+      and as our <a href="/privacy/">privacy policy</a> describes. We don't sell
+      it or use it for advertising.
+    </li>
+    <li>
+      Customers can export their records while they subscribe and for{" "}
+      <Fill v={legal.retentionAfterCancel} /> after their subscription ends.
+      After that, we delete them as the privacy policy describes.
+    </li>
+    <li>
+      We may use information that doesn't identify any person or community, such
+      as overall usage counts, to run and improve the service.
+    </li>
   </ul>
 
   <h2 id="messages">Messages, texts and letters</h2>
-  <p>Communities send email, texts, phone notifications and mailed letters through the service. Members choose how they hear about each kind of news, and can change that in their account; replying STOP to a text stops texts. Delivery depends on email providers, phone carriers and the postal service, so we can’t guarantee that every message arrives or arrives on time. Communities should keep their own process for notices that must be delivered by a deadline.</p>
+  <p>
+    Communities send email, texts, phone notifications and mailed letters
+    through the service. Members choose how they hear about each kind of news,
+    and can change that in their account; replying STOP to a text stops texts.
+    Delivery depends on email providers, phone carriers and the postal service,
+    so we can't guarantee that every message arrives or arrives on time.
+    Communities should keep their own process for notices that must be delivered
+    by a deadline.
+  </p>
 
   <h2 id="texts">Text messages</h2>
-  <p>These terms apply to the Community Autopilot text messages (the “Community Autopilot text program”). We don’t send marketing or advertising texts.</p>
+  <p>
+    These terms apply to the Community Autopilot text messages (the “Community
+    Autopilot text program”). We don't send marketing or advertising texts.
+  </p>
   <ul>
-    <li><strong>What we text.</strong> Account and security texts: a code to verify your mobile number when you add it, and a sign-in code when you choose texts for two-step sign-in. And community texts, only if you turn them on: payment reminders, a heads-up about new messages, official notices, and community news from your community, for each kind you choose. Community texts start with your community’s name.</li>
-    <li><strong>How you agree.</strong> You agree to texts by adding and verifying your mobile number in your account and turning on the kinds you want, or by choosing texts for sign-in codes. Agreeing isn’t a condition of buying anything, and you can still get everything by email or in the app.</li>
-    <li><strong>How often.</strong> Message frequency varies. Codes are sent only when you ask for one; community texts depend on what your community sends and which kinds you turn on.</li>
-    <li><strong>Cost.</strong> Message and data rates may apply. Community Autopilot doesn’t charge you for texts.</li>
-    <li><strong>To stop texts, reply STOP</strong> to any text from us. You’ll get one text confirming you’ve been unsubscribed, and then no more texts to that number, including sign-in codes, until you reply START. You can also turn off any kind of text, or remove your number, in your account at any time.</li>
-    <li><strong>For help, reply HELP</strong> to any text, or email <Email address={legal.email} />.</li>
-    <li><strong>Carriers.</strong> Texts are supported on major US carriers, including AT&amp;T, T-Mobile and Verizon, and most smaller US carriers. Carriers are not liable for delayed or undelivered messages.</li>
-    <li><strong>Privacy.</strong> We use your mobile number only to send the texts you’ve chosen and to keep your account secure. We don’t share mobile numbers or text consent with third parties or affiliates for their marketing. See our <a href="/privacy/">privacy policy</a>.</li>
+    <li>
+      <strong>What we text.</strong> Account and security texts: a code to
+      verify your mobile number when you add it, and a sign-in code when you
+      choose texts for two-step sign-in. And community texts, only if you turn
+      them on: payment reminders, a heads-up about new messages, official
+      notices, and community news from your community, for each kind you choose.
+      Community texts start with your community's name.
+    </li>
+    <li>
+      <strong>How you agree.</strong> You agree to texts by adding and verifying
+      your mobile number in your account and turning on the kinds you want, or
+      by choosing texts for sign-in codes. Agreeing isn't a condition of buying
+      anything, and you can still get everything by email or in the app.
+    </li>
+    <li>
+      <strong>How often.</strong> Message frequency varies. Codes are sent only
+      when you ask for one; community texts depend on what your community sends
+      and which kinds you turn on.
+    </li>
+    <li>
+      <strong>Cost.</strong> Message and data rates may apply. Community
+      Autopilot doesn't charge you for texts.
+    </li>
+    <li>
+      <strong>To stop texts, reply STOP</strong> to any text from us. You'll get
+      one text confirming you've been unsubscribed, and then no more texts to
+      that number, including sign-in codes, until you reply START. You can also
+      turn off any kind of text, or remove your number, in your account at any
+      time.
+    </li>
+    <li>
+      <strong>For help, reply HELP</strong> to any text, or email{" "}
+      <Email address={legal.email} />.
+    </li>
+    <li>
+      <strong>Carriers.</strong> Texts are supported on major US carriers,
+      including AT&amp;T, T-Mobile and Verizon, and most smaller US carriers.
+      Carriers are not liable for delayed or undelivered messages.
+    </li>
+    <li>
+      <strong>Privacy.</strong> We use your mobile number only to send the texts
+      you've chosen and to keep your account secure. We don't share mobile
+      numbers or text consent with third parties or affiliates for their
+      marketing. See our <a href="/privacy/">privacy policy</a>.
+    </li>
   </ul>
 
   <h2 id="use">Acceptable use</h2>
-  <p>Don’t use the service to:</p>
+  <p>Don't use the service to:</p>
   <ul>
     <li>break the law, or help anyone else break it;</li>
     <li>harass, threaten, defame or discriminate against anyone;</li>
-    <li>send spam, or texts or email to people who haven’t agreed to receive them where the law requires agreement;</li>
-    <li>upload information, photos or documents you don’t have the right to share, or malicious code;</li>
-    <li>pretend to be someone else, or misstate your connection to a community;</li>
-    <li>get into accounts, communities or data you’re not allowed to see, or test, probe or get around our security without our written permission;</li>
-    <li>copy, scrape, resell or reverse engineer the service, or overload it or interfere with how it runs.</li>
+    <li>
+      send spam, or texts or email to people who haven't agreed to receive them
+      where the law requires agreement;
+    </li>
+    <li>
+      upload information, photos or documents you don't have the right to share,
+      or malicious code;
+    </li>
+    <li>
+      pretend to be someone else, or misstate your connection to a community;
+    </li>
+    <li>
+      get into accounts, communities or data you're not allowed to see, or test,
+      probe or get around our security without our written permission;
+    </li>
+    <li>
+      copy, scrape, resell or reverse engineer the service, or overload it or
+      interfere with how it runs.
+    </li>
   </ul>
-  <p>We may remove content or limit access that breaks these rules, and will tell the community when we do unless the law or safety prevents it.</p>
+  <p>
+    We may remove content or limit access that breaks these rules, and will tell
+    the community when we do unless the law or safety prevents it.
+  </p>
 
   <h2 id="third-party">Other services</h2>
-  <p>The service works with other companies’ services, including Stripe for payments, QuickBooks Online for accounting, Apple, Google and Facebook for sign-in, and providers that deliver email, texts, letters and notifications. When a community connects one, or you choose to use one, that company’s terms apply to it. We aren’t responsible for those services, and if one changes or stops working, the parts of Community Autopilot that rely on it may change too.</p>
+  <p>
+    The service works with other companies' services, including Stripe for
+    payments, QuickBooks Online for accounting, Apple, Google and Facebook for
+    sign-in, and providers that deliver email, texts, letters and notifications.
+    When a community connects one, or you choose to use one, that company's
+    terms apply to it. We aren't responsible for those services, and if one
+    changes or stops working, the parts of Community Autopilot that rely on it
+    may change too.
+  </p>
 
   <h2 id="apps">The phone apps</h2>
-  <p>The Community Autopilot member and staff apps are licensed to you, not sold, for use on devices you own or control, under these terms and the rules of the store you got them from. If you got an app from Apple’s App Store: these terms are between you and us, not Apple; Apple isn’t responsible for the app or its support or maintenance, or for any claims about it; if the app fails to meet any warranty that applies, you may notify Apple for a refund of any purchase price, and Apple has no other warranty obligation; and Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you.</p>
+  <p>
+    The Community Autopilot member and staff apps are licensed to you, not sold,
+    for use on devices you own or control, under these terms and the rules of
+    the store you got them from. If you got an app from Apple's App Store: these
+    terms are between you and us, not Apple; Apple isn't responsible for the app
+    or its support or maintenance, or for any claims about it; if the app fails
+    to meet any warranty that applies, you may notify Apple for a refund of any
+    purchase price, and Apple has no other warranty obligation; and Apple and
+    its subsidiaries are third-party beneficiaries of these terms and may
+    enforce them against you.
+  </p>
 
   <h2 id="ours">Our software and your feedback</h2>
-  <p>The service, including its software, design, help content and the Community Autopilot name and logo, belongs to us and our licensors. These terms give you the right to use the service as described here, and no other rights. If you send us ideas or suggestions, we may use them without owing you anything.</p>
+  <p>
+    The service, including its software, design, help content and the Community
+    Autopilot name and logo, belongs to us and our licensors. These terms give
+    you the right to use the service as described here, and no other rights. If
+    you send us ideas or suggestions, we may use them without owing you
+    anything.
+  </p>
 
   <h2 id="changes-service">Changes and availability</h2>
-  <p>We work to keep the service available and to improve it, and we’ll add, change and sometimes retire features. If we remove something a customer relies on in a significant way, we’ll give reasonable notice. The service may sometimes be unavailable, for example during maintenance or outages at our providers. Features marked as early or test versions may be less reliable and may change or end.</p>
+  <p>
+    We work to keep the service available and to improve it, and we'll add,
+    change and sometimes retire features. If we remove something a customer
+    relies on in a significant way, we'll give reasonable notice. The service
+    may sometimes be unavailable, for example during maintenance or outages at
+    our providers. Features marked as early or test versions may be less
+    reliable and may change or end.
+  </p>
 
   <h2 id="ending">Suspension and ending</h2>
   <ul>
-    <li>Customers can cancel at any time; cancellation takes effect at the end of the current billing period.</li>
-    <li>We may suspend or end access for anyone who seriously or repeatedly breaks these terms, doesn’t pay after notice, or puts the service, other communities or people at risk. Where we reasonably can, we’ll give notice and a chance to fix the problem first.</li>
-    <li>A community can remove a member’s or staff member’s access at any time. A member who sells their home keeps read-only access to records from their time as owner.</li>
-    <li>The sections on data, payments, fees owed, disclaimers, limits on liability, indemnity and governing law continue after these terms end.</li>
+    <li>
+      Customers can cancel at any time; cancellation takes effect at the end of
+      the current billing period.
+    </li>
+    <li>
+      We may suspend or end access for anyone who seriously or repeatedly breaks
+      these terms, doesn't pay after notice, or puts the service, other
+      communities or people at risk. Where we reasonably can, we'll give notice
+      and a chance to fix the problem first.
+    </li>
+    <li>
+      A community can remove a member's or staff member's access at any time. A
+      member who sells their home keeps read-only access to records from their
+      time as owner.
+    </li>
+    <li>
+      The sections on data, payments, fees owed, disclaimers, limits on
+      liability, indemnity and governing law continue after these terms end.
+    </li>
   </ul>
 
   <h2 id="disclaimers">Disclaimers</h2>
-  <p>Apart from what these terms expressly promise, and to the extent the law allows, the service is provided “as is” and “as available”, without warranties of any kind, including warranties of merchantability, fitness for a particular purpose and non-infringement. We don’t promise the service will be uninterrupted or error-free, or that calculations, letters, vote tallies or synced accounting entries will be right for a community’s particular documents and circumstances.</p>
+  <p>
+    Apart from what these terms expressly promise, and to the extent the law
+    allows, the service is provided “as is” and “as available”, without
+    warranties of any kind, including warranties of merchantability, fitness for
+    a particular purpose and non-infringement. We don't promise the service will
+    be uninterrupted or error-free, or that calculations, letters, vote tallies
+    or synced accounting entries will be right for a community's particular
+    documents and circumstances.
+  </p>
 
   <h2 id="liability">Limits on liability</h2>
   <p>To the extent the law allows:</p>
   <ul>
-    <li>Neither we nor a customer will be liable to the other for indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue or data, even if told they were possible.</li>
-    <li>Our total liability arising out of or relating to the service or these terms is limited to the greater of the fees the customer paid us for the service in the 12 months before the event giving rise to the claim, or US $100.</li>
+    <li>
+      Neither we nor a customer will be liable to the other for indirect,
+      incidental, special, consequential or punitive damages, or for lost
+      profits, revenue or data, even if told they were possible.
+    </li>
+    <li>
+      Our total liability arising out of or relating to the service or these
+      terms is limited to the greater of the fees the customer paid us for the
+      service in the 12 months before the event giving rise to the claim, or US
+      $100.
+    </li>
   </ul>
-  <p>Some places don’t allow some of these limits, so they may not all apply to you.</p>
+  <p>
+    Some places don't allow some of these limits, so they may not all apply to
+    you.
+  </p>
 
   <h2 id="indemnity">Indemnity</h2>
-  <p>A customer will defend and indemnify us against claims by third parties, including members, arising from the customer’s data, the charges, notices, letters and decisions it makes using the service, or its breach of these terms or the law, and will pay resulting damages and reasonable costs. We’ll tell the customer promptly about any such claim and cooperate reasonably.</p>
+  <p>
+    A customer will defend and indemnify us against claims by third parties,
+    including members, arising from the customer's data, the charges, notices,
+    letters and decisions it makes using the service, or its breach of these
+    terms or the law, and will pay resulting damages and reasonable costs. We'll
+    tell the customer promptly about any such claim and cooperate reasonably.
+  </p>
 
   <h2 id="law">Governing law and disputes</h2>
-  <p>These terms are governed by the laws of <Fill v={legal.governingLaw} />, without regard to its conflict-of-law rules. Any dispute arising from them or the service will be heard in <Fill v={legal.venue} />, and both sides agree to those courts’ jurisdiction. Before going to court, please write to us so we can try to resolve it informally.</p>
+  <p>
+    These terms are governed by the laws of <Fill v={legal.governingLaw} />,
+    without regard to its conflict-of-law rules. Any dispute arising from them
+    or the service will be heard in <Fill v={legal.venue} />, and both sides
+    agree to those courts' jurisdiction. Before going to court, please write to
+    us so we can try to resolve it informally.
+  </p>
 
   <h2 id="changes">Changes to these terms</h2>
-  <p>We may update these terms. We’ll post the new version here with a new effective date and, for significant changes, tell customers and account holders by email or in the app at least <Fill v={legal.changeNotice} /> before they take effect. Continuing to use the service after that means you accept the new terms.</p>
+  <p>
+    We may update these terms. We'll post the new version here with a new
+    effective date and, for significant changes, tell customers and account
+    holders by email or in the app at least <Fill v={legal.changeNotice} />{" "}
+    before they take effect. Continuing to use the service after that means you
+    accept the new terms.
+  </p>
 
   <h2 id="general">General</h2>
-  <p>These terms, the privacy policy and any written order are the whole agreement about the service. If part of them can’t be enforced, the rest still applies. Not enforcing a part right away doesn’t waive it. You can’t transfer these terms without our consent; we may transfer them as part of a merger, acquisition or sale of our business. Neither side is responsible for delays caused by events beyond its reasonable control. We’ll send notices to the email address on the account; send notices to us at the address below.</p>
+  <p>
+    These terms, the privacy policy and any written order are the whole
+    agreement about the service. If part of them can't be enforced, the rest
+    still applies. Not enforcing a part right away doesn't waive it. You can't
+    transfer these terms without our consent; we may transfer them as part of a
+    merger, acquisition or sale of our business. Neither side is responsible for
+    delays caused by events beyond its reasonable control. We'll send notices to
+    the email address on the account; send notices to us at the address below.
+  </p>
 
   <h2 id="contact">Contact us</h2>
   <address>
-    <Fill v={legal.company} /><br />
-    <Fill v={legal.address} /><br />
+    <Fill v={legal.company} />
+    <br />
+    <Fill v={legal.address} />
+    <br />
     <Email address={legal.email} />
   </address>
 </Legal>

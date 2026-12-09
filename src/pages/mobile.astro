@@ -1,47 +1,85 @@
 ---
-import Base from '../layouts/Base.astro';
-import Device from '../components/Device.astro';
-import StoreButtons from '../components/StoreButtons.astro';
-import { site } from '../data/site';
-import { anyStore, buildApps } from '../lib/apps';
+import Base from "../layouts/Base.astro";
+import Device from "../components/Device.astro";
+import StoreButtons from "../components/StoreButtons.astro";
+import { site } from "../data/site";
+import { anyStore, buildApps } from "../lib/apps";
 
 const inStores = anyStore(await buildApps(site.apiUrl));
-import Icon from '../components/Icon.astro';
-import Cta from '../components/Cta.astro';
-import StartFree from '../components/StartFree.astro';
+import Icon from "../components/Icon.astro";
+import Cta from "../components/Cta.astro";
+import StartFree from "../components/StartFree.astro";
 ---
-<Base title="HOA app for iPhone and Android" crumbs={[{ name: 'Mobile apps', path: '/mobile/' }]} description="Native iPhone and Android apps for Community Autopilot: a member app for owners to pay, vote, book and message the office, and a staff app for managers on the move.">
+
+<Base
+  title="HOA app for iPhone and Android"
+  crumbs={[{ name: "Mobile apps", path: "/mobile/" }]}
+  description="Native iPhone and Android apps for Community Autopilot: a member app for owners to pay, vote, book and message the office, and a staff app for managers on the move."
+>
   <section class="section head">
     <div class="wrap">
       <span class="eyebrow">Mobile apps</span>
-      <h1>The association, in everyone’s pocket.</h1>
-      <p class="lede">Two native apps for iPhone and Android, on the same account as the web. One for owners, one for the people who run the community. Both follow the phone’s light or dark setting.</p>
-      {!inStores && <p class="soon" data-stores-soon><span class="tag">Coming to the App Store and Google Play</span></p>}
-      <div class="actions"><StartFree /><a class="button secondary" href="/pricing/">See pricing</a></div>
+      <h1>The association, in everyone's pocket.</h1>
+      <p class="lede">
+        Two native apps for iPhone and Android, on the same account as the web.
+        One for owners, one for the people who run the community. Both follow
+        the phone's light or dark setting.
+      </p>
+      {!inStores && (
+        <p class="soon" data-stores-soon>
+          <span class="tag">Coming to the App Store and Google Play</span>
+        </p>
+      )}
+      <div class="actions">
+        <StartFree />
+        <a class="button secondary" href="/pricing/">
+          See pricing
+        </a>
+      </div>
     </div>
   </section>
 
   <section class="section tight">
     <div class="wrap app">
       <div class="app-copy">
-        <div class="icon-chip"><Icon name="home" /></div>
+        <div class="icon-chip">
+          <Icon name="home" />
+        </div>
         <h2>The member app</h2>
-        <p class="lede">Everything an owner can do on the web, without opening a laptop.</p>
+        <p class="lede">
+          Everything an owner can do on the web, without opening a laptop.
+        </p>
         <ul class="checks">
           <li>Pay dues and charges by card or bank, and set up autopay</li>
-          <li>Answer a violation notice: it’s fixed (with photos), more time, or an exception</li>
+          <li>
+            Answer a violation notice: it's fixed (with photos), more time, or
+            an exception
+          </li>
           <li>Message the office and get answers live</li>
-          <li>Vote, book the clubhouse, and see their reservations and parking</li>
+          <li>
+            Vote, book the clubhouse, and see their reservations and parking
+          </li>
           <li>Search the CC&amp;Rs and minutes, and open any document</li>
-          <li>Their home’s details, photos, mailing address and contact history</li>
+          <li>
+            Their home's details, photos, mailing address and contact history
+          </li>
           <li>Notifications on the phone for the news they choose</li>
           <li>Sign in with Apple, Google, Facebook or a password</li>
         </ul>
         <StoreButtons app="member" />
       </div>
       <div class="phones">
-        <Device name="member-ios-01" label="iPhone" eager alt="Member app on an iPhone: the home screen with what's owed, a notice about the property and open votes." />
-        <Device name="member-android-02" label="Android" alt="Member app on an Android phone: Payments, with two charges due and a Pay button." />
+        <Device
+          name="member-ios-01"
+          label="iPhone"
+          eager
+          alt="Member app on an iPhone: the home screen with what's owed, a notice about the property and open votes."
+        />
+        <Device
+          name="member-android-02"
+          label="Android"
+          alt="Member app on an Android phone: Payments, with two charges due and a Pay button."
+        />
       </div>
     </div>
   </section>
@@ -49,23 +87,44 @@ import StartFree from '../components/StartFree.astro';
   <section class="section">
     <div class="wrap app flip">
       <div class="app-copy">
-        <div class="icon-chip"><Icon name="clipboard" /></div>
+        <div class="icon-chip">
+          <Icon name="clipboard" />
+        </div>
         <h2>The staff app</h2>
-        <p class="lede">For the manager walking the property, the board member at the pool, and the office after hours.</p>
+        <p class="lede">
+          For the manager walking the property, the board member at the pool,
+          and the office after hours.
+        </p>
         <ul class="checks">
           <li>A home that lists what needs attention today, with shortcuts</li>
-          <li>Open a violation with photos taken on the spot, and send the letter</li>
-          <li>Log a call or visit and assign the follow-up before you forget</li>
-          <li>Answer members’ messages and website form messages</li>
-          <li>Look up any property, owner, balance or ledger; record a check</li>
-          <li>Approve reservations and owners’ photos, and invite new members</li>
+          <li>
+            Open a violation with photos taken on the spot, and send the letter
+          </li>
+          <li>
+            Log a call or visit and assign the follow-up before you forget
+          </li>
+          <li>Answer members' messages and website form messages</li>
+          <li>
+            Look up any property, owner, balance or ledger; record a check
+          </li>
+          <li>
+            Approve reservations and owners' photos, and invite new members
+          </li>
           <li>Post announcements, run votes and certify results</li>
         </ul>
         <StoreButtons app="staff" />
       </div>
       <div class="phones">
-        <Device name="staff-ios-01" label="iPhone" alt="Staff app on an iPhone: the home screen listing what needs attention today." />
-        <Device name="staff-android-02" label="Android" alt="Staff app on an Android phone: the list of violations with their status." />
+        <Device
+          name="staff-ios-01"
+          label="iPhone"
+          alt="Staff app on an iPhone: the home screen listing what needs attention today."
+        />
+        <Device
+          name="staff-android-02"
+          label="Android"
+          alt="Staff app on an Android phone: the list of violations with their status."
+        />
       </div>
     </div>
   </section>
@@ -73,28 +132,90 @@ import StartFree from '../components/StartFree.astro';
   <section class="section tight">
     <div class="wrap">
       <div class="grid three">
-        <div class="card"><div class="icon-chip"><Icon name="bell" /></div><h3>Notifications they chose</h3><p class="muted">Each member picks email, text or phone notifications for each kind of news, per community.</p></div>
-        <div class="card"><div class="icon-chip"><Icon name="shield" /></div><h3>Signed out means signed out</h3><p class="muted">Sign out a lost phone from any other device, and it stops at once, notifications included.</p></div>
-        <div class="card"><div class="icon-chip"><Icon name="help" /></div><h3>Help written for the app</h3><p class="muted">A question mark on each screen explains it, written for the phone, not copied from the web.</p></div>
+        <div class="card">
+          <div class="icon-chip">
+            <Icon name="bell" />
+          </div>
+          <h3>Notifications they chose</h3>
+          <p class="muted">
+            Each member picks email, text or phone notifications for each kind
+            of news, per community.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon-chip">
+            <Icon name="shield" />
+          </div>
+          <h3>Signed out means signed out</h3>
+          <p class="muted">
+            Sign out a lost phone from any other device, and it stops at once,
+            notifications included.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon-chip">
+            <Icon name="help" />
+          </div>
+          <h3>Help written for the app</h3>
+          <p class="muted">
+            A question mark on each screen explains it, written for the phone,
+            not copied from the web.
+          </p>
+        </div>
       </div>
     </div>
   </section>
   <Cta />
 </Base>
 <style>
-  .soon { margin-top: 1.5rem; }
-  .head .actions { margin-top: 1.5rem; }
-  .soon .tag { font-size: 0.9375rem; padding: 0.3rem 0.8rem; }
-  .app { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-  .flip { grid-template-columns: 7fr 5fr; }
-  .flip .app-copy { order: 2; }
-  .app-copy .lede { margin-bottom: 1.5rem; }
-  .phones { display: flex; gap: clamp(1rem, 3vw, 2rem); justify-content: center; align-items: flex-start; }
-  .phones :global(.device) { flex: 1; max-width: 270px; }
-  .phones :global(.device:nth-child(2)) { margin-top: 3rem; }
-  @media (max-width: 920px) {
-    .app, .flip { grid-template-columns: 1fr; }
-    .flip .app-copy { order: 0; }
+  .soon {
+    margin-top: 1.5rem;
   }
-  .card p { margin: 0; }
+  .head .actions {
+    margin-top: 1.5rem;
+  }
+  .soon .tag {
+    font-size: 0.9375rem;
+    padding: 0.3rem 0.8rem;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .flip {
+    grid-template-columns: 7fr 5fr;
+  }
+  .flip .app-copy {
+    order: 2;
+  }
+  .app-copy .lede {
+    margin-bottom: 1.5rem;
+  }
+  .phones {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2rem);
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .phones :global(.device) {
+    flex: 1;
+    max-width: 270px;
+  }
+  .phones :global(.device:nth-child(2)) {
+    margin-top: 3rem;
+  }
+  @media (max-width: 920px) {
+    .app,
+    .flip {
+      grid-template-columns: 1fr;
+    }
+    .flip .app-copy {
+      order: 0;
+    }
+  }
+  .card p {
+    margin: 0;
+  }
 </style>
