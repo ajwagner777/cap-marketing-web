@@ -3,7 +3,7 @@ title: How to move your HOA off spreadsheets
 description: A step-by-step plan for moving a self-managed HOA's owner list, balances, dues and records from spreadsheets and email into HOA software.
 answer: Move an HOA off spreadsheets in five steps. Clean up one owner list with a row per property, agree each property's balance as of a cut-off date, import both into the new software, set up dues and online payments, then invite owners. Most self-managed boards can switch in two to four weeks, timed to start before a dues date.
 label: Getting started
-published: 2026-12-09
+published: 2026-12-02
 features: [properties, dues, payments]
 ---
 

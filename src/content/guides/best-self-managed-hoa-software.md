@@ -3,7 +3,8 @@ title: The best software for a self-managed HOA in 2026
 description: How PayHOA, EasyHOA, HOA Start, HOA Express and Community Autopilot compare for volunteer boards, with prices, fees and who each one suits.
 answer: For a self-managed HOA, the right software depends on what the board does most. Collecting dues and enforcing rules call for an all-in-one product such as Community Autopilot, PayHOA or EasyHOA. A small HOA that mainly needs a website can start with HOA Express's free plan. Compare published prices, card and bank fees, and whether owners get a real app.
 label: Choosing software
-published: 2026-12-09
+published: 2026-11-25
+updated: 2026-12-09
 features: [dues, payments, violations, voting]
 ---
 
