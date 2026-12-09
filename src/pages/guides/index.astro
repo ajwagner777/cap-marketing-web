@@ -23,7 +23,7 @@ const guides = await publishedGuides();
             <span class="eyebrow">{g.data.label}</span>
             <h2 class="h3">{g.data.title}</h2>
             <p class="muted">{g.data.description}</p>
-            <span class="meta">{dayText(g.data.updated ?? g.data.published)}</span>
+            <span class="meta">{dayText(g.data.published)}</span>
             <span class="go">Read the guide <Icon name="arrow" size={18} /></span>
           </a>
         ))}

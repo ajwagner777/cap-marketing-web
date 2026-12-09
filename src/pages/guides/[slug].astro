@@ -37,8 +37,8 @@ const packages = pricing ? sortPackages(pricing.packages.filter((p) => p.monthly
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a> <span aria-hidden="true">/</span> {d.label}</nav>
       <h1>{d.title}</h1>
       <p class="byline">
-        By the Community Autopilot team{' · '}
-        {d.updated ? <>Updated <time datetime={isoDay(d.updated)}>{dayText(d.updated)}</time></> : <time datetime={isoDay(d.published)}>{dayText(d.published)}</time>}
+        By the Community Autopilot team{' · '}Written <time datetime={isoDay(d.published)}>{dayText(d.published)}</time>
+        <span class="updated">Last updated on <time datetime={isoDay(d.updated ?? d.published)}>{dayText(d.updated ?? d.published)}</time></span>
       </p>
 
       <aside class="answer" aria-label="The short answer">
@@ -108,6 +108,7 @@ const packages = pricing ? sortPackages(pricing.packages.filter((p) => p.monthly
   .crumbs { font-size: 0.9375rem; color: var(--muted); margin-bottom: 1.5rem; }
   .crumbs a { color: var(--muted); }
   .byline { color: var(--muted); margin: 0 0 2rem; }
+  .byline .updated { display: block; font-size: 0.9375rem; margin-top: 0.2rem; }
   .answer { border-left: 4px solid var(--accent); background: var(--accent-tint); padding: 1.1rem 1.35rem; border-radius: 0 var(--r-panel) var(--r-panel) 0; margin: 0 0 2rem; }
   .answer h2 { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-ink); margin: 0 0 0.4rem; }
   .answer p { margin: 0; color: var(--ink); font-size: 1.125rem; line-height: 1.55; }
