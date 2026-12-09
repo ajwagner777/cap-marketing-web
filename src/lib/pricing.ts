@@ -16,8 +16,12 @@ export interface PublicPricing {
   /** `popular`: the one package marked "Most popular" under Platform → Prices (ADR-091 in the app). */
   packages: { key: string; name: string; description: string; featureKeys: string[]; monthly: number | null; yearly: number | null; popular?: boolean }[];
   features: { key: string; name: string; description: string; dependsOn: string[]; monthly: number | null; yearly: number | null }[];
-  /** Hundredths of a cent per message or letter. */
-  usage: { meter: string; name: string; unit: string; rate: number | null }[];
+  /**
+   * Hundredths of a cent per message. Letters by post are priced per letter
+   * instead (ADR-094 in the app): `perPiece` says how, and `from` is a
+   * one-page First Class letter, in cents; their `rate` is null.
+   */
+  usage: { meter: string; name: string; unit: string; rate: number | null; perPiece?: string | null; from?: number | null }[];
   /** The referral program's rewards while it runs, else null or absent (ADR-078). */
   referral?: { referrerReward: Reward | null; refereeReward: Reward | null } | null;
   /** The free trial new communities get, else null or absent (ADR-086). */
@@ -141,6 +145,15 @@ export function rateText(rate: number) {
   const dollars = rate / 10000;
   const decimals = Math.max(2, Math.min(4, (String(dollars).split('.')[1] ?? '').length));
   return `$${dollars.toFixed(decimals)}`;
+}
+
+/** One usage row's price: a rate per message, or for letters by post DocuPost's price + 20%. */
+function usageCell(u: PublicPricing['usage'][number]) {
+  if (u.perPiece) {
+    const example = u.from != null ? `, e.g. ${money(u.from)} for a one-page First Class letter` : '';
+    return `DocuPost’s price + 20%<span class="per">${esc(example)}</span>`;
+  }
+  return u.rate == null ? '<span class="muted">Not charged</span>' : `${rateText(u.rate)}<span class="per"> per ${esc(u.unit)}</span>`;
 }
 
 /** "December 6, 2026" from YYYY-MM-DD. */
@@ -267,7 +280,7 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
     : '';
 
   const usage = p.usage
-    .map((u) => `<tr><td>${esc(u.name)}</td><td class="num">${u.rate == null ? '<span class="muted">Not charged</span>' : `${rateText(u.rate)}<span class="per"> per ${esc(u.unit)}</span>`}</td></tr>`)
+    .map((u) => `<tr><td>${esc(u.name)}</td><td class="num">${usageCell(u)}</td></tr>`)
     .join('\n');
 
   return `${priced.length ? `<h2 class="h3 sub">Packages</h2>
@@ -282,7 +295,7 @@ ${rows}
 </tbody>${signupRow}</table></div>
 <div class="inline-cta"><p>Rather pick features one by one? Sign up, then choose them on the Plan page.</p>${plainSignup(p, to, 'Start for Free', 'button secondary small', 'pricing_features')}</div>
 <h2 class="h3 sub">Messages by use</h2>
-<p class="muted">Billed after each month on its own invoice, monthly or yearly plan alike. Sign-in emails and our own invoices are free.</p>
+<p class="muted">Billed after each month on its own invoice, monthly or yearly plan alike. Sign-in emails and our own invoices are free. Letters by post cost DocuPost’s published price + 20% each, for the postage you choose (Standard, First Class, Certified or Priority Mail) and the pages printed.</p>
 <div class="table-wrap"><table class="prices"><tbody>
 ${usage}
 </tbody></table></div>
