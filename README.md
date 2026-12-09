@@ -118,6 +118,9 @@ Every push to `main` deploys to production; other branches get preview deploymen
 ## Still to do outside this repo
 
 - If the canonical host ever changes, set `CANONICAL_URL` (and `PUBLIC_APP_URL` if the app moves).
+- Set up the inbox for the contact email address.
+- Store links on `/mobile/` once the apps are published (it says "Coming to the App Store and Google Play" until then).
+- Real prices: enter them in the app under Platform → Prices and packages (monthly and yearly). Until then the pricing page explains the model without numbers.
 
 ## Search and AI assistants
 
@@ -126,6 +129,3 @@ Every push to `main` deploys to production; other branches get preview deploymen
 - **`/llms.txt`:** `src/pages/llms.txt.ts`, a plain-text summary for AI assistants, built from the same data as the pages plus the live price list. New pages and facts belong in the data files, and they show up there too.
 - **robots.txt:** the site's own allows everything. Cloudflare puts its managed block in front of it (blocking AI *training* crawlers such as GPTBot and ClaudeBot); AI *search* crawlers (OAI-SearchBot, Claude-SearchBot, PerplexityBot) and user-triggered fetchers are allowed. Change that in Cloudflare, not here.
 - **404** is `noindex` and left out of the sitemap.
-- Set up the inbox for the contact email address.
-- Store links on `/mobile/` once the apps are published (it says "Coming to the App Store and Google Play" until then).
-- Real prices: enter them in the app under Platform → Prices and packages (monthly and yearly). Until then the pricing page explains the model without numbers.
