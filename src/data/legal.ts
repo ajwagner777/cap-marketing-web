@@ -20,7 +20,7 @@ export const legal = {
   /** Where privacy and legal questions go. */
   email: 'hello@ceruleanspheres.com',
   /** The date each page takes effect, e.g. "January 1, 2027". */
-  privacyEffective: 'Dec 8, 2026',
+  privacyEffective: 'Dec 11, 2026',
   termsEffective: 'Dec 5, 2026',
   deletionEffective: 'Dec 2, 2026',
   /** The state whose law governs the terms, e.g. "Colorado". */

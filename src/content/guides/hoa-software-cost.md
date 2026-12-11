@@ -4,6 +4,7 @@ description: What self-managed HOAs pay for HOA software in 2026, how the pricin
 answer: For a 50-home self-managed HOA, published prices run from free website-only plans to about $50 to $70 a month for dues, payments and violations, and more for bigger packages. The subscription is only part of it. Add card and bank fees on a year of dues, mailed letters, and any setup or website fees.
 label: Choosing software
 published: 2026-12-09
+updated: 2026-12-11
 features: [payments, dues]
 prices: true
 ---
@@ -53,7 +54,7 @@ Fifty letters a year at $1.50 is $75. If you send far more, the per-letter price
 ## Setup, websites and extras
 
 - **Setup and data import.** PayHOA and Community Autopilot include free onboarding and data import, and EasyHOA has no setup fee. HOA Start sells guided onboarding and concierge help. Community Autopilot's onboarding is white-glove: we import your records and set up dues and payments with you.
-- **Website.** PayHOA, EasyHOA and HOA Express include a hosted community website. Community Autopilot adds a contact form to the website you already have instead.
+- **Website.** PayHOA, EasyHOA and HOA Express include a hosted community website. Community Autopilot keeps the website you already have up to date instead: announcements, documents, the board and upcoming events appear on it, with a contact form, on any site or through a WordPress plugin.
 - **Accounting help.** PayHOA sells bookkeeping and tax filing as separate services.
 - **Texts and email.** Some products charge for messages by use. Community Autopilot bills emails, texts and mailed letters the community sends on a separate monthly invoice; sign-in emails are free.
 

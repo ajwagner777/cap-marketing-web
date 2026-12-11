@@ -68,7 +68,7 @@ export type Interval = 'month' | 'year';
 const SLUG: Record<string, string> = { resale: 'closing-documents', chat: 'messages', contact_form: 'website-form' };
 const SLUGS = new Set([
   'dues', 'payments', 'quickbooks', 'closing-documents', 'violations', 'properties', 'encounters', 'documents',
-  'messages', 'announcements', 'email', 'voting', 'reservations', 'board', 'website-form', 'requests',
+  'messages', 'announcements', 'email', 'voting', 'reservations', 'calendar', 'board', 'website-form', 'requests',
 ]);
 const featureHref = (key: string) => {
   const slug = SLUG[key] ?? key;
@@ -82,10 +82,13 @@ export function featureKeyForSlug(slug: string) {
 
 /**
  * The plan pills on a feature's card (features page): one per priced package
- * that includes it, cheapest first, or "Add-on" when no package does.
+ * that includes it, cheapest first, or "Add-on" when no package does but it has
+ * its own price. Nothing when it has neither, such as a new feature not priced yet.
  */
 export function planPills(p: PublicPricing, key: string): string {
   const inPackages = sortPackages(p.packages).filter((x) => (x.monthly != null || x.yearly != null) && x.featureKeys.includes(key));
+  const own = p.features.find((f) => f.key === key);
+  if (!inPackages.length && !(own && (own.monthly != null || own.yearly != null))) return '';
   if (!inPackages.length) return `<span class="sr-only">Not in a package: </span><span class="tag plan addon">Add-on</span>`;
   return `<span class="sr-only">Included in </span>${inPackages.map((x) => `<span class="tag plan">${esc(x.name)}</span>`).join('<span class="sr-only">, </span>')}`;
 }

@@ -62,7 +62,8 @@ export const us = {
   reservations: 'Clubhouse, courts and guest suites booked online, with fees and deposits; parking and storage assigned',
   documents: 'Searchable library with versions, board-only documents and records folders',
   closing: 'A public page where title companies order resale certificates, balance statements, and other closing documents required by state law or community rules',
-  website: 'A contact form and WordPress plugin for the website you already have',
+  events: 'An events calendar with RSVPs, guest limits, a waitlist and optional paid tickets. An event can hold the clubhouse so nobody books it',
+  website: 'Keeps the website you already have up to date: announcements, documents, the board, amenities and upcoming events, plus a contact form. Works on any site, with a WordPress plugin',
   security: 'Industry standard multi-factor with your preferred authenticator app, passkey, text message, and email',
 };
 
@@ -100,7 +101,7 @@ export const competitors: Competitor[] = [
     ],
     theyFit: [
       'You want bank sync and reconciliation inside the HOA software. We send the books to QuickBooks Online instead and don\'t connect to the bank.',
-      'You want a hosted HOA website. PayHOA includes one; we add a contact form to the site you already have.',
+      'You want a hosted HOA website. PayHOA includes one; we keep the site you already have up to date instead, with a contact form and the announcements, documents, board and events you choose.',
       'You want someone else to keep the books or file taxes. PayHOA sells bookkeeping and 1120-H filing.',
       'Owners mostly pay large amounts by bank: PayHOA\'s flat $2.45 is less than our 0.8% on payments over about $306.',
     ],
@@ -224,7 +225,7 @@ export const competitors: Competitor[] = [
       'You want a full website builder with your community\'s pages.',
       'You need gate access and visitor management.',
       'You want someone to run parts of it for you day to day: HOA Start sells ongoing concierge help.',
-      'You run a lot of community events and newsletters.',
+      'You want events and newsletters on a website they build for you, rather than shown on the site you already have.',
     ],
     rows: [
       { topic: 'Price', us: null, them: 'By quote, based on the number of homes. Billed yearly' },
@@ -237,7 +238,8 @@ export const competitors: Competitor[] = [
       { topic: 'Letters by post', us: us.mail, them: 'Not listed on their site' },
       { topic: 'Voting', us: us.voting, them: 'Online voting' },
       { topic: 'Requests', us: us.requests, them: 'ARC requests and work orders' },
-      { topic: 'Amenities', us: us.reservations, them: 'Reservation system and event management' },
+      { topic: 'Amenities', us: us.reservations, them: 'Reservation system' },
+      { topic: 'Events', us: us.events, them: 'Event management' },
       { topic: 'Selling a home', us: us.closing, them: 'Not listed on their site' },
       { topic: 'Website', us: us.website, them: 'Website builder with templates' },
       { topic: 'Gate and visitors', us: 'Not offered', them: 'Gated access and visitor management' },
@@ -294,7 +296,8 @@ export const competitors: Competitor[] = [
       { topic: 'Dues', us: us.dues, them: 'Online payment collection on Engage; dues tracking not listed' },
       { topic: 'Violations', us: us.violations, them: 'Not listed on their site' },
       { topic: 'Voting', us: us.voting, them: 'Surveys and polls on Engage' },
-      { topic: 'Amenities', us: us.reservations, them: 'Calendar events; reservations not listed' },
+      { topic: 'Amenities', us: us.reservations, them: 'Reservations not listed' },
+      { topic: 'Events', us: us.events, them: 'Calendar events' },
       { topic: 'Documents', us: us.documents, them: 'Document uploads on the website' },
       { topic: 'Phone apps', us: us.apps, them: 'Not listed on their site' },
       { topic: 'Letters by post', us: us.mail, them: 'Mailed letters on Engage' },

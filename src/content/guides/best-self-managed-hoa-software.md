@@ -4,7 +4,7 @@ description: How PayHOA, EasyHOA, HOA Start, HOA Express and Community Autopilot
 answer: For a self-managed HOA, the right software depends on what the board does most. Collecting dues and enforcing rules call for an all-in-one product such as Community Autopilot, PayHOA or EasyHOA. A small HOA that mainly needs a website can start with HOA Express's free plan. Compare published prices, card and bank fees, and whether owners get a real app.
 label: Choosing software
 published: 2026-11-25
-updated: 2026-12-09
+updated: 2026-12-11
 features: [dues, payments, violations, voting]
 ---
 
@@ -40,7 +40,7 @@ Community Autopilot is built for self-managed HOAs and condo associations. Dues 
 
 Owners pay into the association's own Stripe account, so we never hold the money and take no cut. Cards cost Stripe's 2.9% + 30¢, and the association can have owners who pay by credit card cover that fee. Bank payments cost 0.8%, capped at $5. There are native apps for owners and a separate one for the board. Every community gets free, white-glove onboarding: we import your records and set up dues and payments with you.
 
-**Choose something else if** you want a hosted website (we add a contact form to the site you have) or bank reconciliation inside the HOA software (we keep the books and work with QuickBooks Online, but don't connect to the bank).
+**Choose something else if** you want a hosted website (we keep the site you have up to date instead, with your announcements, documents, board and events) or bank reconciliation inside the HOA software (we keep the books and work with QuickBooks Online, but don't connect to the bank).
 
 ## PayHOA
 
