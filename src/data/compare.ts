@@ -54,7 +54,7 @@ export const us = {
   cardFee: 'Stripe\'s 2.9% + 30¢. The association can have owners who pay by credit card cover the fee',
   bankFee: 'Stripe\'s 0.8%, never more than $5',
   dues: 'Dues and assessments post on schedule, with reminders, autopay, late fees, payment plans, owner statements and automatic past-due notices',
-  books: 'A ledger for every property, monthly treasurer reports and a board report PDF. Sends everything to QuickBooks Online if the treasurer uses it',
+  books: 'A ledger for every property, monthly treasurer reports and a board report PDF. Stays in step with QuickBooks Online, both ways, if the treasurer uses it',
   violations: 'Notices by email, text or post; reminders and final notices go out on their own; owners answer from the notice; hearings and fines',
   mail: '$1.50 Standard, $1.78 First Class for one page. Certified Mail and Priority too',
   voting: 'Elections and resolutions with secret ballots, quorum, proxies, paper ballots and weighted votes',
