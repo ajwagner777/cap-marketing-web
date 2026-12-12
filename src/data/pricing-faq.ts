@@ -19,6 +19,10 @@ export const pricingFaqs = [
     a: 'Change the plan whenever you like. The difference for the rest of the billing period is invoiced right away. Turning a feature off hides its pages but keeps its records, so nothing is lost if you turn it back on.',
   },
   {
+    q: 'Is QuickBooks included in a package?',
+    a: 'No. QuickBooks Online is an integration, and integrations are never part of a package. Add it to any package, or to features chosen one by one, from the Plan page. It has its own price per home, monthly or yearly, and needs Dues & assessments.',
+  },
+  {
     q: 'Which emails and texts are charged?',
     a: 'Emails, texts and mailed letters the community sends, such as newsletters, reminders and violation letters. Sign-in emails and our own invoices aren\'t counted. Usage is billed on its own invoice after each month ends.',
   },

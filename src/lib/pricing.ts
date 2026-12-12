@@ -15,7 +15,8 @@ export interface PublicPricing {
   asOf: string;
   /** `popular`: the one package marked "Most popular" under Platform → Prices (ADR-091 in the app). */
   packages: { key: string; name: string; description: string; featureKeys: string[]; monthly: number | null; yearly: number | null; popular?: boolean }[];
-  features: { key: string; name: string; description: string; dependsOn: string[]; monthly: number | null; yearly: number | null }[];
+  /** `addOn`: an integration, sold only by itself and never part of a package (ADR-128 in the app). */
+  features: { key: string; name: string; description: string; dependsOn: string[]; monthly: number | null; yearly: number | null; addOn?: boolean }[];
   /**
    * Hundredths of a cent per message. Letters by post are priced per letter
    * instead (ADR-094 in the app): `perPiece` says how, and `from` is a
@@ -80,16 +81,39 @@ export function featureKeyForSlug(slug: string) {
   return Object.entries(SLUG).find(([, s]) => s === slug)?.[0] ?? slug;
 }
 
+/** Integrations the app sold before its price list said which features are add-ons. */
+const KNOWN_INTEGRATIONS = new Set(['quickbooks']);
+
+/** True for an integration: an add-on in the app, sold only by itself and never in a package. */
+export function isIntegration(f: { key: string; addOn?: boolean }) {
+  return f.addOn ?? KNOWN_INTEGRATIONS.has(f.key);
+}
+
+/**
+ * An integration is never part of a package. An API from before that rule can
+ * still send a package that lists one, so every package loses its integrations
+ * as the price list is read, and nothing after this has to think about it.
+ */
+export function withoutIntegrationsInPackages(p: PublicPricing): PublicPricing {
+  const integration = (key: string) => {
+    const own = p.features.find((f) => f.key === key);
+    return own ? isIntegration(own) : KNOWN_INTEGRATIONS.has(key);
+  };
+  return { ...p, packages: p.packages.map((x) => ({ ...x, featureKeys: x.featureKeys.filter((k) => !integration(k)) })) };
+}
+
 /**
  * The plan pills on a feature's card (features page): one per priced package
- * that includes it, cheapest first, or "Add-on" when no package does but it has
- * its own price. Nothing when it has neither, such as a new feature not priced yet.
+ * that includes it, cheapest first; "Integration" for an integration, which no
+ * package ever includes; or "On its own" when no package includes it but it
+ * has its own price. Nothing when it has neither, such as a new feature not priced yet.
  */
 export function planPills(p: PublicPricing, key: string): string {
   const inPackages = sortPackages(p.packages).filter((x) => (x.monthly != null || x.yearly != null) && x.featureKeys.includes(key));
   const own = p.features.find((f) => f.key === key);
+  if (own ? isIntegration(own) : KNOWN_INTEGRATIONS.has(key)) return `<span class="sr-only">Added to any plan: </span><span class="tag plan addon">Integration</span>`;
   if (!inPackages.length && !(own && (own.monthly != null || own.yearly != null))) return '';
-  if (!inPackages.length) return `<span class="sr-only">Not in a package: </span><span class="tag plan addon">Add-on</span>`;
+  if (!inPackages.length) return `<span class="sr-only">Not in a package: </span><span class="tag plan addon">On its own</span>`;
   return `<span class="sr-only">Included in </span>${inPackages.map((x) => `<span class="tag plan">${esc(x.name)}</span>`).join('<span class="sr-only">, </span>')}`;
 }
 
@@ -123,7 +147,7 @@ export async function fetchPricing(apiUrl: string, timeoutMs = 8000): Promise<Pu
     const res = await fetch(`${apiUrl}/public/pricing`, { signal: controller.signal, headers: { accept: 'application/json' } });
     if (!res.ok) return null;
     const data = (await res.json()) as PublicPricing;
-    return Array.isArray(data?.packages) && Array.isArray(data?.features) ? data : null;
+    return Array.isArray(data?.packages) && Array.isArray(data?.features) ? withoutIntegrationsInPackages(data) : null;
   } catch {
     return null;
   } finally {
@@ -190,9 +214,9 @@ function both(monthly: string, yearly: string) {
   return `<span class="m">${monthly}</span><span class="y">${yearly}</span>`;
 }
 
-/** "$0.30 as an add-on", under a feature's name in the comparison table (its heading says per home / month). */
+/** "$0.30 on its own", under a feature's name in the comparison table (its heading says per home / month). */
 function addon(amount: number | null) {
-  return amount == null ? '<span class="ask">Ask us for an add-on price</span>' : `${money(amount)} as an add-on`;
+  return amount == null ? '<span class="ask">Ask us for its price on its own</span>' : `${money(amount)} on its own`;
 }
 
 function perHome(amount: number | null, interval: Interval) {
@@ -255,7 +279,9 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
 
   // Features in more packages first, so the table reads as each package adding to the one before.
   const inCount = (k: string) => priced.filter((x) => x.featureKeys.includes(k)).length;
-  const features = p.features.map((f, i) => ({ f, i, n: inCount(f.key) })).sort((a, b) => b.n - a.n || a.i - b.i).map((e) => e.f);
+  // Integrations are never in a package, so they get their own section instead of a row of dashes.
+  const integrations = p.features.filter(isIntegration);
+  const features = p.features.filter((f) => !isIntegration(f)).map((f, i) => ({ f, i, n: inCount(f.key) })).sort((a, b) => b.n - a.n || a.i - b.i).map((e) => e.f);
 
   const pkgHeads = priced
     .map((x) => `<th scope="col" class="pkg${x.popular ? ' popular' : ''}">${x.popular ? '<span class="pkg-badge">Most popular</span>' : ''}${esc(x.name)}<span class="pkg-price">${both(x.monthly == null ? 'Ask us' : `${money(x.monthly)} per home / month`, x.yearly == null ? 'Ask us' : `${money(x.yearly)} per home / year`)}</span></th>`)
@@ -282,6 +308,28 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
     ? `<tfoot><tr><th scope="row" class="muted small">Sign up</th>${priced.map((x) => `<td class="inc">${packageSignup(x, 'month', p, to, 'button small secondary', 'pricing_compare')}${packageSignup(x, 'year', p, to, 'button small secondary', 'pricing_compare')}</td>`).join('')}</tr></tfoot>`
     : '';
 
+  const integrationCards = integrations
+    .map((f) => {
+      const href = featureHref(f.key);
+      const name = href ? `<a href="${href}">${esc(label(f.key))}</a>` : esc(label(f.key));
+      const saving = savingText(f.monthly, f.yearly);
+      const needs = f.dependsOn.length ? `<p class="muted small">Needs ${esc(f.dependsOn.map((d) => label(d)).join(', '))}.</p>` : '';
+      return `<article class="card integration">
+  <span class="tag plan addon">Integration</span>
+  <h3>${name}</h3>
+  ${f.description ? `<p class="muted">${esc(f.description)}</p>` : ''}
+  <p class="price">${both(perHome(f.monthly, 'month'), perHome(f.yearly, 'year'))}</p>
+  <p class="small">${both(example(f.monthly, 'month', homes), `${example(f.yearly, 'year', homes)}${saving ? ` <span class="tag success">${saving}</span>` : ''}`)}</p>
+  ${needs}
+</article>`;
+    })
+    .join('\n');
+  const integrationsSection = integrations.length
+    ? `<h2 class="h3 sub" id="integrations">Integrations</h2>
+<p class="muted">Connections to other software you already use. An integration is an add-on, never part of a package: add it to any package, or to features chosen one by one, and pay for it on its own. Turn it on under Add-ons on the Plan page.</p>
+<div class="grid integrations">${integrationCards}</div>`
+    : '';
+
   const usage = p.usage
     .map((u) => `<tr><td>${esc(u.name)}</td><td class="num">${usageCell(u)}</td></tr>`)
     .join('\n');
@@ -289,14 +337,15 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
   return `${priced.length ? `<h2 class="h3 sub">Packages</h2>
 <div class="grid packages">${packageCards}</div>` : ''}
 <h2 class="h3 sub">${priced.length ? 'Compare packages' : 'Features on their own'}</h2>
-<p class="muted">${priced.length ? 'What each package includes, and what each feature costs as an add-on. Add any feature to a package, or choose features one by one without one.' : 'Choose features one by one. Each is priced per lot or unit.'}</p>
+<p class="muted">${priced.length ? 'What each package includes, and what each feature costs on its own. Add any feature to a package, or choose features one by one without one.' : 'Choose features one by one. Each is priced per lot or unit.'}</p>
 <div class="table-wrap compare-wrap"><table class="prices compare${priced.length ? '' : ' solo'}">
-<caption class="sr-only">${priced.length ? 'Packages compared, with each feature\'s add-on price per home' : 'Each feature\'s add-on price per home'}</caption>
-<thead><tr><th scope="col">Feature<span class="pkg-price">${both('Add-on prices per home / month', 'Add-on prices per home / year')}</span></th>${pkgHeads}</tr></thead>
+<caption class="sr-only">${priced.length ? 'Packages compared, with each feature\'s own price per home' : 'Each feature\'s own price per home'}</caption>
+<thead><tr><th scope="col">Feature<span class="pkg-price">${both('On its own, per home / month', 'On its own, per home / year')}</span></th>${pkgHeads}</tr></thead>
 <tbody>
 ${rows}
 </tbody>${signupRow}</table></div>
 <div class="inline-cta"><p>Rather pick features one by one? Sign up, then choose them on the Plan page.</p>${plainSignup(p, to, 'Start for Free', 'button secondary small', 'pricing_features')}</div>
+${integrationsSection}
 <h2 class="h3 sub">Messages by use</h2>
 <p class="muted">Billed after each month on its own invoice, monthly or yearly plan alike. Sign-in emails and our own invoices are free. Letters by post are priced per letter, by the postage you choose (Standard, First Class, Certified or Priority Mail) and the pages printed.</p>
 <div class="table-wrap"><table class="prices"><tbody>
