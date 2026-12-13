@@ -69,7 +69,7 @@ const providers = [
   {
     name: "PostHog",
     what: "Understanding how the app and the phone apps are used, session recordings with what's on screen hidden, error reports and server logs, so we can fix problems and improve the service. See How we see the app being used.",
-    data: "Your account's internal identifier, your role, your community's identifier and name, the screens you open and actions you complete, masked session recordings, error reports, device and browser type, approximate location from your IP address, and server logs with email addresses and phone numbers removed",
+    data: "Your account's internal identifier, your role, your community's identifier, name (as its staff entered it), plan, size and setup progress, general facts about your account (when it was opened, how many communities it belongs to, which sign-in options it uses, whether two-step sign-in is on, and the app and version you last used), the screens you open and actions you complete, masked session recordings, error reports, device and browser type, approximate location from your IP address, and server logs with email addresses and phone numbers removed",
   },
   {
     name: "Vercel",
@@ -361,6 +361,19 @@ const providers = [
       only by an internal account number. They don't include your name, email
       address, phone number, address, amounts, what you type or the contents of
       your records.
+    </li>
+    <li>
+      <strong>Community and account details:</strong> to compare how different
+      kinds of communities use the service, events and error reports also carry
+      facts about your community: its name as its staff entered it, its plan
+      and whether it's on a trial, paying or paused, roughly how many homes it
+      has (as a range), how far its setup has got and the month it joined. Your internal account
+      number is stored with general facts about the account: the month it was
+      opened, how many communities it belongs to and in how many you're staff,
+      which sign-in options it uses (such as a password or Apple), whether
+      two-step sign-in is on, and the app, app version and phone system you
+      last used. None of these is your own name, email address, phone number,
+      home address or your device's name.
     </li>
     <li>
       <strong>Session recordings:</strong> a reconstruction of how a visit moved
