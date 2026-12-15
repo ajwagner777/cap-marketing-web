@@ -239,12 +239,12 @@ const CHECK = '<svg class="tick" viewBox="0 0 16 16" width="18" height="18" aria
  */
 function packageSignup(x: PublicPricing['packages'][number], interval: Interval, p: PublicPricing, to: SignupTarget, cls = 'button', where = 'pricing_package') {
   const href = signupHref(to.appUrl, p.trial, { key: x.key, interval });
-  return `<a class="${cls} signup ${interval === 'year' ? 'y' : 'm'}" href="${esc(href)}" data-start-free data-app="${esc(to.appUrl)}" data-api="${esc(to.apiUrl)}" data-package="${esc(x.key)}" data-interval="${interval}" data-cta-location="${where}" aria-label="Sign up for ${esc(x.name)}, billed ${interval === 'year' ? 'yearly' : 'monthly'}">Sign up</a>`;
+  return `<a class="${cls} signup ${interval === 'year' ? 'y' : 'm'}" href="${esc(href)}" rel="nofollow" data-start-free data-app="${esc(to.appUrl)}" data-api="${esc(to.apiUrl)}" data-package="${esc(x.key)}" data-interval="${interval}" data-cta-location="${where}" aria-label="Sign up for ${esc(x.name)}, billed ${interval === 'year' ? 'yearly' : 'monthly'}">Sign up</a>`;
 }
 
 /** The plain sign-up link (no package), for the features table. */
 function plainSignup(p: PublicPricing, to: SignupTarget, label: string, cls: string, where: string) {
-  return `<a class="${cls}" href="${esc(signupHref(to.appUrl, p.trial))}" data-start-free data-app="${esc(to.appUrl)}" data-api="${esc(to.apiUrl)}" data-cta-location="${where}">${esc(label)}</a>`;
+  return `<a class="${cls}" href="${esc(signupHref(to.appUrl, p.trial))}" rel="nofollow" data-start-free data-app="${esc(to.appUrl)}" data-api="${esc(to.apiUrl)}" data-cta-location="${where}">${esc(label)}</a>`;
 }
 
 /** "Contact form" from "contact_form": only if the price list ever leaves a name out, so visitors never see a key. */

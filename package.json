@@ -5,7 +5,7 @@
   "description": "Marketing site for Community Autopilot (communityautopilot.com). Static Astro site, hosted on Vercel.",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-app-links.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

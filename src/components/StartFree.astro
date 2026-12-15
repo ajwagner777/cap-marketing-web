@@ -9,4 +9,4 @@ interface Props { class?: string; label?: string; location?: string }
 const { class: className = 'button', label = 'Start for Free', location } = Astro.props;
 const trial = await buildTrial();
 ---
-<a class={className} href={signupHref(site.appUrl, trial)} data-start-free data-app={site.appUrl} data-api={site.apiUrl} data-cta-location={location}>{label}</a>
+<a class={className} href={signupHref(site.appUrl, trial)} rel="nofollow" data-start-free data-app={site.appUrl} data-api={site.apiUrl} data-cta-location={location}>{label}</a>

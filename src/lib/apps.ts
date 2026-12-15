@@ -59,9 +59,9 @@ export function renderStores(app: MobileApp, p: PublicApps | null): string {
   const buttons: string[] = [];
   const missing: string[] = [];
   const go = (store: 'ios' | 'android') => esc(`${l!.getAppUrl}?store=${store}`);
-  if (l?.appStore) buttons.push(`<a class="store" href="${go('ios')}" data-store="ios">${APPLE}<span><small>Download on the</small>App Store</span></a>`);
+  if (l?.appStore) buttons.push(`<a class="store" href="${go('ios')}" rel="nofollow" data-store="ios">${APPLE}<span><small>Download on the</small>App Store</span></a>`);
   else missing.push('the App Store');
-  if (l?.googlePlay) buttons.push(`<a class="store" href="${go('android')}" data-store="android">${PLAY}<span><small>Get it on</small>Google Play</span></a>`);
+  if (l?.googlePlay) buttons.push(`<a class="store" href="${go('android')}" rel="nofollow" data-store="android">${PLAY}<span><small>Get it on</small>Google Play</span></a>`);
   else missing.push('Google Play');
   if (!buttons.length) return `<p class="stores-soon"><span class="tag">Coming to the App Store and Google Play</span></p>`;
   const soon = missing.length ? `<p class="stores-note">Coming soon to ${missing.join(' and ')}.</p>` : '';

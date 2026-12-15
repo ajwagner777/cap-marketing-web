@@ -14,7 +14,7 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
         {nav.map((n) => <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
       </ul>
       <div class="nav-actions">
-        <a class="signin" href={`${site.appUrl}/login`}>Sign in</a>
+        <a class="signin" href={`${site.appUrl}/login`} rel="nofollow">Sign in</a>
         <StartFree class="button small" />
       </div>
     </nav>
