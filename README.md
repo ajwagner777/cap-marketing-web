@@ -46,7 +46,7 @@ It writes `<app>-<ios|android>-NN.png` (720 px wide); copy the ones the page use
 
 `/privacy/`, `/terms/` and `/data-deletion/` are drafts written for this product and still need a lawyer's review. The facts they depend on (company legal name, entity, address, effective dates, governing law, retention periods, minimum age) live in `src/data/legal.ts`. Any value still in `[SQUARE BRACKETS]` shows highlighted on the page. Once they're reviewed and filled in, set `draft: false` there to remove the draft notice at the top of all three pages.
 
-The privacy policy names the service providers the app uses (Stripe, Postmark, Twilio, DocuPost, DigitalOcean, Firebase, the sign-in providers, QuickBooks, Vercel, and Google Analytics/Tag Manager for this site). Update its table when one is added or replaced.
+The privacy policy names the service providers the app uses (Stripe, Postmark, Twilio, DocuPost, DigitalOcean, Firebase, the sign-in providers, QuickBooks, Vercel, and Google Analytics/Tag Manager for this site and the app's conversions). Update its table when one is added or replaced.
 
 ## Environment variables
 
@@ -77,21 +77,24 @@ Until a key is set, or if the endpoint can't be reached or the origin isn't list
 
 `src/components/Analytics.astro`, included on every page by `src/layouts/Base.astro`, adds the Google Tag Manager snippet when `PUBLIC_GTM_ID` is set at build time, and nothing at all when it isn't (local builds and preview deployments). It also skips loading Tag Manager for visitors whose browser sends Global Privacy Control, as the privacy policy says. Google Analytics itself is configured inside Tag Manager, not in this repo.
 
-The site pushes one event to the data layer:
+The site pushes two events to the data layer:
 
 | Event | When | Parameters |
 | --- | --- | --- |
-| `sign_up` | A click on any "Start for Free" link (`a[data-start-free]`) or any other link to the app's `/signup` | `method` (`start_free`, or `package` for a package's **Sign up** button on the pricing page), `cta_location` (`header`, `hero`, `cta_band`, `footer` or `page`; a link can set its own with `data-cta-location`, e.g. `pricing_package`, `pricing_hero`, `home_pricing`), `trial` (true when the link carries the free-trial promo code), `link_url` (without the query string), and for a package: `package` (its key) and `billing_interval` (`month` or `year`) |
+| `sign_up_click` | A click on any "Start for Free" link (`a[data-start-free]`) or any other link to the app's `/signup` | `method` (`start_free`, or `package` for a package's **Sign up** button on the pricing page), `cta_location` (`header`, `hero`, `cta_band`, `footer` or `page`; a link can set its own with `data-cta-location`, e.g. `pricing_package`, `pricing_hero`, `home_pricing`), `trial` (true when the link carries the free-trial promo code), `link_url` (without the query string), and for a package: `package` (its key) and `billing_interval` (`month` or `year`) |
+| `generate_lead` | The contact form was sent | `form` (`contact`), `topic` (if the form shows topics) |
 
-The event fires on the click, as the visitor leaves for the app; sign-ups completed in the app aren't seen here.
+The click is only interest. The finished steps are sent to the same GA4 property by the app's server (ADR-152 in hoa-autopilot): `sign_up`, `create_community`, `choose_plan`, `add_payment_info` and `purchase` (with the amount). They're joined to the visitor through Google's own `_ga` cookies, which the Google tag sets on the whole `communityautopilot.app` domain, so the web app's requests carry them. Leave the Google tag's cookie domain on its default (`auto`), or the app can't see them. Brevo emails that link to the site are credited through their utm_ tags like any campaign; ones that link into the app are counted by the app itself.
 
 To set it up:
 
 1. In Google Analytics, create a GA4 property and a **Web** data stream for `https://www.communityautopilot.app`. Copy its Measurement ID (`G-…`). Under Admin → Data collection, leave Google signals off (the privacy policy says the site doesn't advertise).
-2. In Google Tag Manager, create a **Web** container. Add a **Google tag** with that Measurement ID, triggered on **Initialization - All Pages**.
-3. For the sign-up event: under Variables, add **Data Layer Variables** `method`, `cta_location`, `trial`, `link_url`, `package` and `billing_interval`. Add a **Custom Event** trigger with event name `sign_up`. Add a **Google Analytics: GA4 Event** tag, Measurement ID as above, event name `sign_up`, with event parameters `method`, `cta_location`, `trial`, `link_url`, `package` and `billing_interval` from those variables, fired by that trigger. Submit (publish) the container.
-4. In Google Analytics, under Admin → Events, mark `sign_up` as a key event once it has shown up, and under Custom definitions add `cta_location`, `trial`, `package` and `billing_interval` as event-scoped dimensions to report on them.
-5. Copy the container ID (`GTM-…`) into `PUBLIC_GTM_ID` in Vercel (Production environment) and redeploy. Tag Manager's **Preview** mode against the live site shows the `sign_up` event when a "Start for Free" button is clicked.
+2. In the stream's **Configure tag settings**: under **Configure your domains**, add `communityautopilot.app` (contains), so www and the web app count as one site; under **List unwanted referrals**, add `checkout.stripe.com`, `billing.stripe.com`, `appleid.apple.com`, `accounts.google.com` and `facebook.com`, so coming back from paying or signing in doesn't start a new visit.
+3. In Google Tag Manager, create a **Web** container. Add a **Google tag** with that Measurement ID, triggered on **Initialization - All Pages**.
+4. For the site's events: under Variables, add **Data Layer Variables** `method`, `cta_location`, `trial`, `link_url`, `package`, `billing_interval`, `form` and `topic`. Add **Custom Event** triggers named `sign_up_click` and `generate_lead`. Add a **Google Analytics: GA4 Event** tag for each, Measurement ID as above, event name the same as the trigger, with those parameters, fired by its trigger. If an older tag sends `sign_up` on the click, delete it: `sign_up` now means a finished sign-up, sent by the app. Submit (publish) the container.
+5. In the stream, under **Measurement Protocol API secrets**, create a secret. Put the Measurement ID and the secret in the app's App Platform settings as `GA_MEASUREMENT_ID` and `GA_API_SECRET` (both components).
+6. In Google Analytics, under Admin → Events (once they've shown up), mark `create_community`, `purchase` and `generate_lead` as key events (and `sign_up` if wanted). Under Custom definitions add `cta_location`, `trial`, `package`, `billing_interval`, `method`, `topic` and `first_payment` as event-scoped dimensions to report on them. Payments come from Stripe with no visit attached, so session reports show their source as "(not set)": report `purchase` by **First user source / medium / campaign** (Reports → Acquisition → User acquisition, or an Exploration). Apple sign-ups don't send `sign_up`, so judge sign-ups by `create_community`.
+7. Copy the container ID (`GTM-…`) into `PUBLIC_GTM_ID` in Vercel (Production environment) and redeploy. Tag Manager's **Preview** mode against the live site shows `sign_up_click` when a "Start for Free" button is clicked; the app's events show in GA's Realtime report.
 
 ## Live prices on the pricing page
 

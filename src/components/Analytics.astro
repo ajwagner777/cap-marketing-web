@@ -4,11 +4,18 @@
  * PUBLIC_GTM_ID is set (Vercel production), so local builds and previews stay clean.
  *
  * Events pushed to the data layer (set up the matching triggers in Tag Manager):
- *   sign_up  — a click on a "Start for Free" / sign-up link to the app.
+ *   sign_up_click — a click on a "Start for Free" / sign-up link to the app.
  *              Parameters: method ("start_free", or "package" for a package's
  *              Sign up button on the pricing page), cta_location, trial (true
  *              when the link carries the free-trial promo code), link_url, and
  *              for a package: package (its key) and billing_interval (month/year).
+ *              The finished sign-up itself (sign_up, create_community, and later
+ *              add_payment_info and purchase) is sent to the same Google
+ *              Analytics property by the app's server, joined to this visit
+ *              through the _ga cookies, which Google sets on the whole
+ *              communityautopilot.app domain (README, "Google Analytics").
+ *   generate_lead — the contact form was sent. Parameters: form ("contact"),
+ *              topic (the topic picked, if the form shows topics).
  *
  * Tag Manager doesn't load at all when the browser sends Global Privacy Control,
  * as the privacy policy says.
@@ -46,7 +53,7 @@ const signupPrefix = `${site.appUrl}/signup`;
             : 'page');
         var pkg = a.getAttribute('data-package');
         var data = {
-          event: 'sign_up',
+          event: 'sign_up_click',
           method: pkg ? 'package' : 'start_free',
           cta_location: where,
           trial: /[?&]promo=/.test(href),

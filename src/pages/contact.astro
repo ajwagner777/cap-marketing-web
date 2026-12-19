@@ -307,6 +307,10 @@ const topics = [
       form.hidden = true;
       sent.hidden = false;
       sent.focus();
+      // A lead for Google Analytics (Analytics.astro). Only the topic: never
+      // the name, email or message. No data layer means no Tag Manager here.
+      const layer = (window as unknown as { dataLayer?: object[] }).dataLayer;
+      layer?.push({ event: "generate_lead", form: "contact", topic: topic || undefined });
     } catch {
       fail(
         `We couldn't send that. Email us at ${decodeEmail(form.dataset.mail ?? "")} instead.`,
