@@ -3,6 +3,7 @@ import Legal from "../layouts/Legal.astro";
 import Fill from "../components/Fill.astro";
 import { legal } from "../data/legal";
 import Email from "../components/Email.astro";
+import { subprocessors } from "../data/subprocessors";
 
 const toc = [
   { id: "summary", title: "The short version" },
@@ -25,63 +26,8 @@ const toc = [
   { id: "contact", title: "Contact us" },
 ];
 
-const providers = [
-  {
-    name: "Stripe",
-    what: "Card and bank payments. Owners pay into their community's own Stripe account; communities pay us for their subscription through Stripe too.",
-    data: "Name, email, billing address, payment details (entered directly with Stripe), amounts",
-  },
-  {
-    name: "Postmark",
-    what: "Sending email: sign-in links, notices, receipts, announcements and community email.",
-    data: "Name, email address, message content",
-  },
-  {
-    name: "Twilio",
-    what: "Sending text messages, for members who choose texts.",
-    data: "Mobile number, message content",
-  },
-  {
-    name: "Print and mail service",
-    what: "Printing and mailing letters, such as violation letters and dues notices.",
-    data: "Name, mailing address, letter content",
-  },
-  {
-    name: "DigitalOcean",
-    what: "Hosting the app and its data, and storing uploaded files (photos and documents) in private storage.",
-    data: "Everything stored in the app",
-  },
-  {
-    name: "Google Firebase",
-    what: "Delivering push notifications to the iPhone and Android apps (through Apple's push service on iPhone).",
-    data: "Device notification token, notification text",
-  },
-  {
-    name: "Apple, Google, Facebook",
-    what: "Signing in, only if you choose to sign in with one of them.",
-    data: "Your name, email and an account identifier from that service",
-  },
-  {
-    name: "Intuit QuickBooks Online",
-    what: "Accounting sync in both directions, only if your community connects its QuickBooks company.",
-    data: "Sent: owner names, property addresses, charges, payments and payouts. Read back: customers, and the invoices, payments and credit memos entered there for owners",
-  },
-  {
-    name: "PostHog",
-    what: "Understanding how the app and the phone apps are used, session recordings with what's on screen hidden, error reports and server logs, so we can fix problems and improve the service. See How we see the app being used.",
-    data: "Your account's internal identifier, your role, your community's identifier, name (as its staff entered it), plan, size and setup progress, general facts about your account (when it was opened, how many communities it belongs to, which sign-in options it uses, whether two-step sign-in is on, and the app and version you last used), the screens you open and actions you complete, masked session recordings, error reports, device and browser type, approximate location from your IP address, and server logs with email addresses and phone numbers removed",
-  },
-  {
-    name: "Vercel",
-    what: "Hosting this marketing website.",
-    data: "Standard web request data, such as IP address",
-  },
-  {
-    name: "Google Analytics and Tag Manager",
-    what: "Counting visits to this marketing website, which pages and buttons are used, and which visits and email campaigns lead to an account, a community and a payment. Not used to follow what you do in the app, and not in the phone apps. See This website and cookies.",
-    data: "Pages visited, clicks on sign-up buttons, that the contact form was sent (not what it says), a random browser identifier in a cookie, approximate location, device and browser type; from the app's server, that an account or community was created, a plan or card was first saved, or a payment was made, with its amount",
-  },
-];
+// The provider table reads the same list as the trust page's subprocessors (src/data/subprocessors.ts).
+const providers = subprocessors;
 ---
 
 <Legal
@@ -276,6 +222,10 @@ const providers = [
       asked, spotting abuse and keeping the audit trail.
     </li>
     <li>
+      To help the staff who set up a new community get started, with a welcome
+      and setup tips by email over its first few weeks.
+    </li>
+    <li>
       To answer support questions, and to find and fix problems and improve the
       service, including by looking at how the app is used (see{" "}
       <a href="#analytics">How we see the app being used</a>).
@@ -310,6 +260,13 @@ const providers = [
       <strong>Letters</strong> are printed and mailed for communities that send
       notices by post. They go to the mailing address on file, which owners can
       update themselves.
+    </li>
+    <li>
+      <strong>Setup emails from us:</strong> when you set up a new community as
+      a staff owner or admin, we send you a welcome and tips on getting it
+      running over its first few weeks, through Brevo. They're based on how far
+      the community's setup has got and which features it has. Every one has
+      an unsubscribe link, and members who aren't staff never get them.
     </li>
     <li>
       <strong>Some notices may still reach you</strong> by mail or email
@@ -454,7 +411,8 @@ const providers = [
   <p>
     These companies do part of the work of running Community Autopilot. Each
     gets only what it needs for its part, and handles it under its own terms and
-    privacy policy.
+    privacy policy. Our <a href="/trust/#subprocessors">trust page</a> also
+    says where each one handles it.
   </p>
   <div class="table-wrap">
     <table>
@@ -555,7 +513,9 @@ const providers = [
     for the website, the app and the phone apps; hashed passwords; uploaded
     files kept in private storage that's reached only through the app; access
     limited by role; the option to sign out other devices immediately; and an
-    audit trail of changes and sign-ins.
+    audit trail of changes and sign-ins. Our{" "}
+    <a href="/trust/">security and trust page</a> explains these in more
+    detail.
   </p>
   <p>
     No system is perfectly secure. If a breach affects your personal

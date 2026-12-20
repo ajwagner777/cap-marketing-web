@@ -49,7 +49,7 @@ Made by Cerulean Spheres LLC (Arizona, USA). The web app is at ${site.appUrl}. F
 - Violations: ${us.violations}.
 - Voting: ${us.voting}.
 - Letters by post: ${us.mail}.
-- Security: ${us.security}.
+- Security: ${us.security}. Hosting, encryption, access, independent testing and the subprocessor list: ${url('/trust/')}
 - Websites: ${us.website}.
 
 ## Prices

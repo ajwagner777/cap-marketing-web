@@ -1,0 +1,515 @@
+---
+/**
+ * Security and trust: how the service protects a community's records, the
+ * subprocessor list (src/data/subprocessors.ts, shared with the privacy
+ * policy), independent testing (src/data/trust.ts) and how to report a
+ * security problem. Every claim here was checked against the app's code
+ * (hoa-autopilot) in December 2026; keep it true when the app changes.
+ */
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Email from "../components/Email.astro";
+import Cta from "../components/Cta.astro";
+import { site } from "../data/site";
+import { legal } from "../data/legal";
+import { subprocessors, subprocessorsUpdated } from "../data/subprocessors";
+import { securityTests } from "../data/trust";
+
+const glance = [
+  {
+    icon: "shield",
+    title: "Each community's records are its own",
+    text: "Every record belongs to one community, and the app's database layer refuses a request that doesn't say which. One community can't see another's.",
+  },
+  {
+    icon: "card",
+    title: "We never see card numbers",
+    text: "Owners pay on Stripe's own pages. Stripe is certified PCI DSS Level 1, and the money goes to the community's own Stripe account.",
+  },
+  {
+    icon: "key",
+    title: "Strong sign-in",
+    text: "Passwords stored only as Argon2id hashes, and two-step sign-in with an authenticator app, passkey, text or email code.",
+  },
+  {
+    icon: "people",
+    title: "Access by role",
+    text: "Owners see their own home. Staff see what their role allows. Our own team steps in only to help, and it's recorded when they do.",
+  },
+  {
+    icon: "clipboard",
+    title: "Every change recorded",
+    text: "An audit trail keeps who changed what and when, every sign-in, and every attempt to do something without permission.",
+  },
+  {
+    icon: "globe",
+    title: "Stored in the United States",
+    text: "The app, its database and uploaded files are hosted with DigitalOcean in New York, reached only over encrypted connections.",
+  },
+];
+
+const toc = [
+  { id: "data", title: "Where your data lives" },
+  { id: "encryption", title: "Encryption" },
+  { id: "access", title: "Who can see what" },
+  { id: "sign-in", title: "Signing in" },
+  { id: "payments", title: "Payments" },
+  { id: "reliability", title: "Backups and keeping it running" },
+  { id: "building", title: "How we build and release" },
+  { id: "testing", title: "Independent security testing" },
+  { id: "subprocessors", title: "Subprocessors" },
+  { id: "your-data", title: "Your data, your call" },
+  { id: "report", title: "Report a security problem" },
+];
+
+const tests = securityTests.filter((t) => !t.hidden);
+const service = subprocessors.filter((s) => s.scope === "service");
+const website = subprocessors.filter((s) => s.scope === "website");
+const groups = [
+  { title: "The app and the phone apps", rows: service },
+  { title: "This website and our marketing", rows: website },
+];
+---
+
+<Base
+  title="Security and trust"
+  crumbs={[{ name: "Security and trust", path: "/trust/" }]}
+  description="How Community Autopilot protects an association's records, payments and members' details: hosting, encryption, access, sign-in, testing, and every company that handles your data."
+>
+  <section class="section">
+    <div class="wrap narrow">
+      <span class="eyebrow">Trust</span>
+      <h1>Security and trust</h1>
+      <p class="lede">
+        An association trusts us with its money, its records and its members'
+        details. This page says how we protect them, which other companies
+        handle them, and how to reach us about a security problem.
+      </p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <h2 class="glance-title">At a glance</h2>
+      <div class="grid three glance">
+        {glance.map((g) => (
+          <div class="card">
+            <div class="icon-chip">
+              <Icon name={g.icon} />
+            </div>
+            <h3>{g.title}</h3>
+            <p class="muted">{g.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap narrow trust">
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          {toc.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.title}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <h2 id="data">Where your data lives</h2>
+      <p>
+        The Community Autopilot app, its database and its background jobs run
+        on DigitalOcean in its New York data centers. Uploaded files, such as
+        documents, property photos and violation photos, are kept in private
+        storage there. Files are never public: the app hands them out only to
+        someone allowed to see them.
+      </p>
+      <p>
+        Our data is stored in {legal.dataLocation}. A few of the services
+        listed under <a href="#subprocessors">Subprocessors</a> handle some
+        information elsewhere, and the list says where.
+      </p>
+
+      <h2 id="encryption">Encryption</h2>
+      <ul>
+        <li>
+          <strong>In transit:</strong> the web app, the API and this website
+          are served only over HTTPS. The iPhone and Android apps only talk to
+          the app over HTTPS.
+        </li>
+        <li>
+          <strong>At rest:</strong> the database and file storage are encrypted
+          at rest by our hosting provider.
+        </li>
+        <li>
+          <strong>Extra encryption for secrets:</strong> two-step sign-in keys
+          and QuickBooks connection tokens are also encrypted by the app itself
+          (AES-256-GCM) before they're stored, so a copy of the database alone
+          can't use them.
+        </li>
+        <li>
+          <strong>Passwords</strong> are stored only as Argon2id hashes, which
+          can't be turned back into the password. Password reset links are
+          stored as hashes too, and each works once.
+        </li>
+      </ul>
+
+      <h2 id="access">Who can see what</h2>
+      <ul>
+        <li>
+          <strong>Communities are kept apart.</strong> Every record carries the
+          community it belongs to, and that can never change. Beyond the app's
+          own permission checks, the database layer refuses any request for
+          community records that doesn't name the community.
+        </li>
+        <li>
+          <strong>Roles decide the rest.</strong> Owners and residents see
+          their own home, account and what the community shares with them.
+          Staff owners, staff admins and add-on roles such as board and
+          committee members each see and do only what their role allows.
+          Board-only documents stay with the board.
+        </li>
+        <li>
+          <strong>Former owners</strong> keep read-only access to their own
+          records from the time they owned the home, and nothing after.
+        </li>
+        <li>
+          <strong>Our own team</strong> works in a community only to support
+          it, fix a problem or protect the service. When they do, it's marked
+          in our audit trail. Joining our team takes an emailed,
+          single-use invitation and a second sign-in step that isn't email.
+        </li>
+        <li>
+          <strong>Nothing is sold or used for ads.</strong> We don't sell
+          personal information or use a community's records to market to its
+          members.
+        </li>
+      </ul>
+
+      <h2 id="sign-in">Signing in</h2>
+      <ul>
+        <li>
+          <strong>Two-step sign-in</strong> with an authenticator app, a
+          passkey, a text or an email code, with ten recovery codes for a lost
+          phone. It can be required for everyone, or for staff only.
+        </li>
+        <li>
+          <strong>Sign in with Apple, Google or Facebook</strong> if you
+          prefer, and we never receive your password for those.
+        </li>
+        <li>
+          <strong>Guessing is limited.</strong> Password and code attempts are
+          capped. Past the limit they're refused, and an account under
+          repeated attack switches to a code sent by email.
+        </li>
+        <li>
+          <strong>Sessions you control.</strong> You can see every device
+          you're signed in on and sign any of them out. It takes effect at
+          once: every request checks the session still exists. The sign-in
+          cookie can't be read by scripts on the page.
+        </li>
+      </ul>
+
+      <h2 id="payments">Payments</h2>
+      <p>
+        Each community connects its own Stripe account. Owners enter card and
+        bank details on Stripe's own pages, so card numbers never pass through
+        our servers. Stripe is certified as a PCI DSS Level 1 service provider,
+        the highest level, and handles that part under its own{" "}
+        <a href="https://stripe.com/security" rel="noopener">security program</a>.
+        We keep only what owners and staff need to see: amounts, dates, status,
+        and the card brand and last four digits. The money goes from the owner
+        to the community's own Stripe account and on to its bank. We never hold
+        it and never take a cut.
+      </p>
+
+      <h2 id="reliability">Backups and keeping it running</h2>
+      <ul>
+        <li>
+          <strong>Backups:</strong> the database is backed up. When a community
+          leaves, its records are deleted within {legal.retentionAfterCancel},
+          and copies in backups within a further {legal.backupRetention}.
+        </li>
+        <li>
+          <strong>Safe releases:</strong> a new version goes live only after it
+          builds and passes its checks. If anything fails on the way, the
+          version already running keeps serving.
+        </li>
+        <li>
+          <strong>Monitoring:</strong> errors and slow requests are reported to
+          us as they happen, with email addresses and phone numbers removed,
+          and a health check alerts us when something stops working.
+        </li>
+        <li>
+          <strong>Charges and notices aren't repeated.</strong> Jobs that
+          charge a card or send email claim their work before they start, so a
+          restart doesn't run them again.
+        </li>
+      </ul>
+
+      <h2 id="building">How we build and release</h2>
+      <ul>
+        <li>
+          Every change is checked automatically before it can reach production:
+          type checks, the app's automated test suite of more than a thousand
+          tests, and a full build.
+        </li>
+        <li>
+          Changes to how the app works get a separate review focused on
+          finding bugs and security problems before they're released.
+        </li>
+        <li>
+          Software dependencies are locked: production installs exactly the
+          versions that were tested.
+        </li>
+        <li>
+          Secrets and keys live in our hosting provider's encrypted settings,
+          never in the code.
+        </li>
+      </ul>
+
+      <h2 id="testing">Independent security testing</h2>
+      <p>
+        Our own checks only go so far, so we're adding testing from the
+        outside. Each result appears here once it's done.
+      </p>
+      <div class="tests">
+        {tests.map((t) => (
+          <article class="test" id={`testing-${t.id}`}>
+            <div class="test-head">
+              <h3>{t.name}</h3>
+              <span class:list={["tag", t.status === "planned" && "attention"]}>
+                {t.status === "done" ? (t.date ?? "Done") : "Planned"}
+              </span>
+            </div>
+            <p class="muted">{t.what}</p>
+            {t.status === "done" ? (
+              <>
+                {t.by && (
+                  <p>
+                    <strong>By:</strong> {t.by}
+                  </p>
+                )}
+                {t.summary && <p>{t.summary}</p>}
+                {t.report && <p class="muted">{t.report}</p>}
+              </>
+            ) : (
+              <p>{t.planned}</p>
+            )}
+          </article>
+        ))}
+      </div>
+
+      <h2 id="subprocessors">Subprocessors</h2>
+      <p>
+        These companies do part of the work of running Community Autopilot. Each
+        gets only what it needs for its part. What each one receives is in our{" "}
+        <a href="/privacy/#providers">privacy policy</a>.
+      </p>
+      <p class="muted updated">Last changed {subprocessorsUpdated}.</p>
+      {groups.map((g) => (
+        <>
+          <h3>{g.title}</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Company</th>
+                  <th scope="col">What it does for us</th>
+                  <th scope="col">Where</th>
+                  <th scope="col">Used</th>
+                </tr>
+              </thead>
+              <tbody>
+                {g.rows.map((s) => (
+                  <tr>
+                    <td>{s.url ? <a href={s.url} rel="noopener">{s.name}</a> : s.name}</td>
+                    <td>{s.what.replace(/ See [^.]+\.$/, "")}</td>
+                    <td>{s.where}</td>
+                    <td>{s.when === "always" ? "Always" : `Only if ${s.onlyIf}`}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ))}
+
+      <h2 id="your-data">Your data, your call</h2>
+      <ul>
+        <li>
+          <strong>Take it with you:</strong> a community's staff owners can
+          download all of its records at any time, as plain spreadsheet files
+          with its uploaded files, from Settings.
+        </li>
+        <li>
+          <strong>Delete your account</strong> yourself whenever you like. Our{" "}
+          <a href="/data-deletion/">data deletion policy</a> says what's
+          removed and what the community keeps.
+        </li>
+        <li>
+          <strong>Your rights</strong> to see, correct or delete your
+          information are in our <a href="/privacy/#choices">privacy policy</a>.
+        </li>
+      </ul>
+
+      <h2 id="report">Report a security problem</h2>
+      <p>
+        If you think you've found a security problem in Community Autopilot,
+        please tell us at <Email address={site.email} /> with "Security" in the
+        subject, and what you found and how to see it. We'll confirm we got it,
+        keep you posted while we fix it, and credit you if you'd like.
+      </p>
+      <p>
+        Please don't look at, change or keep anyone else's information, don't
+        disrupt the service, and give us a reasonable time to fix the problem
+        before you tell anyone else.
+      </p>
+    </div>
+  </section>
+
+  <Cta
+    title="Questions about security?"
+    text="Ask us anything about how your community's information is handled, before you sign up or after."
+  />
+</Base>
+
+<style>
+  .glance-title {
+    margin-bottom: 1.5rem;
+  }
+  .glance p {
+    margin: 0;
+  }
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    padding: 1.25rem 1.5rem;
+    margin: 0 0 1rem;
+    font-size: 0.9625rem;
+  }
+  .toc h2 {
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 650;
+    margin: 0 0 0.6rem;
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: 1.4em;
+    columns: 2 16rem;
+    column-gap: 2rem;
+  }
+  .toc li {
+    padding: 0.15rem 0;
+    break-inside: avoid;
+  }
+  .toc a {
+    text-decoration: none;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+  .trust {
+    color: var(--ink-2);
+    max-width: 880px;
+  }
+  .trust > h2 {
+    font-size: clamp(1.375rem, 2.4vw, 1.625rem);
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin: 2.75rem 0 0.75rem;
+    scroll-margin-top: 5.5rem;
+  }
+  .trust h3 {
+    font-size: 1.0625rem;
+    color: var(--ink);
+    margin: 1.75rem 0 0.6rem;
+  }
+  .trust ul {
+    margin: 0 0 1em;
+    padding-left: 1.3em;
+  }
+  .trust li {
+    margin: 0.4rem 0;
+  }
+  .trust li::marker {
+    color: var(--muted);
+  }
+  .trust strong {
+    color: var(--ink);
+    font-weight: 650;
+  }
+  .updated {
+    font-size: 0.9375rem;
+  }
+  .tests {
+    display: grid;
+    gap: 1rem;
+    margin: 1.25rem 0 0;
+  }
+  .test {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    padding: 1.15rem 1.35rem;
+    scroll-margin-top: 5.5rem;
+  }
+  .test-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .test h3 {
+    margin: 0 0 0.35rem;
+  }
+  .test p {
+    margin: 0.35rem 0 0;
+  }
+  .table-wrap {
+    position: relative;
+    overflow-x: auto;
+    margin: 0 0 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-panel);
+    background: var(--surface);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.9375rem;
+  }
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  tr:last-child td {
+    border-bottom: 0;
+  }
+  th {
+    color: var(--ink);
+    font-weight: 650;
+    background: var(--surface-sunk);
+    font-size: 0.875rem;
+  }
+  td:first-child {
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  @media (max-width: 520px) {
+    td:first-child {
+      white-space: normal;
+    }
+  }
+</style>
