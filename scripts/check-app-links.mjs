@@ -4,8 +4,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const appUrl = (process.env.PUBLIC_APP_URL || 'https://web.communityautopilot.app').replace(/\/$/, '');
-const appHost = new URL(appUrl).host;
+// The live app, its sandbox (test copies), and any address set for this build.
+const appHosts = new Set(['https://web.communityautopilot.app', 'https://sandbox.communityautopilot.app', process.env.PUBLIC_APP_URL].filter(Boolean).map((u) => new URL(u).host));
 const bad = [];
 
 function walk(dir) {
@@ -23,7 +23,7 @@ function check(file) {
     if (!href) continue;
     let host;
     try { host = new URL(href.replace(/&amp;/g, '&')).host; } catch { continue; }
-    if (host !== appHost) continue;
+    if (!appHosts.has(host)) continue;
     const rel = tag.match(/\brel\s*=\s*["']([^"']*)["']/i)?.[1] ?? '';
     if (!rel.split(/\s+/).includes('nofollow')) bad.push(`${file}: ${tag}`);
   }
@@ -31,7 +31,7 @@ function check(file) {
 
 walk('dist');
 if (bad.length) {
-  console.error(`Links to the web app (${appHost}) need rel="nofollow":\n${bad.join('\n')}`);
+  console.error(`Links to the web app (${[...appHosts].join(', ')}) need rel="nofollow":\n${bad.join('\n')}`);
   process.exit(1);
 }
-console.log(`App links checked: every link to ${appHost} has rel="nofollow".`);
+console.log(`App links checked: every link to ${[...appHosts].join(', ')} has rel="nofollow".`);

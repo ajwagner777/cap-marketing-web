@@ -55,11 +55,18 @@ All optional. Set them in Vercel under Settings → Environment Variables.
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `CANONICAL_URL` | `https://www.communityautopilot.app` | Canonical URLs, Open Graph URLs, structured data, the sitemap, robots.txt and llms.txt. Leave it unset: the default is the host that answers without a redirect. (The old `SITE_URL` is ignored; Vercel's pointed at the apex, which redirects to www.) |
-| `PUBLIC_APP_URL` | `https://web.communityautopilot.app` | Where "Sign in" goes, and the API the contact form posts to |
+| `PUBLIC_SITE_ENV` | `production` (`sandbox` in Vercel previews) | `sandbox` makes a copy for testing (see [Previews and the sandbox](#previews-and-the-sandbox)) |
+| `PUBLIC_APP_URL` | `https://web.communityautopilot.app` (`https://sandbox.communityautopilot.app` in the sandbox) | Where "Sign in" goes, and the API the contact form posts to |
 | `PUBLIC_API_URL` | `PUBLIC_APP_URL` | Where the pricing page reads live prices (`/public/pricing`) |
 | `PUBLIC_CONTACT_EMAIL` | `hello@communityautopilot.com` | Shown on the site, and the contact form's fallback |
 | `PUBLIC_CONTACT_FORM_KEY` | none | The public key of a Website form in the app (see below) |
-| `PUBLIC_GTM_ID` | none | Google Tag Manager container ID (`GTM-XXXXXXX`), which runs Google Analytics (see below). Set it for Production only, so previews aren't counted |
+| `PUBLIC_GTM_ID` | none | Google Tag Manager container ID (`GTM-XXXXXXX`), which runs Google Analytics (see below). Set it for Production only; a sandbox copy ignores it |
+
+## Previews and the sandbox
+
+A Vercel preview is a full copy of the site, so it's treated as a test copy: its Sign in and Start for Free buttons lead to the app's sandbox (hoa-autopilot, `docs/sandbox.md`), it reads prices and store links from there, never loads Tag Manager, is marked `noindex`, and says "Test copy of this site" at the top of every page. There's nothing to set; Vercel says which build is a preview (`PUBLIC_VERCEL_ENV`). A test copy never uses the live app, even if `PUBLIC_APP_URL` or `PUBLIC_API_URL` is set to it for every environment. Until the sandbox is up, previews show the page without live prices.
+
+Anywhere else, `PUBLIC_SITE_ENV=sandbox` does the same, for example `PUBLIC_SITE_ENV=sandbox npm run dev`. To point a preview at the live app after all, set `PUBLIC_SITE_ENV` = `production` for **Preview** in Vercel.
 
 ## The contact form
 

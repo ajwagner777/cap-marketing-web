@@ -20,7 +20,9 @@ interface Props {
   /** Breadcrumb trail after Home, for the BreadcrumbList. */
   crumbs?: Crumb[];
 }
-const { title, description = site.description, image = '/og.png', noindex = false, schema = [], crumbs } = Astro.props;
+const { title, description = site.description, image = '/og.png', schema = [], crumbs } = Astro.props;
+// A copy for testing is never for search engines (src/data/site.ts).
+const noindex = Astro.props.noindex || !site.production;
 const fullTitle = Astro.props.fullTitle ?? (title ? `${title} | ${site.name}` : `${site.name}: HOA software for self-managed HOAs and condos`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -70,6 +72,7 @@ const ld = graph([...siteGraph(Astro.site!), ...(crumbs ? [breadcrumbs(crumbs, A
   <body>
     <Analytics part="body" />
     <a class="skip" href="#main">Skip to content</a>
+    {!site.production && <p class="site-env" role="note">Test copy of this site</p>}
     <Header />
     <main id="main">
       <slot />
@@ -79,5 +82,6 @@ const ld = graph([...siteGraph(Astro.site!), ...(crumbs ? [breadcrumbs(crumbs, A
 </html>
 <style is:global>
   .skip { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: var(--accent); color: var(--on-accent); padding: 0.6rem 1rem; border-radius: var(--r-control); }
+  .site-env { position: fixed; z-index: 60; top: 0; left: 50%; transform: translateX(-50%); margin: 0; padding: 0.1rem 0.75rem 0.2rem; border-radius: 0 0 8px 8px; background: #ffd54a; color: #2b2100; font-size: 0.8rem; font-weight: 650; white-space: nowrap; pointer-events: none; }
   .skip:focus { top: 0.75rem; color: var(--on-accent); }
 </style>
