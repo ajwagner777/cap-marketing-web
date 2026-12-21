@@ -50,7 +50,7 @@ const parent = f.partOf ? featureBySlug(f.partOf) : undefined;
       ) : (
         <div>
           <h2>Behind the scenes</h2>
-          <p class="muted">This one is for staff and the board. Owners see the results, not the setup.</p>
+          <p class="muted">{f.behindTheScenes ?? 'This one is for staff and the board. Owners see the results, not the setup.'}</p>
         </div>
       )}
     </div>

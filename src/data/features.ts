@@ -33,6 +33,8 @@ export interface Feature {
   partOf?: string;
   /** A free integration (free add-ons in the app, ADR-156): never priced, comes with every plan. */
   free?: boolean;
+  /** For a staff tool, what replaces the default "Behind the scenes" line. */
+  behindTheScenes?: string;
   related: string[];
 }
 
@@ -287,10 +289,11 @@ related: ['payments', 'quickbooks', 'properties'],
   summary: 'Slack, Microsoft Teams and Google Chat: each staff member gets the community events they care about where they already work. Free with every plan.',
   headline: 'Community news for the office, in Slack, Teams or Google Chat.',
   intro:
-    'Three free integrations, one for each chat app. Turn on the ones your board uses, and each staff member connects their own channel or chat and picks what they want to hear about: a new message from an owner, an owner request, a late payment, a booking. They come with every plan and are never billed.',
+    'Three free integrations, one for each chat app. Turn on the ones your board uses, and each staff member connects their own channel or chat and picks what they want to hear about: a new message from an owner, an owner request, an online payment or a failed autopay, a booking. They come with every plan and are never billed.',
   staff: [
     'Slack, Microsoft Teams and Google Chat, each turned on with one click by a staff owner',
-    'Add to Slack in a couple of clicks, or paste a webhook link from Teams or Google Chat',
+    'Connect Slack with Add to Slack or a webhook link, and Teams or Google Chat with a webhook link',
+    'Google Chat webhooks need a Google Workspace account; personal Gmail can\'t add them',
     'Each person picks their own events: the treasurer hears about payments, the manager about requests',
     'Only events for features you use and that your role can see, checked again before every message',
     'Each message says who and which home, with a button that opens it; never the text of a message',
@@ -298,6 +301,7 @@ related: ['payments', 'quickbooks', 'properties'],
   ],
   members: [],
   free: true,
+  behindTheScenes: 'This one is just for staff and the board, in their own chat apps. Owners don\'t see it.',
   related: ['messages', 'requests', 'payments'],
 },
 {

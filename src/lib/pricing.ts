@@ -108,8 +108,7 @@ export function isIntegration(f: { key: string; addOn?: boolean }) {
 export function isFreeIntegration(f: { key: string; addOn?: boolean; free?: boolean; monthly: number | null; yearly: number | null }) {
   if (!isIntegration(f)) return false;
   if (f.free) return true;
-  const zero = (n: number | null) => n === 0;
-  return (zero(f.monthly) || zero(f.yearly)) && (f.monthly ?? 0) === 0 && (f.yearly ?? 0) === 0;
+  return f.monthly === 0 && f.yearly === 0;
 }
 
 const FREE_WITH_EVERY_PLAN = 'Free with every plan';
@@ -353,7 +352,7 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
   <h3>${name}</h3>
   ${f.description ? `<p class="muted">${esc(freeDescription(f.description))}</p>` : ''}
   <p class="price">${FREE_WITH_EVERY_PLAN}</p>
-  <p class="small muted">Never billed, whatever your plan. A staff owner turns it on in the app.</p>
+  <p class="small muted">${f.free ? 'Never billed, whatever your plan. A staff owner turns it on in the app.' : 'Turn it on under Add-ons on the Plan page.'}</p>
   ${needs}
 </article>`;
       }
@@ -369,7 +368,7 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
     .join('\n');
   const integrationsSection = integrations.length
     ? `<h2 class="h3 sub" id="integrations">Integrations</h2>
-<p class="muted">Connections to other software you already use. An integration is never part of a package: add it to any package, or to features chosen one by one. ${integrations.some((f) => !isFreeIntegration(f)) ? 'A paid integration is billed on its own; turn it on under Add-ons on the Plan page. ' : ''}${integrations.some(isFreeIntegration) ? 'Free integrations come with every plan and are never billed.' : ''}</p>
+<p class="muted">Connections to other software you already use. An integration is never part of a package: add it to any package, or to features chosen one by one. ${integrations.some((f) => !isFreeIntegration(f)) ? 'A paid integration is billed on its own; turn it on under Add-ons on the Plan page. ' : ''}${integrations.some((f) => f.free) ? 'Free integrations come with every plan and are never billed.' : integrations.some(isFreeIntegration) ? 'Free integrations come with every plan.' : ''}</p>
 <div class="grid integrations">${integrationCards}</div>`
     : '';
 
