@@ -31,6 +31,8 @@ export interface Feature {
   shot2Alt?: string;
   /** Part of another feature (its slug): priced and turned on with it. */
   partOf?: string;
+  /** A free integration (free add-ons in the app, ADR-156): never priced, comes with every plan. */
+  free?: boolean;
   related: string[];
 }
 
@@ -276,6 +278,28 @@ related: ['payments', 'quickbooks', 'properties'],
           shotAlt: 'The office\'s Messages inbox with a conversation open.',
   related: ['encounters', 'announcements', 'email'],
   },
+{
+  slug: 'chat-integrations',
+  name: 'Chat integrations',
+  seoTitle: 'HOA notifications in Slack, Microsoft Teams and Google Chat',
+  icon: 'bell',
+  group: 'community',
+  summary: 'Slack, Microsoft Teams and Google Chat: each staff member gets the community events they care about where they already work. Free with every plan.',
+  headline: 'Community news for the office, in Slack, Teams or Google Chat.',
+  intro:
+    'Three free integrations, one for each chat app. Turn on the ones your board uses, and each staff member connects their own channel or chat and picks what they want to hear about: a new message from an owner, an owner request, a late payment, a booking. They come with every plan and are never billed.',
+  staff: [
+    'Slack, Microsoft Teams and Google Chat, each turned on with one click by a staff owner',
+    'Add to Slack in a couple of clicks, or paste a webhook link from Teams or Google Chat',
+    'Each person picks their own events: the treasurer hears about payments, the manager about requests',
+    'Only events for features you use and that your role can see, checked again before every message',
+    'Each message says who and which home, with a button that opens it; never the text of a message',
+    'A channel that stops working is turned off and its owner emailed, so nothing piles up unseen',
+  ],
+  members: [],
+  free: true,
+  related: ['messages', 'requests', 'payments'],
+},
 {
   slug: 'announcements',
     name: 'Announcements',

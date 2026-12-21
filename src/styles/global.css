@@ -173,6 +173,8 @@ main > section:first-child:not(.legal-page) .shot { background: var(--hero-frame
 }
 .tag.attention { background: var(--attention-tint); color: var(--attention); }
 .tag.success { background: var(--success-tint); color: var(--success); }
+/* A free integration (free add-on in the app, ADR-156). */
+.tag.free { background: var(--success-tint); color: var(--success); }
 
 .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
 .checks li { position: relative; padding-left: 1.75rem; color: var(--ink-2); }

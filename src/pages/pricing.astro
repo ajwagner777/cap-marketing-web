@@ -619,6 +619,10 @@ const offer = trialText(await buildTrial());
   #price-list :global(.integration h3) {
     margin: 0.5rem 0 0.25rem;
   }
+  #price-list :global(.integration.free .price) {
+    font-size: 1.375rem;
+    color: var(--success);
+  }
   #price-list :global(.price) {
     font-size: 1.75rem;
     font-weight: 700;

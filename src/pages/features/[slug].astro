@@ -23,6 +23,7 @@ const parent = f.partOf ? featureBySlug(f.partOf) : undefined;
       </div>
       <h1>{f.headline}</h1>
       <p class="lede">{f.intro}</p>
+      {f.free && <p class="part-of"><Icon name="check" size={18} /> <span>Free with every plan, never billed.</span></p>}
       {parent && <p class="part-of"><Icon name="check" size={18} /> <span>Comes with <a href={`/features/${parent.slug}/`}>{parent.name}</a>, at no extra cost.</span></p>}
       <div class="actions"><StartFree /><a class="button secondary" href="/pricing/">Pricing</a></div>
     </div>

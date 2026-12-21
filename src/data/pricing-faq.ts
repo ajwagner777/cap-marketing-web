@@ -23,6 +23,10 @@ export const pricingFaqs = [
     a: 'No. QuickBooks Online is an integration, and integrations are never part of a package. Add it to any package, or to features chosen one by one, from the Plan page. It has its own price per home, monthly or yearly, and needs Dues & assessments.',
   },
   {
+    q: 'Do the Slack, Microsoft Teams and Google Chat integrations cost extra?',
+    a: 'No. They\'re free with every plan and never billed. A staff owner turns on the ones your board uses, and each staff member connects their own channel or chat and picks the events they want.',
+  },
+  {
     q: 'Which emails and texts are charged?',
     a: 'Emails, texts and mailed letters the community sends, such as newsletters, reminders and violation letters. Sign-in emails and our own invoices aren\'t counted. Usage is billed on its own invoice after each month ends.',
   },

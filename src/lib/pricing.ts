@@ -15,8 +15,11 @@ export interface PublicPricing {
   asOf: string;
   /** `popular`: the one package marked "Most popular" under Platform → Prices (ADR-091 in the app). */
   packages: { key: string; name: string; description: string; featureKeys: string[]; monthly: number | null; yearly: number | null; popular?: boolean }[];
-  /** `addOn`: an integration, sold only by itself and never part of a package (ADR-128 in the app). */
-  features: { key: string; name: string; description: string; dependsOn: string[]; monthly: number | null; yearly: number | null; addOn?: boolean }[];
+  /**
+   * `addOn`: an integration, sold only by itself and never part of a package (ADR-128 in the app).
+   * `free`: a free add-on, never priced or billed, such as Slack, Microsoft Teams and Google Chat (ADR-156 in the app).
+   */
+  features: { key: string; name: string; description: string; dependsOn: string[]; monthly: number | null; yearly: number | null; addOn?: boolean; free?: boolean }[];
   /**
    * Hundredths of a cent per message. Letters by post are priced per letter
    * instead (ADR-094 in the app): `perPiece` says how, and `from` is a
@@ -66,10 +69,19 @@ function referralNote(p: PublicPricing) {
 export type Interval = 'month' | 'year';
 
 /** The app's feature keys that have a page here under another name. */
-const SLUG: Record<string, string> = { resale: 'closing-documents', chat: 'messages', contact_form: 'website-form' };
+const SLUG: Record<string, string> = {
+  resale: 'closing-documents',
+  chat: 'messages',
+  contact_form: 'website-form',
+  // Three integrations in the app, one page here.
+  slack: 'chat-integrations',
+  teams: 'chat-integrations',
+  google_chat: 'chat-integrations',
+};
 const SLUGS = new Set([
   'dues', 'payments', 'quickbooks', 'closing-documents', 'violations', 'properties', 'encounters', 'documents',
   'messages', 'announcements', 'email', 'voting', 'reservations', 'calendar', 'board', 'website-form', 'requests',
+  'chat-integrations',
 ]);
 const featureHref = (key: string) => {
   const slug = SLUG[key] ?? key;
@@ -87,6 +99,25 @@ const KNOWN_INTEGRATIONS = new Set(['quickbooks']);
 /** True for an integration: an add-on in the app, sold only by itself and never in a package. */
 export function isIntegration(f: { key: string; addOn?: boolean }) {
   return f.addOn ?? KNOWN_INTEGRATIONS.has(f.key);
+}
+
+/**
+ * An integration that costs nothing: a free add-on in the app, or one whose
+ * prices are set to $0. It reads "Free with every plan", never "Ask us".
+ */
+export function isFreeIntegration(f: { key: string; addOn?: boolean; free?: boolean; monthly: number | null; yearly: number | null }) {
+  if (!isIntegration(f)) return false;
+  if (f.free) return true;
+  const zero = (n: number | null) => n === 0;
+  return (zero(f.monthly) || zero(f.yearly)) && (f.monthly ?? 0) === 0 && (f.yearly ?? 0) === 0;
+}
+
+const FREE_WITH_EVERY_PLAN = 'Free with every plan';
+
+/** The app's descriptions open "A free integration: …"; the card's tag already says so. */
+function freeDescription(d: string) {
+  const rest = d.replace(/^A free integration:\s*/i, '');
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
 }
 
 /**
@@ -111,6 +142,7 @@ export function withoutIntegrationsInPackages(p: PublicPricing): PublicPricing {
 export function planPills(p: PublicPricing, key: string): string {
   const inPackages = sortPackages(p.packages).filter((x) => (x.monthly != null || x.yearly != null) && x.featureKeys.includes(key));
   const own = p.features.find((f) => f.key === key);
+  if (own && isFreeIntegration(own)) return `<span class="sr-only">Integration: </span><span class="tag plan free">${FREE_WITH_EVERY_PLAN}</span>`;
   if (own ? isIntegration(own) : KNOWN_INTEGRATIONS.has(key)) return `<span class="sr-only">Added to any plan: </span><span class="tag plan addon">Integration</span>`;
   if (!inPackages.length && !(own && (own.monthly != null || own.yearly != null))) return '';
   if (!inPackages.length) return `<span class="sr-only">Not in a package: </span><span class="tag plan addon">On its own</span>`;
@@ -280,7 +312,8 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
   // Features in more packages first, so the table reads as each package adding to the one before.
   const inCount = (k: string) => priced.filter((x) => x.featureKeys.includes(k)).length;
   // Integrations are never in a package, so they get their own section instead of a row of dashes.
-  const integrations = p.features.filter(isIntegration);
+  // Paid integrations first, then the free ones.
+  const integrations = [...p.features.filter((f) => isIntegration(f) && !isFreeIntegration(f)), ...p.features.filter(isFreeIntegration)];
   const features = p.features.filter((f) => !isIntegration(f)).map((f, i) => ({ f, i, n: inCount(f.key) })).sort((a, b) => b.n - a.n || a.i - b.i).map((e) => e.f);
 
   const pkgHeads = priced
@@ -314,6 +347,16 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
       const name = href ? `<a href="${href}">${esc(label(f.key))}</a>` : esc(label(f.key));
       const saving = savingText(f.monthly, f.yearly);
       const needs = f.dependsOn.length ? `<p class="muted small">Needs ${esc(f.dependsOn.map((d) => label(d)).join(', '))}.</p>` : '';
+      if (isFreeIntegration(f)) {
+        return `<article class="card integration free">
+  <span class="tag plan free">Free integration</span>
+  <h3>${name}</h3>
+  ${f.description ? `<p class="muted">${esc(freeDescription(f.description))}</p>` : ''}
+  <p class="price">${FREE_WITH_EVERY_PLAN}</p>
+  <p class="small muted">Never billed, whatever your plan. A staff owner turns it on in the app.</p>
+  ${needs}
+</article>`;
+      }
       return `<article class="card integration">
   <span class="tag plan addon">Integration</span>
   <h3>${name}</h3>
@@ -326,7 +369,7 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
     .join('\n');
   const integrationsSection = integrations.length
     ? `<h2 class="h3 sub" id="integrations">Integrations</h2>
-<p class="muted">Connections to other software you already use. An integration is an add-on, never part of a package: add it to any package, or to features chosen one by one, and pay for it on its own. Turn it on under Add-ons on the Plan page.</p>
+<p class="muted">Connections to other software you already use. An integration is never part of a package: add it to any package, or to features chosen one by one. ${integrations.some((f) => !isFreeIntegration(f)) ? 'A paid integration is billed on its own; turn it on under Add-ons on the Plan page. ' : ''}${integrations.some(isFreeIntegration) ? 'Free integrations come with every plan and are never billed.' : ''}</p>
 <div class="grid integrations">${integrationCards}</div>`
     : '';
 
