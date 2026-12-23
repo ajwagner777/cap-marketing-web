@@ -45,7 +45,7 @@ const parent = f.partOf ? featureBySlug(f.partOf) : undefined;
         <div>
           <h2>For owners</h2>
           <ul class="checks">{f.members.map((s) => <li>{s}</li>)}</ul>
-          <p class="fineprint">On the web, and in the member app for iPhone and Android.</p>
+          <p class="fineprint">{f.ownersOnWeb ? 'On the web.' : 'On the web, and in the member app for iPhone and Android.'}</p>
         </div>
       ) : (
         <div>
@@ -54,6 +54,14 @@ const parent = f.partOf ? featureBySlug(f.partOf) : undefined;
         </div>
       )}
     </div>
+    {(f.note || f.guide) && (
+      <div class="wrap">
+        <aside class="note" aria-label="Good to know">
+          {f.note && <p>{f.note}</p>}
+          {f.guide && <p><a href={`/guides/${f.guide.slug}/`}>{f.guide.text}</a></p>}
+        </aside>
+      </div>
+    )}
   </section>
 
   {f.shot2 && (
@@ -93,6 +101,9 @@ const parent = f.partOf ? featureBySlug(f.partOf) : undefined;
   .lists h2 { font-size: 1.5rem; margin-bottom: 1.25rem; }
   .lists .fineprint { margin-top: 1.25rem; }
   @media (max-width: 760px) { .lists { grid-template-columns: 1fr; } }
+  .note { margin-top: 2.5rem; border-left: 4px solid var(--accent); background: var(--accent-tint); padding: 1.1rem 1.35rem; border-radius: 0 var(--r-panel) var(--r-panel) 0; max-width: 48rem; }
+  .note p { margin: 0; color: var(--ink); }
+  .note p + p { margin-top: 0.6rem; font-weight: 600; }
   .second { margin-bottom: 1rem; }
   .related-title { font-size: 1.5rem; }
   .rel { text-decoration: none; color: var(--ink); }

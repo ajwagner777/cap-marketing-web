@@ -33,6 +33,12 @@ export interface Feature {
   partOf?: string;
   /** A free integration (free add-ons in the app, ADR-156): never priced, comes with every plan. */
   free?: boolean;
+  /** The owners' side isn't in the member app (or not in the released one), so the page says "On the web". */
+  ownersOnWeb?: boolean;
+  /** A line under the lists, for limits a board should know before relying on the feature. */
+  note?: string;
+  /** A guide that goes with it: its slug in src/content/guides and the link's words. */
+  guide?: { slug: string; text: string };
   /** For a staff tool, what replaces the default "Behind the scenes" line. */
   behindTheScenes?: string;
   related: string[];
@@ -63,10 +69,11 @@ export const features: Feature[] = [
     summary: 'Regular dues, special assessments and late fees, with a ledger and balance for every property.',
     headline: 'Dues that post themselves, and a ledger you can trust.',
     intro:
-      'Set the dues once, by unit and lot type. Each due date the charges post to every property\'s ledger, reminders go out, and late fees follow your rules. Special assessments split by voting share and run in installments.',
+      'Set the dues once, by unit and lot type. Each due date the charges post to every property\'s ledger, reminders go out, and late fees follow your rules. Condos can split the total by each unit\'s ownership interest from the declaration. Special assessments run in installments.',
     staff: [
       'Monthly, quarterly or yearly dues, with different amounts for units and lots',
-      'Special assessments split by share and paid in installments',
+      'A total split by each unit\'s ownership interest, to the cent, with a warning when the interests don\'t add up to 100%',
+      'Special assessments paid in monthly installments',
       'Late fees after a grace period, waived with a note when it\'s fair',
       'Enter a stack of checks quickly, each applied to the right property',
     'Void a bounced check and add the returned check fee in one step',
@@ -137,7 +144,7 @@ related: ['payments', 'quickbooks', 'properties'],
 {
   slug: 'closing-documents',
     name: 'Closing documents',
-      seoTitle: 'HOA resale certificates and estoppel requests',
+      seoTitle: 'HOA resale certificates and closing requests',
         icon: 'folder-key',
           group: 'money',
             summary: 'Title companies request resale certificates and balance statements on a public page.',
@@ -148,6 +155,7 @@ related: ['payments', 'quickbooks', 'properties'],
     'A public page for title companies, no account needed',
     'Requests assigned to the treasurer or staff, with due dates, flagged when the closing comes first',
     'Balance statements and resale certificates generated from the ledger',
+    'Florida estoppel certificates, with the 10-business-day date and the state\'s fee limits',
     'Lender questionnaires uploaded by the title company and filled in by you',
     'Your fees listed on the statement and collected at closing',
     'Every request logged for the owner in Encounters',
@@ -155,7 +163,7 @@ related: ['payments', 'quickbooks', 'properties'],
     members: [],
       shot: 'closing',
         shotAlt: 'Closing documents: open requests from title companies, their due dates and who has each one.',
-          related: ['documents', 'properties', 'dues'],
+          related: ['estoppel-certificates', 'documents', 'properties'],
   },
 {
   slug: 'violations',
@@ -189,15 +197,17 @@ related: ['payments', 'quickbooks', 'properties'],
 {
   slug: 'properties',
     name: 'Properties',
-      seoTitle: 'HOA property and owner records',
+      seoTitle: 'HOA lot and condo unit records, with owner history',
         icon: 'building',
           group: 'rules',
             summary: 'Every lot and unit, who owns it now, and who owned it before.',
               headline: 'Every home, every owner, and the whole history.',
                 intro:
-  'Bring the community in from a spreadsheet, checked before anything changes. Each property keeps its owners over time, their mailing addresses, photos, shared documents and voting share. Record a sale and the new owners take over while the old ones keep read-only access to their time.',
+  'Bring the community in from a spreadsheet, checked before anything changes. Each property keeps its owners over time, their mailing addresses, photos, shared documents, voting share and ownership interest. Condo units have a building, floor, stack and number. Record a sale and the new owners take over while the old ones keep read-only access to their time.',
     staff: [
       'Import lots, units and owners from Excel or CSV, with problems flagged first',
+      'Condo units by building, floor, stack and unit number, and a list you can view one building at a time',
+      'Ownership interest for splitting dues, kept apart from the voting share, as many declarations set them separately',
       'Record a sale in one step; past owners keep a read-only view of their years',
       'Mailing addresses for owners who live elsewhere, set by the owner themselves',
       'Photos of each property, with owners\' photos waiting for your approval',
@@ -248,7 +258,7 @@ related: ['payments', 'quickbooks', 'properties'],
     staff: [
       'Folders for everyone, for the board only, or for staff only',
       'Board-only documents open to whoever holds a board seat today, and to one committee if you choose',
-      'Florida records folders, laid out from the statutes for HOAs and condos, offered to Florida communities',
+      'Florida records folders for HOAs and condos, and for condos with 25 or more units a list of what\'s posted, missing or late',
       'Every version kept when you upload a new one',
       'New and Updated labels so members notice what changed',
       'Previews for PDFs, images and spreadsheets',
@@ -257,7 +267,7 @@ related: ['payments', 'quickbooks', 'properties'],
       members: ['Search inside every document, preview it in the page, and download it'],
         shot: 'documents',
           shotAlt: 'The document library: folders on the left, documents with their versions and dates.',
-            related: ['closing-documents', 'announcements', 'voting'],
+            related: ['florida-records', 'closing-documents', 'announcements'],
   },
 {
   slug: 'messages',
@@ -560,6 +570,62 @@ related: ['payments', 'quickbooks', 'properties'],
       'Their past requests and decisions, any time',
     ],
     related: ['violations', 'properties', 'board'],
+  },
+  {
+    slug: 'estoppel-certificates',
+    name: 'Florida estoppel certificates',
+    seoTitle: 'Florida estoppel certificate software for condos and HOAs',
+    icon: 'certificate',
+    group: 'money',
+    partOf: 'closing-documents',
+    summary: 'Estoppel certificates drafted from the ledger, due in 10 business days, with fees inside the state\'s limits.',
+    headline: 'Estoppel certificates, out the door in time to charge for them.',
+    intro:
+      'In Florida an association has 10 business days to send an estoppel certificate, and a late one is free. Title companies ask on your public closing page, and the draft fills in from the ledger: what\'s owed, what\'s coming due and the fee. You check the answers, make the PDF and send it. It works for condominiums (section 718.116) and homeowners\' associations (section 720.30851).',
+    staff: [
+      'A request queue with the 10-business-day date on each one, and the rush date when it\'s asked for',
+      'What\'s owed today, late fees still to come and installments due later, listed from the ledger',
+      'Your standing answers filled in, such as board approval of sales and the insurance contact',
+      'Standard, rush and delinquent fees held to the state\'s limits, and no fee when it\'s late or nothing in writing allows one',
+      'Sent on the day it\'s dated, and prepared again if a payment changes the ledger first',
+      'Amended certificates free of charge, with a new 30 days',
+    ],
+    members: [],
+    behindTheScenes: 'Staff prepare certificates on the web. The title company gets the certificate by email, and needs no account.',
+    note: 'The association is held to what a certificate says, so someone who knows the account should read each one before it goes. Fee limits are the ones the state set in 2022; it adjusts them every five years.',
+    guide: { slug: 'florida-condo-website-requirements', text: 'What a Florida condo board has to do, and by when' },
+    related: ['closing-documents', 'dues', 'florida-records'],
+  },
+  {
+    slug: 'florida-records',
+    name: 'Florida condo records',
+    seoTitle: 'Florida condo website and official records software',
+    icon: 'archive',
+    group: 'rules',
+    partOf: 'documents',
+    summary: 'The 18 kinds of records a Florida condo with 25 or more units has to post, with what\'s missing and what\'s late.',
+    headline: 'Know what\'s posted, what\'s missing and what\'s late.',
+    intro:
+      'Since January 1, 2026, Florida condominiums with 25 or more units have to post 18 kinds of records where owners can sign in and read them (section 718.111(12)(g)). This list tracks each one, works out when it\'s due, and has a person check every file for private details before any owner can open it.',
+    staff: [
+      'All 18 kinds on one page: posted, missing, due soon or late',
+      'Dates worked out for meeting notices, minutes, recordings and director certifications',
+      'One email when a record is due within a week, and one if it\'s late',
+      'Every file held for staff only until someone has checked it, new versions too',
+      'Card, account, phone and Social Security numbers pointed out for you, along with hidden text and comments',
+      'Cover words up and save a copy with nothing left underneath',
+      'A list of contracts and bids that owners can read, with bids held back until bidding closes',
+      'A record of when each version was posted and who checked it',
+    ],
+    members: [
+      'One page with every record that\'s posted, by kind',
+      'Read it in the page or download it',
+      'The list of contracts in force and recent bids',
+    ],
+    ownersOnWeb: true,
+    note: 'This is a working list to help a board keep up, not legal advice, and it can\'t promise that an association meets the law. Pointing out private details is a help, not a guarantee: go through every page yourself, and check what matters with the association\'s attorney.',
+    guide: { slug: 'florida-condo-website-requirements', text: 'Read the guide to Florida\'s condo website law' },
+    related: ['documents', 'estoppel-certificates', 'board'],
   },
 ];
 

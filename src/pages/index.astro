@@ -34,6 +34,28 @@ const sections: { key: GroupKey; shot: string; alt: string; title: string }[] =
       title: "A community that votes, books and talks in one place.",
     },
   ];
+
+/** What condo associations look for first. */
+const condoCards = [
+  {
+    icon: "building",
+    title: "Dues by ownership interest",
+    text: "Enter each unit's percentage from the declaration, and a total splits to the cent. Votes keep their own share.",
+    href: "/features/dues/",
+  },
+  {
+    icon: "archive",
+    title: "Florida condo records",
+    text: "The 18 kinds of records owners have to be able to see, with what's missing, what's late and a check for private details.",
+    href: "/features/florida-records/",
+  },
+  {
+    icon: "certificate",
+    title: "Florida estoppel certificates",
+    text: "Drafted from the ledger, with the 10-business-day date and the state's fee limits built in.",
+    href: "/features/estoppel-certificates/",
+  },
+];
 ---
 
 <Base
@@ -233,6 +255,38 @@ const sections: { key: GroupKey; shot: string; alt: string; title: string }[] =
     </div>
   </section>
 
+  <section class="section condos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">For condo associations</span>
+        <h2>Built for buildings, not only for lots.</h2>
+        <p class="lede">
+          Units with a building, floor and number. Dues split the way your
+          declaration says. And for Florida condos, the records and
+          certificates state law asks a small board to keep up with.
+        </p>
+      </div>
+      <div class="grid three">
+        {condoCards.map((c) => (
+          <a class="card condo-card" href={c.href}>
+            <div class="icon-chip">
+              <Icon name={c.icon} />
+            </div>
+            <h3>{c.title}</h3>
+            <p class="muted">{c.text}</p>
+          </a>
+        ))}
+      </div>
+      <p class="condo-guide">
+        On the board of a Florida condo with 25 or more units?{" "}
+        <a href="/guides/florida-condo-website-requirements/">
+          Read our guide to the state's website law
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+
   <section class="section apps-teaser">
     <div class="wrap">
       <div class="card apps-card">
@@ -371,6 +425,22 @@ const sections: { key: GroupKey; shot: string; alt: string; title: string }[] =
       width: min(78%, 280px);
       margin: 0 auto;
     }
+  }
+
+  .condo-card {
+    text-decoration: none;
+    color: var(--ink);
+    height: 100%;
+  }
+  .condo-card:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .condo-card p {
+    margin: 0;
+  }
+  .condo-guide {
+    margin: 1.75rem 0 0;
   }
 
   .outcomes .card {

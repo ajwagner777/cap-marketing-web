@@ -4,6 +4,7 @@ description: What a self-managed HOA's public website should show, what to keep 
 answer: An HOA's public website should show what a buyer, neighbor or owner needs without signing in, such as the governing documents and rules, upcoming events, the current board, recent news and a way to reach the association. Keep balances, owner lists and anything personal behind a sign-in, and have the site update itself so it never shows last year's board.
 label: Running the community
 published: 2026-12-11
+updated: 2026-12-23
 features: [website-form, documents, calendar, board]
 ---
 Most HOA websites were built by a volunteer years ago and haven't changed since: last year's board, a pool schedule from 2023, and a link to a PDF that no longer opens. A website out of date does more harm than no website at all, because owners and buyers believe it. This guide covers what belongs on the public site, what doesn't, and how to keep it current without a webmaster. It's written for any HOA, with notes on how it works in Community Autopilot.
@@ -20,7 +21,7 @@ Your community needs two places online, and they have different jobs.
 
 If you're not sure where something goes, ask whether you'd hand it to a stranger at the mailbox. If you would, it can go on the public site. If you wouldn't, keep it behind a sign-in.
 
-> Some states require larger associations to post certain records online for owners in a protected, owners-only area. Florida, for example, requires it of HOAs with 100 or more parcels in [section 720.303](https://www.flsenate.gov/Laws/Statutes/2025/720.303) of its statutes. Those records belong in the owners' portal, not on the public page. Check your own state's rules, or ask the association's attorney.
+> Some states require larger associations to post certain records online for owners in a protected, owners-only area. Florida, for example, requires it of HOAs with 100 or more parcels in [section 720.303](https://www.flsenate.gov/Laws/Statutes/2025/720.303) of its statutes. Since January 2026 it also requires it of condominiums with 25 or more units: see our [guide to Florida's condo website law](/guides/florida-condo-website-requirements/). Those records belong in the owners' portal, not on the public page. Check your own state's rules, or ask the association's attorney.
 
 ## What to put on the public website
 
