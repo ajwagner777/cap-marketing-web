@@ -68,7 +68,7 @@ Board meetings need the longer 14 days when the board will consider a special as
 This is the part boards miss. Posting the wrong thing to every owner is a breach of its own, and you can't take it back once someone has downloaded it. If a record has any of these in it, the association has to cover it up **before** posting (sections 718.111(12)(c)5 and (g)3):
 
 - Social Security, driver's license and credit card numbers;
-- owners' email addresses, phone numbers and other personal details, apart from names, unit numbers, and property and mailing addresses;
+- email addresses, phone and fax numbers, emergency contacts and other personal details of anyone, owner or not. Names, unit numbers, and property and mailing addresses can stay;
 - medical records;
 - personnel records of the association's or manager's employees;
 - anything gathered to approve a sale or a lease;
@@ -120,19 +120,24 @@ The website is the newest job, not the only one. These are the ones small boards
 
 | What | When | Where it says so |
 | --- | --- | --- |
-| **Estoppel certificate** when a unit is sold or refinanced | Within 10 business days of the request, or you can't charge for it. The fee needs a written board resolution or management contract. The most you can charge is $299, plus $119 for a rush within 3 business days and $179 if the owner is behind ([2022 amounts](https://natlawreview.com/article/increase-fees-charged-estoppel-certificates), adjusted every five years, so next in 2027) | 718.116(8) |
-| **Structural integrity reserve study** for buildings of three or more habitable stories | Every 10 years. For associations that existed by July 1, 2022 and are run by their owners, the first was due by December 31, 2025. If your milestone inspection is due by December 31, 2026, you can do both together, but no later than that day | 718.112(2)(g) |
+| **Estoppel certificate** when a unit is sold or refinanced | Within 10 business days of the request, or you can't charge for it. The fee needs a written board resolution or management contract. The statute sets the most you can charge at $250, plus $100 for a rush within 3 business days and $150 if the owner is behind, and has the state adjust those every five years. [Since July 2022](https://natlawreview.com/article/increase-fees-charged-estoppel-certificates) they're $299, $119 and $179. The next change is due in 2027 | 718.116(8) |
+| **Structural integrity reserve study** for buildings of three or more habitable stories | Every 10 years. For associations that existed by July 1, 2022 and are run by their owners, the first was due by December 31, 2025. If your milestone inspection is due by December 31, 2026, you can do both together, but no later than that day. If you've just had a milestone inspection, you may be able to delay the study by up to two budget years: ask your attorney | 718.112(2)(g) |
 | **Tell owners about the study** | Within 45 days of receiving it, and tell the state too | 718.112(2)(g) |
-| **Milestone inspection** for the same buildings | By December 31 of the year the building turns 30, or 25 where the local agency says so, then every 10 years. Older buildings had earlier dates, which have passed. Send owners the inspector's summary within 45 days | [553.899](https://www.flsenate.gov/Laws/Statutes/2026/553.899), 718.112(2)(h) |
+| **Milestone inspection** for the same buildings | By December 31 of the year the building turns 30, or 25 where the local agency says so, then every 10 years. Older buildings had earlier dates, which have passed. Send owners the inspector's summary within 45 days, and post the full report and the summary on the website | [553.899](https://www.flsenate.gov/Laws/Statutes/2026/553.899), 718.112(2)(h) |
 | **Director certification** and a 4-hour course | Within a year before joining the board or 90 days after, good for 7 years without a break. Then an hour of continuing education every year. A director who misses it is suspended until they file | 718.112(2)(d)5.b |
 | **Annual budget** | Adopted at least 14 days before the fiscal year starts | 718.112(2)(f) |
-| **Annual financial report** | Prepared within 90 days of year end. To owners within 21 days after that, and no later than 180 days after year end. Under $150,000 a year in revenue, a report of cash in and out is enough | 718.111(13) |
+| **Annual financial report** | Prepared within 90 days of year end, or by the date in your bylaws. Within 21 days after that, and no later than 180 days after year end, owners get the report or a notice of how to ask for a free copy. Under $150,000 a year in revenue, a report of cash in and out is enough | 718.111(13) |
 | **Board meetings** | At least once a quarter with more than 10 units, with time for owners' questions at four meetings a year | 718.112(2)(c) |
-| **Online account with the state** | Required since October 1, 2025. Tell the state within 30 days when your contact details change | 718.501(3) |
+| **Online account with the state** | Required since October 1, 2025. The state can require you to update your contact details within 30 days of a change | 718.501(3) |
 
 ## Where Community Autopilot helps
 
-*In Community Autopilot:* the [Florida records list](/features/florida-records/) comes with the document library. It shows all 18 kinds of records as posted, missing, due soon or late, works out the dates for meetings, minutes and director certifications, and emails staff when something is nearly due. Nobody but staff can open a record until someone has checked that exact file for private details, and a covered-up copy has nothing left under the boxes. Owners sign in and find what's posted on one page. For owner meetings, post the notice as a pinned announcement too, so it's the first thing owners see.
+*In Community Autopilot:* the [Florida records list](/features/florida-records/) comes with the document library. It shows all 18 kinds of records as posted, missing, due soon or late, works out the dates for meetings, minutes and director certifications, and emails staff when something is nearly due. Nobody but staff can open a record until someone has checked that exact file for private details, and a covered-up copy has nothing left under the boxes. Owners sign in and find what's posted on one page.
+
+Against the four points above, it gives you the first two: a signed-in area the public can't open, and an account for every owner you invite. The other two need a step from you:
+
+- **Owner meeting notices.** There's no page labeled "Notices" yet. Until there is, post each owner meeting's notice as a pinned announcement, with the meeting and its date in the title, and keep it pinned until the meeting. It shows on every owner's home page, on the web and in the app. Ask your attorney whether that meets the front-page rule for you.
+- **Who takes estoppel requests.** Put that person's name and a street or email address on your association's website yourself. The contact email on your closing documents page is a good one to use.
 
 [Estoppel certificates](/features/estoppel-certificates/) are drafted from the ledger, with the 10-day date and the state's fee limits built in. Dues can be [split by each unit's ownership interest](/features/dues/) from the declaration.
 
