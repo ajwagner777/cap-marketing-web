@@ -118,7 +118,20 @@ const providers = subprocessors;
       <strong>Properties and owners:</strong> property addresses, lot or unit
       numbers, owners and residents, mailing addresses, ownership dates and
       property photos. Photos owners add wait for staff approval before others
-      see them.
+      see them. A community can also record each home's parking, storage, keys
+      and fobs, including who has each key.
+    </li>
+    <li>
+      <strong>Leases and tenants:</strong> when a community keeps track of
+      rentals, the names of the people who live in a rented home and whether
+      any are under 18, their email address and phone number if given, the
+      lease dates, the lease and other files the owner or staff add, and the
+      community's answer. The owner or staff enter this. Tenants don't need an
+      account for it, and we don't email them about it.
+    </li>
+    <li>
+      <strong>Insurance:</strong> the association's policies and their agents,
+      and vendors' certificates of insurance.
     </li>
     <li>
       <strong>Dues and charges:</strong> assessments, fees, balances, invoices,
@@ -380,6 +393,11 @@ const providers = subprocessors;
       or vote results.
     </li>
     <li>
+      <strong>Leases</strong> and their files are open to staff and to the
+      owners who sent them. After a sale, the new owner sees who rents the home
+      and the dates, but not the earlier owner's files.
+    </li>
+    <li>
       <strong>Former owners</strong> keep read-only access to records from the
       time they owned their home, such as their own payments and letters. They
       don't see what happens after they sell.
@@ -561,7 +579,9 @@ const providers = subprocessors;
     You must be at least <Fill v={legal.minimumAge} /> to have an account, and
     we don't knowingly collect personal information from children under that
     age. If you believe a child has given us personal information, write to us
-    and we'll delete it.
+    and we'll delete it. The one exception is a lease: the owner or staff may
+    list someone under 18 who lives in a rented home, as part of the
+    community's own records.
   </p>
 
   <h2 id="location">Where data is stored</h2>

@@ -4,7 +4,7 @@ description: What a Florida condo association with 25 or more units must post fo
 answer: Since January 1, 2026, a Florida condo association with 25 or more units and no timeshares must post 18 kinds of records on a website or app its owners sign in to, most within 30 days. The limit used to be 150 units. A self-managed board can catch up in stages, starting with the declaration, bylaws, rules and budget.
 label: Florida condos
 published: 2026-12-23
-features: [florida-records, estoppel-certificates, documents, dues]
+features: [florida-records, estoppel-certificates, reserves, insurance]
 ---
 
 If you're on the board of a small Florida condominium, you may have just found out that your association needs a website. For years the rule only covered condos with 150 or more units. On January 1, 2026 the line moved to 25, and many self-managed condo associations (COAs) that had never needed one were suddenly covered.
@@ -134,12 +134,13 @@ The website is the newest job, not the only one. These are the ones small boards
 
 *In Community Autopilot:* the [Florida records list](/features/florida-records/) comes with the document library. It shows all 18 kinds of records as posted, missing, due soon or late, works out the dates for meetings, minutes and director certifications, and emails staff when something is nearly due. Nobody but staff can open a record until someone has checked that exact file for private details, and a covered-up copy has nothing left under the boxes. Owners sign in and find what's posted on one page.
 
-Against the four points above, it gives you the first two: a signed-in area the public can't open, and an account for every owner you invite. The other two need a step from you:
+Against the four points above:
 
-- **Owner meeting notices.** There's no page labeled "Notices" yet. Until there is, post each owner meeting's notice as a pinned announcement, with the meeting and its date in the title, and keep it pinned until the meeting. It shows on every owner's home page, on the web and in the app. Ask your attorney whether that meets the front-page rule for you.
-- **Who takes estoppel requests.** Put that person's name and a street or email address on your association's website yourself. The contact email on your closing documents page is a good one to use.
+- **A protected area and a way in.** Owners sign in to an area the public can't open, with an account for everyone you invite.
+- **Owner meeting notices.** Once you share a meeting's notice, it's under "Notices" on every owner's home page on the web until the meeting is over. If the association's official website is somewhere else, post owner meeting notices on its front page too.
+- **Who takes estoppel requests.** You fill in the person or company and their address. It shows on your page for title companies, and on your own website if you use our links block there. If you don't, add it to your website yourself.
 
-[Estoppel certificates](/features/estoppel-certificates/) are drafted from the ledger, with the 10-day date and the state's fee limits built in. Dues can be [split by each unit's ownership interest](/features/dues/) from the declaration.
+[Estoppel certificates](/features/estoppel-certificates/) are drafted from the ledger, with the 10-day date and the state's fee limits built in. Dues can be [split by each unit's ownership interest](/features/dues/) from the declaration. [Reserves](/features/reserves/) keep structural items apart and show when the next study is due, and [insurance records](/features/insurance/) remind you before a policy ends.
 
 It's a working list that helps a board keep up. It can't promise that your association meets the law: only the board, with its attorney, can decide that.
 
