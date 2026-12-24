@@ -111,6 +111,26 @@ export function isFreeIntegration(f: { key: string; addOn?: boolean; free?: bool
   return f.monthly === 0 && f.yearly === 0;
 }
 
+/**
+ * Each brand's own logo file, unaltered, from its own website (public/integrations/).
+ * QuickBooks doesn't allow its round symbol by itself, so it gets the full logo,
+ * in Intuit's black or white lettering to suit the theme.
+ */
+const INTEGRATION_LOGOS: Record<string, { file: string; dark?: string; width: number; height: number }> = {
+  quickbooks: { file: 'quickbooks', dark: 'quickbooks-dark', width: 138, height: 36 },
+  slack: { file: 'slack', width: 36, height: 36 },
+  teams: { file: 'microsoft-teams', width: 40, height: 40 },
+  google_chat: { file: 'google-chat', width: 40, height: 40 },
+};
+
+/** An integration's logo, or '' for one without a file yet. The name follows as text, so the picture has no alt. */
+function integrationLogo(key: string) {
+  const l = INTEGRATION_LOGOS[key];
+  if (!l) return '';
+  const img = (file: string, cls = '') => `<img${cls} src="/integrations/${file}.svg" alt="" width="${l.width}" height="${l.height}" />`;
+  return `<span class="integration-logo${l.dark ? ' has-dark' : ''}">${l.dark ? img(l.file, ' class="theme-light"') + img(l.dark, ' class="theme-dark"') : img(l.file)}</span>`;
+}
+
 const FREE_WITH_EVERY_PLAN = 'Free with every plan';
 
 /** The app's descriptions open "A free integration: …"; the card's tag already says so. */
@@ -348,16 +368,16 @@ export function renderPricing(p: PublicPricing, to: SignupTarget, homes = EXAMPL
       const needs = f.dependsOn.length ? `<p class="muted small">Needs ${esc(f.dependsOn.map((d) => label(d)).join(', '))}.</p>` : '';
       if (isFreeIntegration(f)) {
         return `<article class="card integration free">
-  <span class="tag plan free">Free integration</span>
+  <div class="integration-head">${integrationLogo(f.key)}<span class="tag plan free">Free integration</span></div>
   <h3>${name}</h3>
   ${f.description ? `<p class="muted">${esc(freeDescription(f.description))}</p>` : ''}
   <p class="price">${FREE_WITH_EVERY_PLAN}</p>
-  <p class="small muted">${f.free ? 'Never billed, whatever your plan. A staff owner turns it on in the app.' : 'Turn it on under Add-ons on the Plan page.'}</p>
+  ${f.free ? '' : '<p class="small muted">Turn it on under Add-ons on the Plan page.</p>'}
   ${needs}
 </article>`;
       }
       return `<article class="card integration">
-  <span class="tag plan addon">Integration</span>
+  <div class="integration-head">${integrationLogo(f.key)}<span class="tag plan addon">Integration</span></div>
   <h3>${name}</h3>
   ${f.description ? `<p class="muted">${esc(f.description)}</p>` : ''}
   <p class="price">${both(perHome(f.monthly, 'month'), perHome(f.yearly, 'year'))}</p>
