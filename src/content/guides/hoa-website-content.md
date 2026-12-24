@@ -6,6 +6,12 @@ label: Running the community
 published: 2026-12-11
 updated: 2026-12-23
 features: [website-form, documents, calendar, board]
+cover:
+  image: ../../assets/guides/hoa-website-content.jpg
+  position: center
+  photographer: Hoyt Roberson
+  source: https://unsplash.com/photos/a-row-of-houses-in-a-residential-neighborhood-g-3QKFrP15Y
+  license: Unsplash License (https://unsplash.com/license)
 ---
 Most HOA websites were built by a volunteer years ago and haven't changed since: last year's board, a pool schedule from 2023, and a link to a PDF that no longer opens. A website out of date does more harm than no website at all, because owners and buyers believe it. This guide covers what belongs on the public site, what doesn't, and how to keep it current without a webmaster. It's written for any HOA, with notes on how it works in Community Autopilot.
 

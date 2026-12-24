@@ -6,6 +6,12 @@ label: Choosing software
 published: 2026-11-25
 updated: 2026-12-11
 features: [dues, payments, violations, voting]
+cover:
+  image: ../../assets/guides/best-self-managed-hoa-software.jpg
+  position: center 65%
+  photographer: Andrew Neel
+  source: https://unsplash.com/photos/macbook-pro-white-ceramic-mugand-black-smartphone-on-table-cckf4TsHAuw
+  license: Unsplash License (https://unsplash.com/license)
 ---
 
 We make Community Autopilot, so read this with that in mind. We've tried to be fair: every fact about another product comes from its own website, read on December 8, 2026, and each section says who that product suits better than ours. Prices change, so check each site before you decide.

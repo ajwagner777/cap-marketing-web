@@ -23,6 +23,7 @@ npm run preview    # serve dist/
 | Colors, type, dark mode | `src/styles/global.css`, matching the app's `apps/web/src/ui/tokens.css` |
 | App screenshots | `src/assets/app/<name>-light.webp` and `-dark.webp`, plus `-focus-` crops without the sidebar |
 | Phone screenshots | `src/assets/phone/` |
+| Guide cover photos | `src/assets/guides/`, 2000 px wide; the photographer, source page and license are in each guide's front matter (`cover`) |
 | Social preview image | `public/og.png` (1200×630) |
 | Privacy policy, terms and data deletion | `src/pages/privacy.astro`, `src/pages/terms.astro`, `src/pages/data-deletion.astro`; company name, address, dates and other facts in `src/data/legal.ts` |
 

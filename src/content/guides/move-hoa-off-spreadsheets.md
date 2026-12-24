@@ -6,6 +6,12 @@ label: Getting started
 published: 2026-12-02
 updated: 2026-12-09
 features: [properties, dues, payments]
+cover:
+  image: ../../assets/guides/move-hoa-off-spreadsheets.jpg
+  position: center
+  photographer: Sear Greyson
+  source: https://unsplash.com/photos/brown-binder-lot-K-ZsC7YdJ6Y
+  license: Unsplash License (https://unsplash.com/license)
 ---
 
 Most self-managed boards start on a spreadsheet, and it works until it doesn't: dues go monthly, a second volunteer starts editing the same file, or the treasurer who understood it moves away. The switch is less work than it looks if you do it in the right order. This guide is written for any HOA software, with notes on how it works in Community Autopilot.

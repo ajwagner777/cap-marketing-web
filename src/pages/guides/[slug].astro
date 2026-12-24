@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Cta from '../../components/Cta.astro';
@@ -32,15 +33,22 @@ const packages = pricing ? sortPackages(pricing.packages.filter((p) => p.monthly
   crumbs={[{ name: 'Guides', path: '/guides/' }, { name: d.title, path }]}
   schema={[article(Astro.site!, { title: d.title, description: d.description, path, image, published: d.published, updated: d.updated })]}
 >
-  <article class="section guide">
-    <div class="wrap narrow">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a> <span aria-hidden="true">/</span> {d.label}</nav>
-      <h1>{d.title}</h1>
-      <p class="byline">
-        By the Community Autopilot team{' · '}Written <time datetime={isoDay(d.published)}>{dayText(d.published)}</time>
-        <span class="updated">Last updated on <time datetime={isoDay(d.updated ?? d.published)}>{dayText(d.updated ?? d.published)}</time></span>
-      </p>
+  <article class="guide">
+    <header class="cover">
+      {d.cover && (
+        <Image class="cover-photo" src={d.cover.image} alt="" widths={[640, 960, 1440, 1680]} sizes="100vw" loading="eager" fetchpriority="high" quality={45} style={`object-position: ${d.cover.position}`} />
+      )}
+      <div class="wrap narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Guides</a> <span aria-hidden="true">/</span> {d.label}</nav>
+        <h1>{d.title}</h1>
+        <p class="byline">
+          By the Community Autopilot team{' · '}Written <time datetime={isoDay(d.published)}>{dayText(d.published)}</time>
+          <span class="updated">Last updated on <time datetime={isoDay(d.updated ?? d.published)}>{dayText(d.updated ?? d.published)}</time></span>
+        </p>
+      </div>
+    </header>
 
+    <div class="wrap narrow guide-main">
       <aside class="answer" aria-label="The short answer">
         <h2>The short answer</h2>
         <p>{d.answer}</p>
@@ -107,11 +115,22 @@ const packages = pricing ? sortPackages(pricing.packages.filter((p) => p.monthly
   />
 </Base>
 <style>
-  .guide h1 { font-size: clamp(2rem, 4.4vw, 3rem); margin-bottom: 0.75rem; }
-  .crumbs { font-size: 0.9375rem; color: var(--muted); margin-bottom: 1.5rem; }
-  .crumbs a { color: var(--muted); }
-  .byline { color: var(--muted); margin: 0 0 2rem; }
+  /* The title over a darkened photo, the same in light and dark mode. The overlay is never lighter
+     than 66%, which keeps the text above 4.5:1 even where a photo is pure white. */
+  .cover {
+    --focus: 0 0 0 2px #0d1814, 0 0 0 4px #ffffff;
+    position: relative; isolation: isolate; overflow: hidden; background: #16201c; color: #ffffff;
+    display: flex; align-items: flex-end; min-height: clamp(22rem, 44vw, 31rem);
+    padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem);
+  }
+  .cover-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .cover::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(13 24 20 / 0.84), rgb(13 24 20 / 0.66) 75%); }
+  .cover h1 { font-size: clamp(2rem, 4.4vw, 3rem); margin-bottom: 0.75rem; }
+  .crumbs { font-size: 0.9375rem; color: #e4ebe7; margin-bottom: 1rem; }
+  .crumbs a, .crumbs a:hover { color: #ffffff; }
+  .byline { color: #e4ebe7; margin: 0; }
   .byline .updated { display: block; font-size: 0.9375rem; margin-top: 0.2rem; }
+  .guide-main { padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }
   .answer { border-left: 4px solid var(--accent); background: var(--accent-tint); padding: 1.1rem 1.35rem; border-radius: 0 var(--r-panel) var(--r-panel) 0; margin: 0 0 2rem; }
   .answer h2 { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-ink); margin: 0 0 0.4rem; }
   .answer p { margin: 0; color: var(--ink); font-size: 1.125rem; line-height: 1.55; }

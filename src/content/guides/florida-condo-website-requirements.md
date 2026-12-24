@@ -5,6 +5,12 @@ answer: Since January 1, 2026, a Florida condo association with 25 or more units
 label: Florida condos
 published: 2026-12-23
 features: [florida-records, estoppel-certificates, reserves, insurance]
+cover:
+  image: ../../assets/guides/florida-condo-website-requirements.jpg
+  position: center 60%
+  photographer: Jeffrey Eisen
+  source: https://unsplash.com/photos/city-buildings-stand-along-the-coastline-with-a-blue-sky-76z7ePZIXPA
+  license: Unsplash License (https://unsplash.com/license)
 ---
 
 If you're on the board of a small Florida condominium, you may have just found out that your association needs a website. For years the rule only covered condos with 150 or more units. On January 1, 2026 the line moved to 25, and many self-managed condo associations (COAs) that had never needed one were suddenly covered.

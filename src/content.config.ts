@@ -8,7 +8,7 @@ import { z } from 'astro/zod';
 
 const guides = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/guides' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     /** The H1 and the start of the tab title. Phrase it the way people search. */
     title: z.string(),
     /** Meta description, under about 160 characters. */
@@ -23,6 +23,19 @@ const guides = defineCollection({
     features: z.array(z.string()).default([]),
     /** Shows the current price list from the app under the short answer. */
     prices: z.boolean().default(false),
+    /**
+     * The photo behind the title, from src/assets/guides/. Decorative, so it has no alt text.
+     * Only photos whose license allows commercial use without attribution; `source` is the
+     * photo's own page, kept so anyone can check it. Without a cover the title sits on a plain dark band.
+     */
+    cover: z.object({
+      image: image(),
+      /** The part to keep in view when it's cropped (CSS object-position). */
+      position: z.string().default('center'),
+      photographer: z.string(),
+      source: z.url(),
+      license: z.string(),
+    }).optional(),
     /** Leave out of the guides list and the sitemap while it's being written. */
     draft: z.boolean().default(false),
   }),

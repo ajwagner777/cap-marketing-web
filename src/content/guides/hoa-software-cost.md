@@ -7,6 +7,12 @@ published: 2026-12-09
 updated: 2026-12-11
 features: [payments, dues]
 prices: true
+cover:
+  image: ../../assets/guides/hoa-software-cost.jpg
+  position: center 65%
+  photographer: Jakub Żerdzicki
+  source: https://unsplash.com/photos/a-calculator-sitting-on-top-of-a-table-next-to-a-laptop-8wLZi9OhsWU
+  license: Unsplash License (https://unsplash.com/license)
 ---
 
 The price on a software company's pricing page is the start of the cost, not the whole of it. For a self-managed HOA, the fees on owner payments and mailed letters can add as much in a year as the subscription. This guide explains the pricing models and the other fees to add up before you compare. Prices for other products are as published on their own websites on December 8, 2026; check them before you decide.

@@ -6,6 +6,12 @@ label: Self-managing
 published: 2026-12-19
 features: [dues, payments, finances, violations]
 prices: true
+cover:
+  image: ../../assets/guides/fire-hoa-management-company-self-manage.jpg
+  position: center
+  photographer: Jakub Żerdzicki
+  source: https://unsplash.com/photos/a-person-holding-a-bunch-of-keys-in-their-hand-Ebj87ehFNNU
+  license: Unsplash License (https://unsplash.com/license)
 ---
 
 Most HOA boards hire a management company because nobody on the board wants to chase dues and write violation letters at night. Years later, many find they're paying a lot for a manager who looks after dozens of other communities, answers slowly, and still sends the hard decisions back to the board. About one in five registered HOAs in Colorado is self-managed (1,648 of 8,228 as of August 2024, according to the [Colorado Division of Real Estate](https://dre.colorado.gov/sites/dre/files/documents/2024-08-30%20HOA%20Forum_Self%20Managed%20Communities.pdf)), so it's a well-trodden path.
