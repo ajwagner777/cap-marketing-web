@@ -624,6 +624,10 @@ const offer = trialText(await buildTrial());
     gap: 1.125rem;
     min-height: 40px;
   }
+  /* Keeps the tag on the right when an integration has no logo yet. */
+  #price-list :global(.integration-head .tag) {
+    margin-left: auto;
+  }
   #price-list :global(.integration h3) {
     margin: 1.125rem 0 0.25rem;
   }

@@ -112,9 +112,11 @@ export function isFreeIntegration(f: { key: string; addOn?: boolean; free?: bool
 }
 
 /**
- * Each brand's own logo file, unaltered, from its own website (public/integrations/).
- * QuickBooks doesn't allow its round symbol by itself, so it gets the full logo,
- * in Intuit's black or white lettering to suit the theme.
+ * Each brand's own logo, from its own website (public/integrations/). Slack,
+ * Microsoft Teams and Google Chat are the files as served there. QuickBooks
+ * doesn't allow its round symbol by itself, so it gets the full logo: Intuit's
+ * ball and lettering from its site header, joined as the header shows them. The
+ * dark file only switches the lettering to white, as in Intuit's reversed logo.
  */
 const INTEGRATION_LOGOS: Record<string, { file: string; dark?: string; width: number; height: number }> = {
   quickbooks: { file: 'quickbooks', dark: 'quickbooks-dark', width: 138, height: 36 },
