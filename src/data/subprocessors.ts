@@ -159,8 +159,8 @@ export const subprocessors: Subprocessor[] = [
   {
     name: 'Google Analytics and Tag Manager',
     url: 'https://marketingplatform.google.com',
-    what: 'Counting visits to this marketing website, which pages and buttons are used, and which visits and email campaigns lead to an account, a community and a payment. Not used to follow what you do in the app, and not in the phone apps. See This website and cookies.',
-    data: 'Pages visited, clicks on sign-up buttons, that the contact form was sent (not what it says), a random browser identifier in a cookie, approximate location, device and browser type; from the app’s server, that an account or community was created, a plan or card was first saved, or a payment was made, with its amount',
+    what: 'Counting visits to this marketing website, which pages and buttons are used, and which visits and email campaigns lead to an account, a community and a payment. Not used to follow what you do in the app, and not in the phone apps. See This website and cookies. Also counting visits to the public websites we host for communities, in a property kept apart from this one.',
+    data: 'Pages visited, clicks on sign-up buttons, that the contact form was sent (not what it says), a random browser identifier in a cookie, approximate location, device and browser type; from the app’s server, that an account or community was created, a plan or card was first saved, or a payment was made, with its amount. From hosted websites: pages opened, links followed, documents downloaded and that a contact form was sent (not what it says), with the same identifier, location and device details',
     where: 'United States',
     when: 'optional',
     onlyIf: 'your browser doesn’t send Global Privacy Control',
