@@ -17,6 +17,7 @@ const toc = [
   { id: "sharing", title: "Who sees your information" },
   { id: "providers", title: "Service providers we use" },
   { id: "website", title: "This website and cookies" },
+  { id: "community-websites", title: "Community websites we host" },
   { id: "retention", title: "How long we keep it" },
   { id: "security", title: "Security" },
   { id: "choices", title: "Your choices and rights" },
@@ -64,13 +65,14 @@ const providers = subprocessors;
     <li>
       the Community Autopilot member and staff apps for iPhone and Android;
     </li>
+    <li>the public websites we host for communities;</li>
     <li>emails, texts, letters and notifications sent through the service.</li>
   </ul>
   <p>
     It applies to everyone who uses them: owners, residents and tenants
     (“members”), board members, committee members, managers and office staff
     (“staff”), people who pay for a community's subscription, and visitors to
-    this website.
+    this website and to the websites we host for communities.
   </p>
 
   <h2 id="roles">Your community and us</h2>
@@ -176,10 +178,12 @@ const providers = subprocessors;
       on the community's public website.
     </li>
     <li>
-      <strong>Website contact forms:</strong> when a community puts a Community
-      Autopilot contact form on its own website, what visitors send through it
-      goes to that community. A community can also show announcements,
-      documents, amenities, upcoming events and its board on its own website;
+      <strong>Community websites and contact forms:</strong> a community can
+      put a Community Autopilot contact form on its own website, or have us host
+      its website. What visitors send through the form goes to that community,
+      with a scrambled form of the sender's IP address that helps us spot
+      repeated spam. A community can also show announcements, documents,
+      amenities, upcoming events, its board and its committees on its website;
       only what the community chooses is shown, and people appear by name and
       title (with a photo and bio only if they turn that on), never with their
       email address or phone number.
@@ -503,6 +507,56 @@ const providers = subprocessors;
     Google Analytics cookie described above. It uses no advertising cookies.
   </p>
 
+  <h2 id="community-websites">Community websites we host</h2>
+  <p>
+    Some communities have us host their public website, at an address ending in{" "}
+    <strong>capsite.app</strong> or at their own domain name. The community
+    decides what's on it. If you visit one:
+  </p>
+  <ul>
+    <li>
+      <strong>No cookies and no analytics services.</strong> Our pages set no
+      cookies and have no advertising or outside analytics on them.
+    </li>
+    <li>
+      <strong>Visit counts.</strong> Where the community has them, we add one to
+      a page's count for the month when it's opened. We don't record who opened
+      it, from where, or on what device. To avoid counting the same view twice,
+      our server holds a scrambled form of the IP address in memory for up to a
+      day, and never writes it down.
+    </li>
+    <li>
+      <strong>The contact form.</strong> What you write goes to the community,
+      with your name, email address and anything else you fill in. On some
+      websites, Cloudflare Turnstile first checks that a person is sending it,
+      using technical signals such as your IP address and browser type. See
+      Cloudflare's{" "}
+      <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">
+        Turnstile privacy addendum
+      </a>
+      .
+    </li>
+    <li>
+      <strong>Report this site.</strong> A report comes to us, not to the
+      community: what's wrong, the page, what you saw, and your email address if
+      you leave it. We use it to look into the report and to reply. We don't
+      tell the community who sent it, unless it's a copyright notice (see our{" "}
+      <a href="/terms/#copyright">terms</a>) or the law requires it.
+    </li>
+    <li>
+      <strong>Videos and links.</strong> A page can hold a video from YouTube or
+      Vimeo, which loads from them only when you press play, and links to other
+      websites and to the app. Those have their own privacy policies.
+    </li>
+  </ul>
+  <p>
+    Like any website, requests pass through our network and hosting providers,
+    and our servers keep the ordinary logs described under{" "}
+    <a href="#collect">What we collect</a>. If something about you is on a
+    community's website and shouldn't be, ask the community to change it, or use{" "}
+    <strong>Report this site</strong> at the bottom of the page.
+  </p>
+
   <h2 id="retention">How long we keep it</h2>
   <ul>
     <li>
@@ -515,6 +569,13 @@ const providers = subprocessors;
       export its records, and we delete them within{" "}
       <Fill v={legal.retentionAfterCancel} />. Copies in backups are deleted
       within a further <Fill v={legal.backupRetention} />.
+    </li>
+    <li>
+      <strong>Reports about a community's website</strong> are deleted from the
+      app a year after we close them. A copy also comes to our support email,
+      where we keep it, with any reply, as long as we may need it to deal with
+      the report or a dispute about it. If you left your email address, you can
+      ask us to delete it.
     </li>
     <li>
       <strong>Billing and tax records</strong> are kept as long as the law

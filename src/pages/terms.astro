@@ -16,6 +16,8 @@ const toc = [
   { id: "messages", title: "Messages, texts and letters" },
   { id: "texts", title: "Text messages" },
   { id: "use", title: "Acceptable use" },
+  { id: "websites", title: "Community websites we host" },
+  { id: "copyright", title: "Copyright complaints" },
   { id: "third-party", title: "Other services" },
   { id: "apps", title: "The phone apps" },
   { id: "ours", title: "Our software and your feedback" },
@@ -333,6 +335,104 @@ const toc = [
     the community when we do unless the law or safety prevents it.
   </p>
 
+  <h2 id="websites">Community websites we host</h2>
+  <p>
+    A community can publish a public website through the service, at an address
+    we provide or at its own domain name. Anyone can open it, and search engines
+    may keep copies. The community decides what goes on it and is responsible
+    for it, and the acceptable use rules above apply to everything there. In
+    addition, don't use a hosted website to:
+  </p>
+  <ul>
+    <li>
+      name owners or residents who are behind on dues or have a violation, a
+      fine or a hearing;
+    </li>
+    <li>
+      publish someone's home address, personal phone number, email address or
+      photo without their permission, or anything the law or your governing
+      documents say must be kept private;
+    </li>
+    <li>
+      publish gate codes, alarm details or anything else that would put homes or
+      people at risk;
+    </li>
+    <li>
+      use photos, maps, articles or other work you don't have the right to use;
+    </li>
+    <li>
+      collect passwords, card or bank details or Social Security numbers, send
+      visitors to harmful pages, or publish a website for anyone other than your
+      own community;
+    </li>
+    <li>
+      connect a domain name your community doesn't own or have permission to
+      use.
+    </li>
+  </ul>
+  <p>
+    Every hosted page has a “Report this site” link, and a person reads each
+    report. If something breaks these terms, we may ask the community to change
+    it, remove it, or take the website offline. When there's time we write to
+    the community's staff first. When there isn't, we act and then tell them
+    why. Taking a website offline doesn't delete it, and it can go back up once
+    the problem is fixed.
+  </p>
+  <p>
+    A hosted website is available while the community's subscription includes it.
+    When it ends, the website goes offline. The community keeps its own domain
+    name, which it buys and renews with a registrar of its choice.
+  </p>
+
+  <h2 id="copyright">Copyright complaints</h2>
+  <p>
+    If you believe something on a website we host uses your work without
+    permission, send our copyright agent a notice under the Digital Millennium
+    Copyright Act (17 U.S.C. §&nbsp;512) with:
+  </p>
+  <ul>
+    <li>the work you say is copied, or a list if there are several;</li>
+    <li>
+      the address of the page and what on it is copied, so we can find it;
+    </li>
+    <li>your name, mailing address, phone number and email address;</li>
+    <li>
+      a statement that you believe in good faith that the use isn't authorized
+      by the copyright owner, its agent or the law;
+    </li>
+    <li>
+      a statement that the information in the notice is accurate and, under
+      penalty of perjury, that you're the owner or authorized to act for the
+      owner; and
+    </li>
+    <li>your physical or electronic signature.</li>
+  </ul>
+  <address>
+    {legal.copyrightAgent.name}
+    <br />
+    <Fill v={legal.company} />
+    {legal.copyrightAgent.address && (<><br />{legal.copyrightAgent.address}</>)}
+    {legal.copyrightAgent.phone && (<><br />{legal.copyrightAgent.phone}</>)}
+    <br />
+    <Email address={legal.email} />
+  </address>
+  <p class="after-address">
+    When we get a complete notice, we remove or disable what it names and send
+    the community a copy. If the community believes that was a mistake, it can
+    send us a counter-notice with its name, address and phone number, what was
+    removed and where it was, a statement under penalty of perjury that it
+    believes in good faith the removal was a mistake or misidentification, its
+    consent to the jurisdiction of the federal court for its district and to
+    accept service from whoever sent the notice, and a signature. We pass it on
+    to them, and put the material back in 10 to 14 business days unless they
+    tell us they've gone to court.
+  </p>
+  <p>
+    We end hosted websites for communities that repeatedly infringe copyright.
+    Knowingly sending a false notice or counter-notice can make the sender
+    liable for damages.
+  </p>
+
   <h2 id="third-party">Other services</h2>
   <p>
     The service works with other companies' services, including Stripe for
@@ -477,3 +577,9 @@ const toc = [
     <Email address={legal.email} />
   </address>
 </Legal>
+
+<style>
+  .after-address {
+    margin-top: 1.25rem;
+  }
+</style>

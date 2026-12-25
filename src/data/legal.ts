@@ -19,9 +19,16 @@ export const legal = {
   address: '',
   /** Where privacy and legal questions go. */
   email: 'hello@ceruleanspheres.com',
+  /**
+   * Who takes copyright complaints about the websites we host (terms, #copyright).
+   * The law also asks for a phone number and a mailing address here, the same as
+   * in the Copyright Office's directory (dmca.copyright.gov, renewed every three
+   * years). An empty one is left off the page.
+   */
+  copyrightAgent: { name: 'Copyright Agent', address: '', phone: '' },
   /** The date each page takes effect, e.g. "January 1, 2027". */
-  privacyEffective: 'Dec 23, 2026',
-  termsEffective: 'Dec 17, 2026',
+  privacyEffective: 'Dec 25, 2026',
+  termsEffective: 'Dec 25, 2026',
   deletionEffective: 'Dec 2, 2026',
   /** The state whose law governs the terms, e.g. "Colorado". */
   governingLaw: 'Arizona',

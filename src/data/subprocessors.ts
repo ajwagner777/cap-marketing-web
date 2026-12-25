@@ -30,7 +30,7 @@ export interface Subprocessor {
 }
 
 /** The date the list last changed, shown on the trust page. */
-export const subprocessorsUpdated = 'Dec 20, 2026';
+export const subprocessorsUpdated = 'Dec 25, 2026';
 
 export const subprocessors: Subprocessor[] = [
   {
@@ -45,8 +45,8 @@ export const subprocessors: Subprocessor[] = [
   {
     name: 'Cloudflare',
     url: 'https://www.cloudflare.com/trust-hub/',
-    what: 'The network in front of the app and this website: our domain’s DNS, secure connections, and blocking abusive traffic.',
-    data: 'Standard web request data, such as IP address; requests to the app pass through it on their way to our servers',
+    what: 'The network in front of the app, this website and the public websites we host for communities: DNS, secure connections (including for a community’s own domain name), copies of a community’s public pages kept close to visitors, and blocking abusive traffic. On some hosted websites, its Turnstile service checks that a person is sending the contact form.',
+    data: 'Standard web request data, such as IP address; requests to the app and to hosted websites pass through it on their way to our servers, including what visitors send through a hosted website’s forms. From Turnstile, technical signals from the visitor’s browser. The domain names communities connect',
     where: 'Global network',
     when: 'always',
     scope: 'service',
