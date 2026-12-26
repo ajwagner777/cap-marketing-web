@@ -119,7 +119,7 @@ const description = `${title}: prices, fees and features side by side for self-m
                 <td class="us">
                   {r.us ?? priceLine}
                   {r.us === null && trialNote && (
-                    <span class="note">{trialNote}</span>
+                    <span class="note" data-offer="trial">{trialNote}</span>
                   )}
                   {r.us === null && (
                     <a class="note" href="/pricing/">

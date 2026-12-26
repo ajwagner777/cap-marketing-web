@@ -2,17 +2,19 @@
 import { site } from "../data/site";
 import Email from "./Email.astro";
 import StartFree from "./StartFree.astro";
-import { buildTrial, trialText } from "../lib/signup";
+import TrialOffer from "./TrialOffer.astro";
+import { buildTrial } from "../lib/signup";
 interface Props {
   title?: string;
   text?: string;
+  /** Without `text`: just the offer, without "Questions first?". */
+  offerOnly?: boolean;
 }
-const offer = trialText(await buildTrial());
+const trial = await buildTrial();
 const {
   title = "Set up your community in a few minutes.",
-  text = offer
-    ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. Questions first? Talk to us and we'll show you around.`
-    : "Create your community, choose a package and invite your board. Questions first? Talk to us and we'll show you around.",
+  text,
+  offerOnly = false,
 } = Astro.props;
 ---
 
@@ -20,7 +22,19 @@ const {
   <div class="wrap cta">
     <div>
       <h2>{title}</h2>
-      <p class="lede">{text}</p>
+      <p class="lede">
+        {text ?? (
+          <>
+            {trial ? (
+              <TrialOffer />
+            ) : (
+              "Create your community, choose a package and invite your board."
+            )}
+            {!offerOnly &&
+              " Questions first? Talk to us and we'll show you around."}
+          </>
+        )}
+      </p>
     </div>
     <div class="actions">
       <StartFree />

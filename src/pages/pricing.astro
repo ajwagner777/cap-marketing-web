@@ -4,7 +4,8 @@ import Icon from "../components/Icon.astro";
 import Shot from "../components/Shot.astro";
 import Cta from "../components/Cta.astro";
 import StartFree from "../components/StartFree.astro";
-import { buildTrial, trialText } from "../lib/signup";
+import TrialOffer from "../components/TrialOffer.astro";
+import { buildTrial } from "../lib/signup";
 import { features } from "../data/features";
 import { site } from "../data/site";
 import { pricingFaqs as faqs } from "../data/pricing-faq";
@@ -26,7 +27,7 @@ const to = { appUrl: site.appUrl, apiUrl: site.apiUrl };
 // The slider's top, set in the app under Platform → Prices; past it, Talk to Sales.
 const maxHomes = maxHomesOf(pricing);
 const startHomes = Math.min(EXAMPLE_HOMES, maxHomes);
-const offer = trialText(await buildTrial());
+const trial = await buildTrial();
 ---
 
 <Base
@@ -51,9 +52,7 @@ const offer = trialText(await buildTrial());
         </a>
       </div>
       <p class="muted small head-note">
-        {offer
-          ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin. `
-          : ""}
+        <TrialOffer />{" "}
         More than {maxHomes.toLocaleString("en-US")} homes?{" "}
         <a href="/contact/?topic=Pricing">Talk to Sales</a>.
       </p>
@@ -261,10 +260,11 @@ const offer = trialText(await buildTrial());
   <Cta
     title="Pick a package and get started."
     text={
-      offer
-        ? `${offer[0]!.toUpperCase()}${offer.slice(1)}, no card needed to begin.`
+      trial
+        ? undefined
         : "Create your community and choose a package in a few minutes."
     }
+    offerOnly
   />
 </Base>
 <script>

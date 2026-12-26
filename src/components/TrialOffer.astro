@@ -1,0 +1,12 @@
+---
+/**
+ * "3 months free, no card needed to begin.", or, for a visitor whose link
+ * brought its own promo code, that the code is added at sign-up instead: the
+ * code takes the free trial's place, so the trial mustn't be promised to them.
+ * Both are in the page; global.css shows the one that applies, from
+ * <html data-promo> (PromoLink.astro). Renders nothing without a trial.
+ */
+import { buildTrial, trialText } from '../lib/signup';
+const offer = trialText(await buildTrial());
+---
+{offer && <><span data-offer="trial">{offer[0]!.toUpperCase()}{offer.slice(1)}, no card needed to begin.</span><span data-offer="promo">Your promo code is added when you sign up.</span></>}

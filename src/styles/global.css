@@ -223,5 +223,8 @@ main > section:first-child:not(.legal-page) .shot { background: var(--hero-frame
   html { scroll-behavior: auto; }
 }
 
+/* The free trial, or the visitor's own promo code in its place (TrialOffer.astro, PromoLink.astro). */
+html:not([data-promo]) [data-offer='promo'], html[data-promo] [data-offer='trial'] { display: none !important; }
+
 /* Read by screen readers, not shown. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
