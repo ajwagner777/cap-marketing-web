@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
+import PromoLink from '../components/PromoLink.astro';
 import { site } from '../data/site';
 import { siteGraph, breadcrumbs, graph, type Crumb } from '../lib/seo';
 
@@ -67,6 +68,7 @@ const ld = graph([...siteGraph(Astro.site!), ...(crumbs ? [breadcrumbs(crumbs, A
         if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#131b18');
       })();
     </script>
+    <PromoLink />
     <Analytics part="head" />
   </head>
   <body>

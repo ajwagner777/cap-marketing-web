@@ -7,13 +7,17 @@
  *   sign_up_click — a click on a "Start for Free" / sign-up link to the app.
  *              Parameters: method ("start_free", or "package" for a package's
  *              Sign up button on the pricing page), cta_location, trial (true
- *              when the link carries the free-trial promo code), link_url, and
- *              for a package: package (its key) and billing_interval (month/year).
+ *              when the link carries the free-trial promo code), promo_code (the
+ *              code from the visitor's own link, if they came with one; trial is
+ *              then false), link_url, and for a package: package (its key) and billing_interval (month/year).
  *              The finished sign-up itself (sign_up, create_community, and later
  *              add_payment_info and purchase) is sent to the same Google
  *              Analytics property by the app's server, joined to this visit
  *              through the _ga cookies, which Google sets on the whole
  *              communityautopilot.app domain (README, "Google Analytics").
+ *   promo_link_visit — the visitor came to the site through a link with its own
+ *              promo code (?promo=CODE, PromoLink.astro). Once per code and
+ *              browser tab. Parameter: promo_code.
  *   generate_lead — the contact form was sent. Parameters: form ("contact"),
  *              topic (the topic picked, if the form shows topics).
  *
@@ -38,6 +42,12 @@ const signupPrefix = `${site.appUrl}/signup`;
       s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
       d.head.appendChild(s);
 
+      // Arrived with a promo code in the link (PromoLink.astro, just before this).
+      var root = d.documentElement;
+      if (root.hasAttribute('data-promo-new')) {
+        w.dataLayer.push({ event: 'promo_link_visit', promo_code: root.getAttribute('data-promo') });
+      }
+
       // Sign-up clicks. "Start for Free" links carry data-start-free; any other
       // link into the app's sign-up page counts too.
       d.addEventListener('click', function (e) {
@@ -52,11 +62,13 @@ const signupPrefix = `${site.appUrl}/signup`;
             : a.closest('.cta-band, [data-cta]') ? 'cta_band'
             : 'page');
         var pkg = a.getAttribute('data-package');
+        var promo = root.getAttribute('data-promo') || undefined;
         var data = {
           event: 'sign_up_click',
           method: pkg ? 'package' : 'start_free',
           cta_location: where,
-          trial: /[?&]promo=/.test(href),
+          trial: !promo && /[?&]promo=/.test(href),
+          promo_code: promo,
           link_url: href.split('?')[0],
         };
         if (pkg) {

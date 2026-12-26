@@ -1,0 +1,35 @@
+---
+/**
+ * A promo code brought by the link to this site (`?promo=CODE` on any page).
+ * It takes the place of the free-trial code on every sign-up link
+ * (signupHref in src/lib/signup.ts), on this page and the ones visited next.
+ *
+ * Runs in <head>, before Analytics.astro and before any link is worked out.
+ * The code goes on <html data-promo>, and into sessionStorage so it lasts until
+ * the tab is closed. `data-promo-new` marks the first page view with that code,
+ * which Analytics.astro reports as promo_link_visit; a reload isn't a new visit.
+ *
+ * Only something shaped like one of the app's codes (isPromoCode in
+ * hoa-autopilot's packages/shared/src/promo.ts) counts, so nothing else in a
+ * link is ever kept or sent on. Whether the code exists is the app's to check.
+ */
+---
+<script is:inline>
+  (function () {
+    var KEY = 'cap:promo';
+    var valid = function (v) {
+      v = (v || '').trim().toUpperCase();
+      return /^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(v) ? v : '';
+    };
+    var kept = '';
+    try { kept = valid(sessionStorage.getItem(KEY)); } catch (e) {}
+    var linked = valid(new URLSearchParams(location.search).get('promo'));
+    var code = linked || kept;
+    if (!code) return;
+    var root = document.documentElement;
+    root.dataset.promo = code;
+    if (code === kept) return;
+    root.dataset.promoNew = '';
+    try { sessionStorage.setItem(KEY, code); } catch (e) {}
+  })();
+</script>

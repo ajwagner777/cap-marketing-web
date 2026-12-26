@@ -32,10 +32,12 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
 </header>
 
 <script>
-  import { linkPackage, signupHref } from '../lib/signup';
+  import { linkPackage, signupHref, visitorPromo } from '../lib/signup';
   // "Start for Free" and package "Sign up" links: pick up the free-trial code as it is now, not as it was at the last deploy.
   // A link's package (data-package, data-interval) stays on it.
   const starts = [...document.querySelectorAll<HTMLAnchorElement>('a[data-start-free]')];
+  // A promo code from the visitor's own link replaces the free-trial code, whether or not the price list answers.
+  if (visitorPromo()) for (const a of starts) a.href = signupHref(a.dataset.app!, null, linkPackage(a));
   const first = starts[0];
   if (first?.dataset.api && first.dataset.app) {
     fetch(`${first.dataset.api}/public/pricing`, { headers: { accept: 'application/json' } })

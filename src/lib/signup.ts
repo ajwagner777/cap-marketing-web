@@ -6,6 +6,9 @@
  * worked out at build time and again in the browser (Header.astro), so a code
  * changed since the last deploy still applies. Without a trial the link is the
  * plain sign-up page; the app then gives no free trial.
+ *
+ * A visitor whose link to this site carried a promo code (`?promo=CODE`,
+ * PromoLink.astro) gets that code instead of the free-trial one.
  */
 import { site } from '../data/site';
 import { fetchPricing } from './pricing';
@@ -22,14 +25,21 @@ export interface Trial {
 /** A package to have already chosen in the app's sign-up wizard (ADR-088 in hoa-autopilot). */
 export interface SignupPackage { key: string; interval?: 'month' | 'year' | null }
 
+/** The promo code the visitor's link to this site carried, if any. In the browser only; never at build time. */
+export function visitorPromo(): string | null {
+  return typeof document === 'undefined' ? null : document.documentElement.dataset.promo || null;
+}
+
 /**
- * APP_URL/signup, with the free-trial code when there is one and the package
+ * APP_URL/signup, with the visitor's own promo code or else the free-trial
+ * code when there is one, and the package
  * the visitor picked (`package=KEY&interval=month|year`). The app ignores a
  * package it no longer offers and shows the usual choice instead.
  */
 export function signupHref(appUrl: string, trial: Pick<Trial, 'code'> | null | undefined, pkg?: SignupPackage | null) {
   const q = new URLSearchParams();
-  if (trial?.code) q.set('promo', trial.code);
+  const code = visitorPromo() ?? trial?.code;
+  if (code) q.set('promo', code);
   if (pkg?.key) {
     q.set('package', pkg.key);
     if (pkg.interval) q.set('interval', pkg.interval);
