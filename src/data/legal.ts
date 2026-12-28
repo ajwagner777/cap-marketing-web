@@ -21,11 +21,19 @@ export const legal = {
   email: 'hello@ceruleanspheres.com',
   /**
    * Who takes copyright complaints about the websites we host (terms, #copyright).
-   * The law also asks for a phone number and a mailing address here, the same as
-   * in the Copyright Office's directory (dmca.copyright.gov, renewed every three
-   * years). An empty one is left off the page.
+   * The law (37 CFR 201.38) wants the company's street address and the agent's
+   * name, mailing address, phone and email here, the same as in the Copyright
+   * Office's directory (dmca.copyright.gov). Change both together, and renew the
+   * registration every three years. The address is both the company's and the
+   * agent's, one entry per line.
    */
-  copyrightAgent: { name: 'Copyright Agent', address: '', phone: '' },
+  copyrightAgent: {
+    name: 'Aaron Wagner',
+    address: ['4539 N 22nd St', 'Suite 10376', 'Phoenix, AZ 85016'],
+    phone: '832-910-4795',
+    email: 'aaron@ceruleanspheres.com',
+    registration: 'DMCA-1091241',
+  },
   /** The date each page takes effect, e.g. "January 1, 2027". */
   privacyEffective: 'Dec 26, 2026',
   termsEffective: 'Dec 25, 2026',

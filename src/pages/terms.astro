@@ -414,13 +414,16 @@ const toc = [
     <li>your physical or electronic signature.</li>
   </ul>
   <address>
-    {legal.copyrightAgent.name}
+    {legal.copyrightAgent.name}, Copyright Agent
     <br />
     <Fill v={legal.company} />
-    {legal.copyrightAgent.address && (<><br />{legal.copyrightAgent.address}</>)}
-    {legal.copyrightAgent.phone && (<><br />{legal.copyrightAgent.phone}</>)}
+    {legal.copyrightAgent.address.map((line) => (<><br />{line}</>))}
     <br />
-    <Email address={legal.email} />
+    <Fill v={legal.copyrightAgent.phone} />
+    <br />
+    <Email address={legal.copyrightAgent.email} />
+    <br />
+    U.S. Copyright Office registration {legal.copyrightAgent.registration}
   </address>
   <p class="after-address">
     When we get a complete notice, we remove or disable what it names and send
