@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import HelpNotice from '../../components/HelpNotice.astro';
+import HelpCta from '../../components/HelpCta.astro';
+import { helpTopics, topicPath, KB, SECTIONS } from '../../lib/help';
+
+const topics = await helpTopics();
+const sections = SECTIONS.map((s) => ({ ...s, topics: topics.filter((t) => t.section === s.key) })).filter((s) => s.topics.length);
+const who = { owners: 'Owners', staff: 'Board and staff', everyone: 'Everyone' };
+---
+<Base
+  title="Knowledge base: help with your HOA software"
+  description="Step-by-step help for owners, boards and staff using Community Autopilot: paying dues, violation letters, voting, reservations, documents and running an HOA."
+  crumbs={[{ name: 'Knowledge base', path: KB }]}
+  image="/og/knowledge-base.png"
+>
+  <section class="section page-head">
+    <div class="wrap">
+      <HelpNotice />
+      <span class="eyebrow">Knowledge base</span>
+      <h1>How to use Community Autopilot.</h1>
+      <p class="lede">Step-by-step help for owners, boards and staff: the same topics as the Help page in the app.</p>
+      <form class="search" role="search" data-search hidden>
+        <label class="sr-only" for="kb-q">Search the knowledge base</label>
+        <input id="kb-q" type="search" placeholder="Search, like “autopay” or “proxy”" autocomplete="off" />
+        <fieldset>
+          <legend class="sr-only">Show help for</legend>
+          <label><input type="radio" name="who" value="" checked /> <span>All topics</span></label>
+          <label><input type="radio" name="who" value="owners" /> <span>Owners</span></label>
+          <label><input type="radio" name="who" value="staff" /> <span>Board and staff</span></label>
+        </fieldset>
+        <p class="sr-only" role="status" data-count></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {sections.map((s) => (
+        <div class="area" id={s.key} data-area>
+          <div class="area-head">
+            <span class="icon-chip"><Icon name={s.icon} /></span>
+            <h2>{s.title}</h2>
+            <p class="muted">{s.text}</p>
+          </div>
+          <ul>
+            {s.topics.map((t) => (
+              <li data-topic data-who={t.audience} data-text={[t.title, t.summary, ...t.keywords].join(' ').toLowerCase()}>
+                <a href={topicPath(t)}>
+                  <strong>{t.title}</strong>
+                  <span class="muted">{t.summary}</span>
+                </a>
+                <span class="who">{who[t.audience]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="none" data-none hidden>No topic matches that. Try another word, or <a href="/contact/">ask us</a>.</p>
+    </div>
+  </section>
+  <HelpCta />
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-search]')!;
+  const q = form.querySelector<HTMLInputElement>('input[type="search"]')!;
+  const topics = [...document.querySelectorAll<HTMLElement>('[data-topic]')];
+  const count = form.querySelector('[data-count]')!;
+  const apply = () => {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const who = form.querySelector<HTMLInputElement>('input[name="who"]:checked')!.value;
+    let shown = 0;
+    for (const t of topics) {
+      const on = (!who || t.dataset.who === who || t.dataset.who === 'everyone') && words.every((w) => t.dataset.text!.includes(w));
+      t.hidden = !on;
+      if (on) shown++;
+    }
+    for (const a of document.querySelectorAll<HTMLElement>('[data-area]')) a.hidden = !a.querySelector('[data-topic]:not([hidden])');
+    document.querySelector<HTMLElement>('[data-none]')!.hidden = shown > 0;
+    count.textContent = words.length || who ? `${shown} ${shown === 1 ? 'topic' : 'topics'}` : '';
+  };
+  form.hidden = false;
+  form.addEventListener('input', apply);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  // The browser may bring back what was typed before.
+  addEventListener('pageshow', apply);
+</script>
+<style>
+  .page-head { padding-top: clamp(1.75rem, 4vw, 2.75rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .search { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-top: 1.75rem; }
+  .search[hidden] { display: none; }
+  .search input[type='search'] {
+    flex: 1 1 20rem; max-width: 30rem; min-height: 48px; padding: 0 1rem; font: inherit; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--control-border); border-radius: var(--r-control);
+  }
+  .search input[type='search']::placeholder { color: var(--muted); opacity: 1; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  fieldset label { cursor: pointer; }
+  fieldset input { position: absolute; opacity: 0; }
+  fieldset span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.9rem; border: 1px solid var(--control-border); border-radius: var(--r-pill); font-size: 0.9375rem; font-weight: 550; color: var(--ink-2); background: var(--surface); }
+  fieldset input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  fieldset input:focus-visible + span { box-shadow: var(--focus); }
+  .area { scroll-margin-top: 5.5rem; }
+  .area + .area { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .area[hidden] { display: none; }
+  .area[hidden] + .area { margin-top: 0; }
+  .area-head { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-items: center; margin-bottom: 1rem; }
+  .area-head .icon-chip { margin: 0; grid-row: span 2; }
+  .area-head h2 { font-size: 1.5rem; margin: 0; }
+  .area-head p { margin: 0; }
+  .area ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0.75rem; }
+  .area li { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 1rem 1.15rem; }
+  .area li[hidden] { display: none; }
+  .area li:hover { border-color: var(--accent); }
+  .area li a { flex: 1; text-decoration: none; color: var(--ink); }
+  .area li a::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-panel); }
+  .area li a:focus-visible { box-shadow: none; }
+  .area li a:focus-visible::after { box-shadow: var(--focus); }
+  .area strong { display: block; font-weight: 650; line-height: 1.3; margin-bottom: 0.25rem; }
+  .area li .muted { font-size: 0.9375rem; line-height: 1.45; display: block; }
+  .who { font-size: 0.8125rem; font-weight: 600; color: var(--accent-ink); margin-top: 0.6rem; }
+  .none { font-size: 1.125rem; margin: 0; }
+</style>

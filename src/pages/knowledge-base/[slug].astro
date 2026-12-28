@@ -1,0 +1,192 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import HelpNotice from '../../components/HelpNotice.astro';
+import HelpCta from '../../components/HelpCta.astro';
+import { helpTopics, renderHelp, topicPath, surfaceLabel, KB, SECTIONS, type Topic } from '../../lib/help';
+import { featureBySlug } from '../../data/features';
+import { helpArticle } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  return (await helpTopics()).map((topic) => ({ params: { slug: topic.slug }, props: { topic } }));
+}
+const { topic: t } = Astro.props as { topic: Topic };
+const all = await helpTopics();
+const section = SECTIONS.find((s) => s.key === t.section)!;
+const siblings = all.filter((o) => o.section === t.section);
+const related = t.related.map((id) => all.find((o) => o.id === id)).filter((o): o is Topic => !!o);
+const feature = t.feature ? featureBySlug(t.feature) : undefined;
+
+const several = t.variants.length > 1;
+const variants = await Promise.all(
+  t.variants.map(async (v) => {
+    const key = v.surfaces[0]!;
+    return { key, label: surfaceLabel(v.surfaces), html: await renderHelp(v.body, { top: several ? 3 : 2, prefix: several ? `${key}-` : '' }) };
+  }),
+);
+
+const audience = { owners: 'Homeowners', staff: 'HOA board members and staff', everyone: 'Homeowners, HOA board members and staff' }[t.audience];
+const withBrand = `${t.title} | HOA software help | Community Autopilot`;
+const fullTitle = withBrand.length <= 68 ? withBrand : `${t.title} | Community Autopilot`;
+const more = ` Help for ${{ owners: 'owners', staff: 'HOA boards and staff', everyone: 'owners, boards and staff' }[t.audience]} using Community Autopilot.`;
+const description = t.summary.length + more.length <= 160 ? t.summary + more : t.summary;
+const path = topicPath(t);
+const image = `/og/knowledge-base/${t.slug}.png`;
+---
+<Base
+  fullTitle={fullTitle}
+  description={description}
+  image={image}
+  crumbs={[{ name: 'Knowledge base', path: KB }, { name: t.title, path }]}
+  schema={[helpArticle(Astro.site!, { title: t.title, description, path, image, section: section.title, audience, keywords: t.keywords })]}
+>
+  <section class="section page-head">
+    <div class="wrap">
+      <HelpNotice />
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={KB}>Knowledge base</a> <span aria-hidden="true">/</span> <a href={`${KB}#${section.key}`}>{section.title}</a></nav>
+      <h1>{t.title}</h1>
+      <p class="lede">{t.summary}</p>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <article class="topic">
+      {several && (
+        <div class="tabs" role="tablist" aria-label="Where you're using it" data-tabs hidden>
+          {variants.map((v, i) => <button type="button" role="tab" id={`tab-${v.key}`} aria-controls={v.key} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{v.label}</button>)}
+        </div>
+      )}
+      {variants.map((v) => (
+        <div class="body" id={several ? v.key : undefined} data-panel={several ? '' : undefined}>
+          {several && <h2 class="where">{v.label}</h2>}
+          <Fragment set:html={v.html} />
+        </div>
+      ))}
+
+      {feature && (
+        <aside class="feature" aria-label="The feature this is about">
+          <span class="icon-chip"><Icon name={feature.icon} /></span>
+          <p><strong><a href={`/features/${feature.slug}/`}>{feature.name} in Community Autopilot</a></strong><span class="muted">{feature.summary}</span></p>
+        </aside>
+      )}
+      {related.length > 0 && (
+        <nav class="related" aria-labelledby="see-also">
+          <h2 id="see-also">See also</h2>
+          <ul>{related.map((r) => <li><a href={topicPath(r)}>{r.title}</a><span class="muted">{r.summary}</span></li>)}</ul>
+        </nav>
+      )}
+    </article>
+
+    <nav class="side" aria-labelledby="side-title">
+      <h2 id="side-title">{section.title}</h2>
+      <ul>{siblings.map((s) => <li><a href={topicPath(s)} aria-current={s.id === t.id ? 'page' : undefined}>{s.title}</a></li>)}</ul>
+      <p><a href={KB}>All topics</a></p>
+    </nav>
+  </div>
+  <HelpCta />
+</Base>
+<script>
+  // The web's and the apps' wording are both on the page. With tabs, only one shows at a time.
+  const list = document.querySelector<HTMLElement>('[data-tabs]');
+  if (list) {
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    const show = (i: number) => {
+      tabs.forEach((t, n) => {
+        t.setAttribute('aria-selected', String(n === i));
+        t.tabIndex = n === i ? 0 : -1;
+        panels[n]!.hidden = n !== i;
+      });
+    };
+    panels.forEach((p, i) => {
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', tabs[i]!.id);
+      p.querySelector('.where')?.classList.add('sr-only');
+    });
+    list.hidden = false;
+    // A link to a heading or an app's version (#member-app) opens the tab it's in.
+    const fromHash = () => {
+      const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      const i = target ? panels.findIndex((p) => p.contains(target)) : -1;
+      if (i >= 0) {
+        show(i);
+        target!.scrollIntoView();
+      }
+      return i >= 0;
+    };
+    if (!fromHash()) show(0);
+    addEventListener('hashchange', fromHash);
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        const n = (to + tabs.length) % tabs.length;
+        show(n);
+        tabs[n]!.focus();
+      });
+    });
+  }
+</script>
+<style>
+  .page-head { padding-top: clamp(1.75rem, 4vw, 2.75rem); padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+  .page-head h1 { font-size: clamp(2rem, 4.2vw, 3rem); max-width: 24ch; }
+  .page-head .lede { margin: 0; }
+  .crumbs { font-size: 0.9375rem; color: var(--muted); margin-bottom: 1rem; }
+  .crumbs a { color: var(--muted); }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; padding-top: clamp(2rem, 4vw, 3rem); padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+  @media (min-width: 1000px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 17rem; gap: 4.5rem; }
+    .side { position: sticky; top: 6rem; align-self: start; max-height: calc(100vh - 8rem); overflow-y: auto; }
+  }
+  .topic { max-width: 46rem; min-width: 0; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 1px solid var(--line-strong); margin-bottom: 1.75rem; }
+  .tabs[hidden] { display: none; }
+  .tabs button { font: inherit; font-size: 1rem; font-weight: 600; color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 0.6rem 0.9rem; min-height: 46px; cursor: pointer; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected='true'] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+  .body[hidden] { display: none; }
+  .body + .body { margin-top: 3rem; }
+
+  .body { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.65; }
+  .body :global(h2), .body :global(h3) { font-size: clamp(1.3125rem, 2.2vw, 1.5625rem); color: var(--ink); letter-spacing: -0.02em; margin: 2.25rem 0 0.6rem; scroll-margin-top: 5.5rem; }
+  .body > :global(:first-child), .body > :global(.sr-only + *) { margin-top: 0; }
+  .body :global(h4) { font-size: 1.125rem; color: var(--ink); margin: 1.75rem 0 0.4rem; scroll-margin-top: 5.5rem; }
+  .body :global(p) { margin: 0 0 1.1em; }
+  .body :global(ul), .body :global(ol) { margin: 0 0 1.25em; padding-left: 1.3em; }
+  .body :global(li) { margin: 0.4rem 0; }
+  .body :global(li::marker) { color: var(--muted); }
+  .body :global(strong) { color: var(--ink); font-weight: 650; }
+  .body :global(code) { font-size: 0.9em; background: var(--surface-sunk); border: 1px solid var(--line); border-radius: 5px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+  .body :global(blockquote) { margin: 0 0 1.25rem; padding: 0.85rem 1.1rem; background: var(--accent-tint); border-left: 4px solid var(--accent); border-radius: 0 var(--r-panel) var(--r-panel) 0; }
+  .body :global(blockquote p) { margin: 0; color: var(--ink); }
+  .body :global(blockquote p + p) { margin-top: 0.6rem; }
+  .body :global(figure) { margin: 1.5rem 0 1.75rem; }
+  .body :global(figure img) { border: 1px solid var(--line-strong); border-radius: var(--r-panel); max-width: 100%; height: auto; }
+  .body :global(.table) { overflow-x: auto; margin: 0 0 1.5rem; border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--surface); }
+  .body :global(table) { border-collapse: collapse; width: 100%; font-size: 0.9625rem; line-height: 1.5; }
+  .body :global(th), .body :global(td) { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); min-width: 8rem; }
+  .body :global(tr:last-child td) { border-bottom: 0; }
+  .body :global(th) { color: var(--ink); font-weight: 650; background: var(--surface-sunk); font-size: 0.875rem; }
+
+  .feature { display: flex; gap: 0.9rem; align-items: flex-start; margin-top: 2.5rem; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+  .feature .icon-chip { margin: 0; }
+  .feature p { margin: 0; }
+  .feature strong, .feature .muted { display: block; line-height: 1.45; }
+  .related { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .related h2 { font-size: 1.3125rem; }
+  .related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .related li a { font-weight: 600; }
+  .related .muted { display: block; font-size: 0.9375rem; line-height: 1.45; }
+
+  .side h2 { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.75rem; }
+  .side ul { list-style: none; margin: 0 0 1rem; padding: 0; border-left: 1px solid var(--line-strong); }
+  .side li a { display: block; padding: 0.35rem 0 0.35rem 0.9rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--ink-2); text-decoration: none; font-size: 0.9375rem; line-height: 1.4; }
+  .side li a:hover { color: var(--accent-ink); }
+  .side li a[aria-current='page'] { color: var(--accent-ink); font-weight: 650; border-left-color: var(--accent); }
+  .side p { margin: 0; font-size: 0.9375rem; }
+  @media (max-width: 999px) { .side { border-top: 1px solid var(--line); padding-top: 1.75rem; } }
+</style>

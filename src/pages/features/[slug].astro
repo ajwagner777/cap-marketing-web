@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import Shot from '../../components/Shot.astro';
 import Cta from '../../components/Cta.astro';
 import StartFree from '../../components/StartFree.astro';
+import { helpTopics, topicPath } from '../../lib/help';
 import { features, featureBySlug, groups, type Feature } from '../../data/features';
 
 export function getStaticPaths() {
@@ -11,6 +12,8 @@ export function getStaticPaths() {
 }
 const { feature: f } = Astro.props as { feature: Feature };
 const related = f.related.map(featureBySlug);
+// The app's help for this feature, in the knowledge base.
+const help = (await helpTopics()).filter((t) => t.feature === f.slug);
 const parent = f.partOf ? featureBySlug(f.partOf) : undefined;
 ---
 <Base title={f.seoTitle} description={`${f.summary} ${f.name} in Community Autopilot, HOA software for self-managed boards.`} crumbs={[{ name: 'Features', path: '/features/' }, { name: f.name, path: `/features/${f.slug}/` }]} image={`/og/features/${f.slug}.png`}>
@@ -70,6 +73,16 @@ const parent = f.partOf ? featureBySlug(f.partOf) : undefined;
     </section>
   )}
 
+  {help.length > 0 && (
+    <section class="section tight">
+      <div class="wrap">
+        <h2 class="related-title">How it works, step by step</h2>
+        <p class="muted">From our <a href="/knowledge-base/">knowledge base</a>, the help our communities use.</p>
+        <ul class="help-links">{help.map((t) => <li><a href={topicPath(t)}>{t.title}</a></li>)}</ul>
+      </div>
+    </section>
+  )}
+
   <section class="section">
     <div class="wrap">
       <h2 class="related-title">Works well with</h2>
@@ -106,6 +119,9 @@ const parent = f.partOf ? featureBySlug(f.partOf) : undefined;
   .note p + p { margin-top: 0.6rem; font-weight: 600; }
   .second { margin-bottom: 1rem; }
   .related-title { font-size: 1.5rem; }
+  .help-links { list-style: none; padding: 0; margin: 1rem 0 0; columns: 3 17rem; column-gap: 2rem; }
+  .help-links li { break-inside: avoid; }
+  .help-links a { display: inline-block; padding: 0.35rem 0; }
   .rel { text-decoration: none; color: var(--ink); }
   .rel:hover { border-color: var(--accent); color: var(--ink); }
   .rel p { margin: 0; }

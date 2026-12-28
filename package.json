@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/check-app-links.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "help:snapshot": "node scripts/update-help-snapshot.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -15,6 +16,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "astro": "^7.4.13",
+    "marked": "^18.4.4",
     "sharp": "^0.35.6"
   }
 }

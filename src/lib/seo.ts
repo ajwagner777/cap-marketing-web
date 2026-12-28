@@ -125,3 +125,20 @@ export function article(base: URL | string, a: { title: string; description: str
     inLanguage: 'en-US',
   };
 }
+
+/** A knowledge base topic: how to do something in the app. No dates, because the app doesn't publish one per topic. */
+export function helpArticle(base: URL | string, a: { title: string; description: string; path: string; image: string; section: string; audience: string; keywords: string[] }): Json {
+  return {
+    '@type': 'TechArticle',
+    headline: a.title,
+    description: a.description,
+    mainEntityOfPage: abs(a.path, base),
+    image: abs(a.image, base),
+    articleSection: a.section,
+    ...(a.keywords.length ? { keywords: a.keywords.join(', ') } : {}),
+    audience: { '@type': 'Audience', audienceType: a.audience },
+    author: { '@id': orgId(base) },
+    publisher: { '@id': orgId(base) },
+    inLanguage: 'en-US',
+  };
+}

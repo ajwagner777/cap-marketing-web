@@ -23,6 +23,7 @@ npm run preview    # serve dist/
 | Colors, type, dark mode | `src/styles/global.css`, matching the app's `apps/web/src/ui/tokens.css` |
 | App screenshots | `src/assets/app/<name>-light.webp` and `-dark.webp`, plus `-focus-` crops without the sidebar |
 | Phone screenshots | `src/assets/phone/` |
+| Knowledge base | `src/pages/knowledge-base/`; the words come from the app (see [Knowledge base](#knowledge-base)) |
 | Guide cover photos | `src/assets/guides/`, 2000 px wide; the photographer, source page and license are in each guide's front matter (`cover`) |
 | Social preview image | `public/og.png` (1200×630) |
 | Privacy policy, terms and data deletion | `src/pages/privacy.astro`, `src/pages/terms.astro`, `src/pages/data-deletion.astro`; company name, address, dates and other facts in `src/data/legal.ts` |
@@ -114,6 +115,20 @@ Add `?promo=CODE` to a link to any page of the site (`https://www.communityautop
 `/pricing/` shows the app's current packages and feature prices, monthly and yearly, from the API's public price list (`GET {PUBLIC_API_URL}/public/pricing`; no key, any origin). The build reads it and writes the prices into the page, and the page reads it again in the browser, so a price changed in the app shows within a few minutes without a redeploy. If the list can't be reached at build time, or no prices are set yet, the page says "ask us for a price" and the browser fills prices in once it can reach them. Rendering is in `src/lib/pricing.ts`, shared by the build and the browser.
 
 Each package has a **Sign up** button. It links to the app's sign-up page with the free-trial code and that package, billed the way the monthly/yearly switch shows (`/signup?promo=CODE&package=KEY&interval=year`), and the app's sign-up wizard opens its package step with it already picked (ADR-088 in hoa-autopilot). A package the app no longer offers is ignored there. The links are built by `signupHref` in `src/lib/signup.ts`, like every Start for Free link.
+
+## Knowledge base
+
+`/knowledge-base/` is the app's own Help, public. The topics are written in `hoa-autopilot` (`help/topics/`) and served by the API (`GET {PUBLIC_API_URL}/help-content/topics?surface=web|member-app|staff-app`, ADR-072 there). The build reads all three, puts a topic that reads differently on the web and in the apps on one page with tabs, and copies the screenshots into the site. **To change a topic, change it in hoa-autopilot, not here.** The site picks it up at its next deploy after the API has it.
+
+What's public is decided in `src/lib/help-topics.ts`:
+
+- Platform (internal) topics never are.
+- `hostedSites` holds back everything about websites we host, including mentions in other topics, until that's open to every community.
+- A topic from an area that isn't in `AREAS` is left out, with a warning in the build log. When the app gets help for a new feature, add its area there, with its feature page.
+
+If the API can't be reached during a build (or a test copy's sandbox has no help), the pages use the saved copy in `src/data/help-snapshot.json`, without any screenshot they can't read. Refresh it with `npm run help:snapshot` when you're changing the site anyway.
+
+Every page starts with `HelpNotice.astro` ("This is for our users") and ends with `HelpCta.astro` ("Get this for your community"). Feature pages list the topics about them.
 
 ## App Store and Google Play buttons
 

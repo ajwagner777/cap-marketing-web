@@ -11,13 +11,14 @@ import { pricingFaqs } from '../data/pricing-faq';
 import { fetchPricing, sortPackages, money, rateText } from '../lib/pricing';
 import { buildTrial, trialText, signupHref } from '../lib/signup';
 import { publishedGuides } from '../lib/guides';
+import { helpTopics, topicPath, SECTIONS } from '../lib/help';
 import { onboarding } from '../data/onboarding';
 
 export const GET: APIRoute = async ({ site: base }) => {
   const url = (path: string) => new URL(path, base).href;
   const pricing = await fetchPricing(site.apiUrl);
   const trial = await buildTrial();
-  const guides = await publishedGuides();
+  const [guides, topics] = await Promise.all([publishedGuides(), helpTopics()]);
   const offer = trialText(trial);
   const packages = pricing ? sortPackages(pricing.packages.filter((p) => p.monthly != null || p.yearly != null)) : [];
 
@@ -80,7 +81,13 @@ Plain answers for volunteer boards, each starting with a short answer.
 
 ${guides.map((g) => `- [${g.data.title}](${url(`/guides/${g.id}/`)}): ${g.data.answer}`).join('\n')}
 
-` : ''}## Pricing questions
+` : ''}## Knowledge base
+
+Help for people already using ${site.name}: owners, boards and staff. It describes exactly what each feature does.
+
+${SECTIONS.map((s) => `### ${s.title}\n\n${topics.filter((t) => t.section === s.key).map((t) => `- [${t.title}](${url(topicPath(t))}): ${t.summary}`).join('\n')}`).join('\n\n')}
+
+## Pricing questions
 
 ${pricingFaqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 
@@ -91,6 +98,7 @@ ${pricingFaqs.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 - [Pricing](${url('/pricing/')})
 - [Mobile apps](${url('/mobile/')}): the member app and the staff app for iPhone and Android
 - [Guides](${url('/guides/')}): how-tos and buying guides for self-managed HOA boards
+- [Knowledge base](${url('/knowledge-base/')}): help for communities using Community Autopilot
 - [About](${url('/about/')})
 - [Contact](${url('/contact/')})
 - [Start for Free](${signupHref(site.appUrl, trial)})

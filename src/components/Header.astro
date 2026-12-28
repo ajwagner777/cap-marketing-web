@@ -11,7 +11,18 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
     <a href="/" class="home" aria-label="Community Autopilot home"><Logo /></a>
     <nav aria-label="Main" class="main-nav" id="main-nav">
       <ul>
-        {nav.map((n) => <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+        {nav.map((n) => 'items' in n ? (
+          <li>
+            <details class="drop" data-drop>
+              <summary class:list={{ on: n.items.some((i) => current(i.href)) }}>{n.label}<svg class="caret" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></summary>
+              <ul>
+                {n.items.map((i) => <li><a href={i.href} aria-current={current(i.href) ? 'page' : undefined}><span>{i.label}</span><small>{i.text}</small></a></li>)}
+              </ul>
+            </details>
+          </li>
+        ) : (
+          <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
       </ul>
       <div class="nav-actions">
         <a class="signin" href={`${site.appUrl}/login`} rel="nofollow">Sign in</a>
@@ -66,6 +77,17 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
     menu.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('menu-open', open);
   });
+  // The Resources menu is a <details>, so it opens without this; here it also closes on Escape, a click elsewhere, or tabbing out.
+  for (const drop of document.querySelectorAll<HTMLDetailsElement>('[data-drop]')) {
+    document.addEventListener('click', (e) => { if (!drop.contains(e.target as Node)) drop.open = false; });
+    drop.addEventListener('focusout', (e) => { if (e.relatedTarget && !drop.contains(e.relatedTarget as Node)) drop.open = false; });
+    drop.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !drop.open) return;
+      e.stopPropagation();
+      drop.open = false;
+      drop.querySelector('summary')?.focus();
+    });
+  }
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
       document.body.classList.remove('menu-open');
@@ -86,12 +108,23 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
   .home { text-decoration: none; margin-right: auto; }
   .main-nav { display: flex; align-items: center; gap: 1.5rem; }
   .main-nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
-  .main-nav ul a, .signin {
+  .main-nav ul a, .drop summary, .signin {
     display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.75rem; border-radius: var(--r-control);
-    color: var(--ink-2); text-decoration: none; font-weight: 550; font-size: 0.975rem;
+    color: var(--ink-2); text-decoration: none; font-weight: 550; font-size: 0.975rem; white-space: nowrap;
   }
-  .main-nav ul a:hover, .signin:hover { color: var(--ink); background: var(--surface-sunk); }
-  .main-nav ul a[aria-current='page'] { color: var(--accent-ink); }
+  .main-nav ul a:hover, .drop summary:hover, .signin:hover { color: var(--ink); background: var(--surface-sunk); }
+  .main-nav ul a[aria-current='page'], .drop summary.on { color: var(--accent-ink); }
+  .drop { position: relative; }
+  .drop summary { gap: 0.35rem; cursor: pointer; list-style: none; user-select: none; }
+  .drop summary::-webkit-details-marker { display: none; }
+  .caret { transition: transform 150ms var(--ease); }
+  .drop[open] .caret { transform: rotate(180deg); }
+  .drop ul {
+    position: absolute; top: calc(100% + 6px); left: 0; flex-direction: column; width: 19rem; padding: 0.4rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: 0 16px 32px -16px rgb(0 0 0 / 0.35);
+  }
+  .drop ul a { flex-direction: column; align-items: flex-start; justify-content: center; width: 100%; min-height: 56px; padding: 0.45rem 0.75rem; color: var(--ink); line-height: 1.35; }
+  .drop small { color: var(--muted); font-size: 0.875rem; font-weight: 450; }
   .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
   .tools { display: flex; gap: 0.25rem; }
   .icon-button {
@@ -104,7 +137,7 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
   :global(:root[data-theme='dark']) .when-light { display: none; }
   .menu-toggle { display: none; }
 
-  @media (max-width: 920px) {
+  @media (max-width: 1080px) {
     .menu-toggle { display: grid; }
     .bar { gap: 0.5rem; }
     .main-nav {
@@ -114,7 +147,9 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
       box-shadow: 0 16px 24px -16px rgb(0 0 0 / 0.25);
     }
     .main-nav ul { flex-direction: column; }
-    .main-nav ul a { min-height: 48px; font-size: 1.0625rem; width: 100%; }
+    .main-nav ul a, .drop summary { min-height: 48px; font-size: 1.0625rem; width: 100%; }
+    .drop summary { justify-content: space-between; }
+    .drop ul { position: static; width: auto; padding: 0 0 0.25rem 0.75rem; background: none; border: 0; box-shadow: none; }
     .nav-actions { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 0.75rem; }
     :global(body.menu-open) .main-nav { display: flex; }
     :global(body.menu-open) .open-icon { display: none; }

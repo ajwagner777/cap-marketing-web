@@ -70,10 +70,17 @@ export const site = {
   gtmId: production ? gtmId(env.PUBLIC_GTM_ID) : '',
 };
 
-export const nav = [
+/** The main menu. An entry with `items` opens a list of them. */
+export const nav: ({ label: string; href: string } | { label: string; items: { label: string; href: string; text: string }[] })[] = [
   { href: '/features/', label: 'Features' },
   { href: '/pricing/', label: 'Pricing' },
   { href: '/mobile/', label: 'Mobile apps' },
-  { href: '/guides/', label: 'Guides' },
+  {
+    label: 'Resources',
+    items: [
+      { href: '/guides/', label: 'Guides', text: 'How-tos for volunteer boards' },
+      { href: '/knowledge-base/', label: 'Knowledge base', text: 'Help for people using Community Autopilot' },
+    ],
+  },
   { href: '/about/', label: 'About' },
 ];
