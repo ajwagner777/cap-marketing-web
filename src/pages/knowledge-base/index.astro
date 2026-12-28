@@ -17,7 +17,6 @@ const who = { owners: 'Owners', staff: 'Board and staff', everyone: 'Everyone' }
 >
   <section class="section page-head">
     <div class="wrap">
-      <HelpNotice />
       <span class="eyebrow">Knowledge base</span>
       <h1>How to use Community Autopilot.</h1>
       <p class="lede">Step-by-step help for owners, boards and staff: the same topics as the Help page in the app.</p>
@@ -35,8 +34,9 @@ const who = { owners: 'Owners', staff: 'Board and staff', everyone: 'Everyone' }
     </div>
   </section>
 
-  <section class="section">
+  <section class="section topics">
     <div class="wrap">
+      <HelpNotice />
       {sections.map((s) => (
         <div class="area" id={s.key} data-area>
           <div class="area-head">
@@ -101,6 +101,7 @@ const who = { owners: 'Owners', staff: 'Board and staff', everyone: 'Everyone' }
   fieldset span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.9rem; border: 1px solid var(--control-border); border-radius: var(--r-pill); font-size: 0.9375rem; font-weight: 550; color: var(--ink-2); background: var(--surface); }
   fieldset input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   fieldset input:focus-visible + span { box-shadow: var(--focus); }
+  .topics { padding-top: clamp(2rem, 4vw, 3rem); }
   .area { scroll-margin-top: 5.5rem; }
   .area + .area { margin-top: clamp(2.5rem, 5vw, 4rem); }
   .area[hidden] { display: none; }

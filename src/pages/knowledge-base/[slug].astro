@@ -42,7 +42,6 @@ const image = `/og/knowledge-base/${t.slug}.png`;
 >
   <section class="section page-head">
     <div class="wrap">
-      <HelpNotice />
       <nav class="crumbs" aria-label="Breadcrumb"><a href={KB}>Knowledge base</a> <span aria-hidden="true">/</span> <a href={`${KB}#${section.key}`}>{section.title}</a></nav>
       <h1>{t.title}</h1>
       <p class="lede">{t.summary}</p>
@@ -51,6 +50,7 @@ const image = `/og/knowledge-base/${t.slug}.png`;
 
   <div class="wrap layout">
     <article class="topic">
+      <HelpNotice />
       {several && (
         <div class="tabs" role="tablist" aria-label="Where you're using it" data-tabs hidden>
           {variants.map((v, i) => <button type="button" role="tab" id={`tab-${v.key}`} aria-controls={v.key} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{v.label}</button>)}
