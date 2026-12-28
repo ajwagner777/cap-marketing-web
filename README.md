@@ -128,7 +128,7 @@ What's public is decided in `src/lib/help-topics.ts`:
 
 If the API can't be reached during a build (or a test copy's sandbox has no help), the pages use the saved copy in `src/data/help-snapshot.json`, without any screenshot they can't read. Refresh it with `npm run help:snapshot` when you're changing the site anyway.
 
-Every page starts with `HelpNotice.astro` (who the pages are for, and Start for Free) and ends with `HelpCta.astro` ("Get this for your community"). Feature pages list the topics about them.
+Every page starts with `HelpNotice.astro` (who the pages are for, and Start for Free) and ends with `HelpCta.astro` ("Get Community Autopilot for your community"). Feature pages list the topics about them.
 
 ## App Store and Google Play buttons
 
