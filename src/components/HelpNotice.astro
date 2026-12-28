@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 ---
 <aside class="help-notice" data-cta aria-label="Who these pages are for">
   <span class="mark"><Icon name="help" size={22} /></span>
-  <p><strong>This is for our users.</strong> These pages help owners, boards and staff whose community already runs on Community Autopilot. Not one of them yet? <a href="/features/">See what it does</a>.</p>
+  <p>These pages help owners, boards and staff whose community already runs on Community Autopilot. Not one of them yet? <a href="/features/">See what it does</a>.</p>
   <StartFree class="button small" location="help_notice" />
 </aside>
 <style>
@@ -15,7 +15,6 @@ import Icon from './Icon.astro';
   }
   .mark { color: var(--accent-ink); display: grid; flex: none; }
   p { margin: 0; flex: 1; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
-  strong { color: var(--ink); }
   .help-notice :global(.button) { flex: none; }
   @media (max-width: 640px) {
     .help-notice { flex-wrap: wrap; }
