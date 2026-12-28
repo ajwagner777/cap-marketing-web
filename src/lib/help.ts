@@ -14,34 +14,40 @@ export * from './help-topics';
 export const KB = '/knowledge-base/';
 export const topicPath = (t: Pick<Topic, 'slug'>) => `${KB}${t.slug}/`;
 
-async function get(path: string): Promise<Response | null> {
+async function get(path: string, signal = AbortSignal.timeout(15000)): Promise<Response | null> {
   try {
-    const res = await fetch(`${site.apiUrl}${path}`, { signal: AbortSignal.timeout(15000) });
+    const res = await fetch(`${site.apiUrl}${path}`, { signal });
     return res.ok ? res : null;
   } catch {
     return null;
   }
 }
 
-async function loadCatalogs(): Promise<Catalogs> {
-  const saved = snapshot as unknown as Catalogs;
+/** `live` is false when the topics are the saved copy, because the API couldn't be read. */
+async function loadTopics(): Promise<{ topics: Topic[]; live: boolean }> {
   const all = await Promise.all(
     SURFACES.map(async (s) => {
       const data = await get(`/help-content/topics?surface=${s}`).then((r) => r?.json()).catch(() => null);
       return data?.format === 1 && Array.isArray(data.topics) && data.topics.length ? ([s, data.topics] as const) : null;
     }),
   );
-  if (all.some((x) => !x)) {
-    console.warn(`Knowledge base: no help topics from ${site.apiUrl}, so using the saved copy (src/data/help-snapshot.json).`);
-    return publicCatalogs(saved).catalogs;
+  if (all.every((x) => x)) {
+    try {
+      const { catalogs, unknown } = publicCatalogs(Object.fromEntries(all as [string, unknown][]) as Catalogs);
+      const topics = mergeTopics(catalogs);
+      if (unknown.length) console.warn(`Knowledge base: left out topics from areas it doesn't know (AREAS in src/lib/help-topics.ts): ${unknown.join(', ')}`);
+      return { topics, live: true };
+    } catch (e) {
+      console.warn(`Knowledge base: the help topics from ${site.apiUrl} aren't in the shape this site knows (${(e as Error).message}).`);
+    }
   }
-  const { catalogs, unknown } = publicCatalogs(Object.fromEntries(all as [string, unknown][]) as Catalogs);
-  if (unknown.length) console.warn(`Knowledge base: left out topics from areas it doesn't know (AREAS in src/lib/help-topics.ts): ${unknown.join(', ')}`);
-  return catalogs;
+  console.warn(`Knowledge base: no help topics from ${site.apiUrl}, so using the saved copy (src/data/help-snapshot.json), without screenshots.`);
+  return { topics: mergeTopics(publicCatalogs(snapshot as unknown as Catalogs).catalogs), live: false };
 }
 
-let loading: Promise<Topic[]> | null = null;
-export const helpTopics = () => (loading ??= loadCatalogs().then(mergeTopics));
+let loading: ReturnType<typeof loadTopics> | null = null;
+const load = () => (loading ??= loadTopics());
+export const helpTopics = () => load().then((l) => l.topics);
 
 /* Screenshots: copied from the API into the site, so pages don't load anything from the app. */
 
@@ -51,16 +57,19 @@ const SCREEN = /\/help-content\/screens\/([\w-]+)\.webp(?:\?v=\w+)?/g;
 let screensLoading: Promise<Map<string, Screen>> | null = null;
 export const helpScreens = () =>
   (screensLoading ??= (async () => {
-    const paths = new Map<string, string>();
-    for (const t of await helpTopics()) for (const v of t.variants) for (const m of v.body.matchAll(SCREEN)) paths.set(m[1]!, m[0]);
+    const { topics, live } = await load();
     const screens = new Map<string, Screen>();
+    if (!live) return screens;
+    const paths = new Map<string, string>();
+    for (const t of topics) for (const v of t.variants) for (const m of v.body.matchAll(SCREEN)) paths.set(m[1]!, m[0]);
+    const deadline = AbortSignal.timeout(60000); // for all of them together
     const missing: string[] = [];
     const queue = [...paths];
     const worker = async () => {
       for (let next = queue.shift(); next; next = queue.shift()) {
         const [name, path] = next;
         try {
-          const bytes = Buffer.from(await (await get(path))!.arrayBuffer());
+          const bytes = Buffer.from(await (await get(path, deadline))!.arrayBuffer());
           const { width, height } = await sharp(bytes).metadata();
           screens.set(name, { name, bytes, width: width!, height: height! });
         } catch {

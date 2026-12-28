@@ -106,8 +106,11 @@ const hostedSites = {
     [", and quick changes to it: the notice, the home photo, and what's on it", ''],
   ] as [string, string][],
   /** Any other sentence that mentions it goes. */
-  words: /\bwebsites? we host|\bwe host (?:the|your|a)\b|\bWebsite Pro\b|\bcapsite\b|\bwebsite's domain\b/i,
+  words: /\bwebsites? we host|\bwe host (?:the|your|a)\b|\bWebsite Pro\b|\bcapsite\b|\bwebsite's domain\b|\bwebsite editor\b/i,
 };
+
+/** Sentences about our own staff's side of the app, inside topics for everyone. */
+const internal = /Community Autopilot's own Administrators/i;
 
 /** Also left out: how the app's own Help button works, which means nothing here. */
 const held = (id: string) => hostedSites.topic(id) || id === 'start.help';
@@ -162,7 +165,7 @@ export function publicCatalogs(all: Catalogs): { catalogs: Catalogs; unknown: st
         s,
         kept.map((t) => ({
           id: t.id, title: t.title, summary: withoutHeld(t.summary, ids), section: SECTION_ALIAS[t.section] ?? t.section, audience: t.audience,
-          order: t.order, keywords: t.keywords, related: t.related.filter((r) => ids.has(r)), body: withoutHeld(t.body, ids),
+          order: t.order, keywords: t.keywords.filter((k) => !hostedSites.words.test(k)), related: t.related.filter((r) => ids.has(r)), body: withoutHeld(t.body, ids),
         })),
       ];
     }),
@@ -172,10 +175,10 @@ export function publicCatalogs(all: Catalogs): { catalogs: Catalogs; unknown: st
 
 /**
  * Text without what isn't public: the sentence that links to a topic left out, or mentions
- * websites we host, goes, and the whole list item or table row when nothing else is left in it.
+ * websites we host or our own staff's pages, goes, and the whole list item or table row when nothing else is left in it.
  */
 export function withoutHeld(text: string, ids: Set<string>): string {
-  const dead = (s: string) => hostedSites.words.test(s) || [...s.matchAll(/\]\(help:([^)\s]+)/g)].some((m) => !ids.has(m[1]!));
+  const dead = (s: string) => hostedSites.words.test(s) || internal.test(s) || [...s.matchAll(/\]\(help:([^)\s]+)/g)].some((m) => !ids.has(m[1]!));
   for (const [from, to] of hostedSites.phrases) text = text.replace(from, () => to);
   let skipping = 0; // the level of the heading whose part is being left out
   const out: string[] = [];

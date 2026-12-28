@@ -126,7 +126,7 @@ What's public is decided in `src/lib/help-topics.ts`:
 - `hostedSites` holds back everything about websites we host, including mentions in other topics, until that's open to every community.
 - A topic from an area that isn't in `AREAS` is left out, with a warning in the build log. When the app gets help for a new feature, add its area there, with its feature page.
 
-If the API can't be reached during a build (or a test copy's sandbox has no help), the pages use the saved copy in `src/data/help-snapshot.json`, without any screenshot they can't read. Refresh it with `npm run help:snapshot` when you're changing the site anyway.
+If the API can't be reached during a build (or a test copy's sandbox has no help), the pages use the saved copy in `src/data/help-snapshot.json`. It holds no pictures, so a site built during an outage has no knowledge base screenshots until the next deploy. Refresh it with `npm run help:snapshot` when you're changing the site anyway.
 
 Every page has `HelpNotice.astro` (who the pages are for, and Start for Free) at the top of its text and ends with `HelpCta.astro` ("Get Community Autopilot for your community"). Feature pages list the topics about them.
 
