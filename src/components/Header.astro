@@ -120,11 +120,11 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
   .caret { transition: transform 150ms var(--ease); }
   .drop[open] .caret { transform: rotate(180deg); }
   .drop ul {
-    position: absolute; top: calc(100% + 6px); left: 0; flex-direction: column; width: 19rem; padding: 0.4rem;
+    position: absolute; top: calc(100% + 6px); left: 0; flex-direction: column; width: max-content; min-width: 19rem; max-width: 24rem; padding: 0.4rem;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); box-shadow: 0 16px 32px -16px rgb(0 0 0 / 0.35);
   }
   .drop ul a { flex-direction: column; align-items: flex-start; justify-content: center; width: 100%; min-height: 56px; padding: 0.45rem 0.75rem; color: var(--ink); line-height: 1.35; }
-  .drop small { color: var(--muted); font-size: 0.875rem; font-weight: 450; }
+  .drop small { color: var(--muted); font-size: 0.875rem; font-weight: 450; white-space: normal; }
   .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
   .tools { display: flex; gap: 0.25rem; }
   .icon-button {
@@ -149,7 +149,7 @@ const current = (href: string) => path === href || (href !== '/' && path.startsW
     .main-nav ul { flex-direction: column; }
     .main-nav ul a, .drop summary { min-height: 48px; font-size: 1.0625rem; width: 100%; }
     .drop summary { justify-content: space-between; }
-    .drop ul { position: static; width: auto; padding: 0 0 0.25rem 0.75rem; background: none; border: 0; box-shadow: none; }
+    .drop ul { position: static; width: auto; min-width: 0; max-width: none; padding: 0 0 0.25rem 0.75rem; background: none; border: 0; box-shadow: none; }
     .nav-actions { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 0.75rem; }
     :global(body.menu-open) .main-nav { display: flex; }
     :global(body.menu-open) .open-icon { display: none; }
