@@ -35,7 +35,7 @@ export const legal = {
     registration: 'DMCA-1091241',
   },
   /** The date each page takes effect, e.g. "January 1, 2027". */
-  privacyEffective: 'Dec 26, 2026',
+  privacyEffective: 'Dec 31, 2026',
   termsEffective: 'Dec 25, 2026',
   deletionEffective: 'Dec 2, 2026',
   /** The state whose law governs the terms, e.g. "Colorado". */
